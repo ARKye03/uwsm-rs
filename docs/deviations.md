@@ -288,3 +288,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** every instance gets the entry's own properties once.
 - **Why:** the repeated properties are a side effect of recursion, not intent.
 - **Test:** `cmd::app::tests::app_entry_fixtures_match` (case `multi_entry_env`, tagged `D-041`).
+
+## D-042: terminal entries with `TerminalArg*` keys are accepted
+
+- **Python:** `app` reads `TerminalArgExec`/`AppId`/`Title`/`Dir`/`Hold`, but `check_entry_basic` rejects any entry that has them, because pyxdg reports them as invalid keys. Only the `X-` variants ever work.
+- **Rust:** the five `Invalid key: TerminalArg*` errors are exempt, like `ExecArg`.
+- **Why:** these are the xdg-terminal-exec keys uwsm supports.
+- **Test:** `cmd::app::tests::app_terminal_fixtures_match` (case `term_opts_keys`, tagged `D-042`).

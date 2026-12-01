@@ -6,8 +6,9 @@ use std::os::unix::ffi::OsStrExt;
 use crate::cli::{AppArgs, Silent};
 use crate::dbus::{DbusError, DbusInteractions, Level};
 use crate::entry::{
-    Context, DesktopEntry, EntryArgs, EntryError, MainArg, check_entry_basic, entry_expand_str,
-    entry_parser_by_ids, find_entries, gen_entry_args,
+    Context, DesktopEntry, EntryArgs, EntryError, MainArg, Terminal, check_entry_basic,
+    entry_action_keys, entry_expand_str, entry_parser_by_ids, find_entries, find_terminal_entry,
+    gen_entry_args,
 };
 use crate::env::SESSION_SPECIFIC;
 use crate::escape::simple_systemd_escape;
@@ -101,6 +102,7 @@ pub enum AppError {
 #[derive(Clone, Debug, Default)]
 struct Plan {
     cmdline: Vec<OsString>,
+    terminal: bool,
     app_name: String,
     unit_name: String,
     description: String,
@@ -154,6 +156,96 @@ fn which_cwd(ctx: &Context, cmd: &OsStr) -> bool {
     which_in(&cmd, ctx.path.as_deref()).is_some()
 }
 
+/// The terminal part of the argv: terminal Exec, options, execarg (python `app` Q12–Q15).
+fn terminal_argv(
+    args: &AppArgs,
+    ctx: &Context,
+    cache: &mut Option<Terminal>,
+    cmdline: &mut Vec<OsString>,
+    app_name: &mut String,
+    description: &mut String,
+) -> Result<Vec<String>, AppError> {
+    if cache.is_none() {
+        *cache = Some(find_terminal_entry(ctx)?);
+    }
+    let Some(t) = cache.as_ref() else {
+        return Ok(Vec::new());
+    };
+    let e = &t.entry;
+    let mut out = entry_action_keys(e, t.entry_action_id.as_deref())?.exec;
+    let key = |names: [&str; 2]| {
+        names
+            .into_iter()
+            .find(|k| e.has_key(k))
+            .map(|k| e.get(k).to_owned())
+    };
+    let execarg_raw = [
+        "TerminalArgExec",
+        "X-TerminalArgExec",
+        "ExecArg",
+        "X-ExecArg",
+    ]
+    .into_iter()
+    .find(|k| e.has_key(k))
+    .map(|k| e.get(k).to_owned())
+    .or_else(|| t.default_execargs.get(&t.entry_id).cloned())
+    .unwrap_or_else(|| "-e".to_owned());
+    let mut execarg: Vec<String> = if execarg_raw.is_empty() {
+        Vec::new()
+    } else {
+        vec![entry_expand_str(&execarg_raw)]
+    };
+    for opt in &args.terminal_opts {
+        let names = if opt.starts_with("--app-id=") {
+            ["TerminalArgAppId", "X-TerminalArgAppId"]
+        } else if opt.starts_with("--title=") {
+            ["TerminalArgTitle", "X-TerminalArgTitle"]
+        } else if opt.starts_with("--dir=") {
+            ["TerminalArgDir", "X-TerminalArgDir"]
+        } else {
+            if opt == "--hold"
+                && let Some(v) = key(["TerminalArgHold", "X-TerminalArgHold"])
+            {
+                out.push(v);
+            }
+            continue;
+        };
+        let k = key(names).unwrap_or_default();
+        let value = opt.split_once('=').map_or("", |(_, v)| v);
+        if k.ends_with('=') {
+            out.push(format!("{k}{value}"));
+        } else if !k.is_empty() {
+            out.push(k);
+            out.push(value.to_owned());
+        }
+    }
+    if cmdline.len() > 1 {
+        let first = cmdline[0].to_string_lossy();
+        if (execarg.len() == 1 && first == execarg[0]) || first == "-e" {
+            cmdline.remove(0);
+        }
+    }
+    if cmdline.is_empty() || (cmdline.len() == 1 && cmdline[0] == "--") {
+        if app_name.is_empty() {
+            stem(&t.entry_id).clone_into(app_name);
+        }
+        if description.is_empty() {
+            *description = [
+                entry_expand_str(e.name()),
+                entry_expand_str(e.generic_name()),
+            ]
+            .into_iter()
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join(" - ");
+        }
+        cmdline.clear();
+        execarg.clear();
+    }
+    out.extend(execarg);
+    Ok(out)
+}
+
 /// The plain launch path (python `app` after the entry branch).
 #[expect(clippy::too_many_lines, reason = "one block per python app step")]
 #[expect(
@@ -166,17 +258,29 @@ fn plain(
     silent: Option<Silent>,
     ctx: &Context,
     host: &mut impl AppHost,
+    term_cache: &mut Option<Terminal>,
 ) -> Result<Vec<OsString>, AppError> {
     let Plan {
-        cmdline,
-        app_name,
+        mut cmdline,
+        terminal,
+        mut app_name,
         mut unit_name,
         mut description,
         props,
         workdir,
-        ..
     } = p;
-    let terminal_argv: Vec<String> = Vec::new();
+    let terminal_argv = if terminal {
+        terminal_argv(
+            args,
+            ctx,
+            term_cache,
+            &mut cmdline,
+            &mut app_name,
+            &mut description,
+        )?
+    } else {
+        Vec::new()
+    };
     if description.is_empty() {
         description = match cmdline.first() {
             Some(first) => {
@@ -313,6 +417,7 @@ pub fn build(
     }
     let mut plan = Plan {
         cmdline: args.cmdline.clone(),
+        terminal: args.terminal,
         app_name: args.app_name.clone(),
         unit_name: args.unit_name.clone(),
         description: args.unit_description.clone(),
@@ -345,7 +450,9 @@ pub fn build(
             .collect::<Vec<_>>()
             .join(" - ");
     }
-    Ok(Launch::Single(plain(plan, args, silent, ctx, host)?))
+    Ok(Launch::Single(plain(
+        plan, args, silent, ctx, host, &mut None,
+    )?))
 }
 
 /// python `os.path.splitext(s)[0]`
@@ -366,6 +473,7 @@ fn entry_launch(
     ctx: &Context,
     host: &mut impl AppHost,
 ) -> Result<Launch, AppError> {
+    let mut term_cache: Option<Terminal> = None;
     let id = main_arg.entry_id.clone().unwrap_or_default();
     let action = main_arg.entry_action.as_deref();
     let entry = if let Some(path) = &main_arg.path {
@@ -393,6 +501,9 @@ fn entry_launch(
     let source = py_normpath(ctx.cwd.join(entry.filename()).as_os_str());
     plan.props
         .push(format!("SourcePath={}", source.to_string_lossy()));
+    if entry.terminal() {
+        plan.terminal = true;
+    }
     let workdir = entry.path();
     if !workdir.is_empty() {
         if !ctx.cwd.join(workdir).is_dir() {
@@ -424,7 +535,14 @@ fn entry_launch(
     match entry_args {
         EntryArgs::Single(rest) => {
             plan.cmdline = std::iter::once(OsString::from(cmd)).chain(rest).collect();
-            Ok(Launch::Single(plain(plan, args, silent, ctx, host)?))
+            Ok(Launch::Single(plain(
+                plan,
+                args,
+                silent,
+                ctx,
+                host,
+                &mut term_cache,
+            )?))
         }
         EntryArgs::PerInstance(instances) => {
             if !plan.unit_name.is_empty() {
@@ -445,7 +563,7 @@ fn entry_launch(
                 p.cmdline = std::iter::once(OsString::from(cmd.clone()))
                     .chain(inst)
                     .collect();
-                out.push(plain(p, args, silent, ctx, host)?);
+                out.push(plain(p, args, silent, ctx, host, &mut term_cache)?);
             }
             Ok(Launch::PerInstance(out))
         }
@@ -576,6 +694,11 @@ mod tests {
     #[test]
     fn app_entry_fixtures_match() {
         check_group("entry");
+    }
+
+    #[test]
+    fn app_terminal_fixtures_match() {
+        check_group("terminal");
     }
 
     #[test]

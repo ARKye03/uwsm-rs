@@ -10,7 +10,7 @@ use crate::output;
 use crate::validate::is_invalid_locale_key_error;
 use crate::xdg::which_in;
 
-/// Validator errors uwsm tolerates. `Implements` is D-017.
+/// Validator errors uwsm tolerates. `Implements` is D-017, `TerminalArg*` D-042.
 const EXEMPT_ERRORS: &[&str] = &[
     "Invalid key: ExecArg",
     "Missing main category",
@@ -20,6 +20,12 @@ const EXEMPT_ERRORS: &[&str] = &[
     "Invalid key: PrefersNonDefaultGPU",
     "Invalid key: TargetEnvironment",
     "Invalid key: Implements",
+    // xdg-terminal-exec keys app reads (D-042)
+    "Invalid key: TerminalArgExec",
+    "Invalid key: TerminalArgAppId",
+    "Invalid key: TerminalArgTitle",
+    "Invalid key: TerminalArgDir",
+    "Invalid key: TerminalArgHold",
 ];
 
 /// Debug text of the validator result; lists errors only (D-018).
