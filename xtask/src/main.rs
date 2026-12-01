@@ -1,3 +1,4 @@
+mod install;
 mod render;
 
 use std::process::Command;
@@ -18,6 +19,8 @@ enum Task {
     Lint,
     /// Run the workspace test suite
     Test,
+    /// Build and install the package (layout and options match the old meson build)
+    Install(Box<install::InstallOpts>),
 }
 
 fn cargo(args: &[&str]) -> Result<()> {
@@ -44,5 +47,6 @@ fn main() -> Result<()> {
             ])
         }
         Task::Test => cargo(&["test", "--workspace", "--locked"]),
+        Task::Install(opts) => install::install(&opts),
     }
 }

@@ -4,10 +4,6 @@ use std::collections::BTreeMap;
 
 use anyhow::{Result, anyhow};
 
-#[cfg_attr(
-    not(test),
-    expect(dead_code, reason = "used by install, added in the next task")
-)]
 /// Replaces each `@NAME@` (`NAME` = `[A-Z_]+`) with `vars[NAME]`; any other `@` passes through.
 pub fn render(template: &str, vars: &BTreeMap<&str, String>) -> Result<String> {
     let mut out = String::with_capacity(template.len());
