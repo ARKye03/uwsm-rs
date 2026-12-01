@@ -89,6 +89,30 @@ def gen_parse(root, langs_cases):
     return out
 
 
+def gen_validate(root):
+    import xdg.Locale
+    from xdg.DesktopEntry import DesktopEntry
+    from xdg.Exceptions import ParsingError, ValidationError
+
+    xdg.Locale.langs = []
+    out = []
+    for f in corpus_files():
+        try:
+            e = DesktopEntry(os.path.join(root, f))
+        except ParsingError:
+            continue
+        try:
+            e.validate()
+        except ValidationError:
+            pass
+        case = {"file": f, "errors": list(e.errors)}
+        if f == "corpus/keys.desktop":
+            case["errors"].remove("'[' is not a valid regex")
+            case["deviation"] = "D-011"
+        out.append(case)
+    return out
+
+
 def gen_split_list():
     from xdg.IniFile import IniFile
 
@@ -105,6 +129,7 @@ def main():
             data["corpus"] = CORPUS
             data["parse"] = gen_parse(root, data["langs"])
             data["split_list"] = gen_split_list()
+            data["validate"] = gen_validate(root)
             import xdg.Locale
 
             xdg.Locale.update()

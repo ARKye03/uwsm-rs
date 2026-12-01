@@ -2860,5 +2860,183 @@
     "\\;"
    ]
   ]
+ ],
+ "validate": [
+  {
+   "errors": [],
+   "file": "corpus/basic.desktop"
+  },
+  {
+   "errors": [
+    "Invalid key: Name[zh-TW]"
+   ],
+   "file": "corpus/localized.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/escapes.desktop"
+  },
+  {
+   "errors": [
+    "Invalid Group name: Desktop Action bad_id"
+   ],
+   "file": "corpus/actions.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/tryexec-ok.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/tryexec-missing.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/tryexec-empty.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/onlyshowin.desktop"
+  },
+  {
+   "errors": [
+    "'sway' is not a registered OnlyShowIn value"
+   ],
+   "file": "corpus/notshowin.desktop"
+  },
+  {
+   "errors": [
+    "Group may either have OnlyShowIn or NotShowIn, but not both",
+    "'sway' is not a registered OnlyShowIn value"
+   ],
+   "file": "corpus/both-showin.desktop"
+  },
+  {
+   "errors": [
+    "'sway' is not a registered OnlyShowIn value",
+    "'Hyprland' is not a registered OnlyShowIn value"
+   ],
+   "file": "corpus/comma-showin.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/hidden.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/hidden-1.desktop"
+  },
+  {
+   "errors": [
+    "'True' is not a valid boolean"
+   ],
+   "file": "corpus/hidden-cap.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/nodisplay.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/terminal.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/kde.desktop"
+  },
+  {
+   "errors": [
+    "Invalid key: A"
+   ],
+   "file": "corpus/dup.desktop"
+  },
+  {
+   "errors": [
+    "Invalid key: A"
+   ],
+   "file": "corpus/header.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/crlf.desktop"
+  },
+  {
+   "errors": [
+    "'okbin \ufffd' is not a valid string"
+   ],
+   "file": "corpus/latin1.desktop"
+  },
+  {
+   "deviation": "D-011",
+   "errors": [
+    "Invalid key: Implements",
+    "Invalid key: DBusActivatable",
+    "Invalid key: DesktopNames",
+    "Invalid key: ExecArg",
+    "Invalid key: X-",
+    "Invalid key: Foo",
+    "Key 'URL' only allowed in Type=URL",
+    "'abc' is not a valid numeric",
+    "'Bogus' is not a registered Category"
+   ],
+   "file": "corpus/keys.desktop"
+  },
+  {
+   "errors": [
+    "Invalid key: Implements"
+   ],
+   "file": "corpus/implements.desktop"
+  },
+  {
+   "errors": [
+    "Value of key 'Type' must be Application, Link or Directory, but is 'Foo'",
+    "Key 'Exec' only allowed in Type=Application"
+   ],
+   "file": "corpus/bad-type.desktop"
+  },
+  {
+   "errors": [
+    "Key 'Type' is missing",
+    "Key 'Exec' only allowed in Type=Application"
+   ],
+   "file": "corpus/no-type.desktop"
+  },
+  {
+   "errors": [
+    "Key 'Name' is missing"
+   ],
+   "file": "corpus/no-name.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/no-exec.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/nobin.desktop"
+  },
+  {
+   "errors": [
+    "'okbin \u00fc' is not a valid string"
+   ],
+   "file": "corpus/nonascii-exec.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/badquote.desktop"
+  },
+  {
+   "errors": [
+    "Key 'Type' is missing",
+    "Key 'Name' is missing"
+   ],
+   "file": "corpus/unreadable.desktop"
+  },
+  {
+   "errors": [
+    "Key 'Name' is missing"
+   ],
+   "file": "corpus/broken.desktop"
+  }
  ]
 }

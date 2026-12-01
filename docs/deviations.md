@@ -71,3 +71,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** `~user/…` stays literal; only `~` and `~/…` use `HOME`.
 - **Why:** no NSS lookup without a new dependency.
 - **Test:** `misc::tests::path_fixtures_match` (row tagged `D-010` in `tests/parity/fixtures/misc.json`).
+
+## D-011: `FilePattern` regex syntax is not validated
+
+- **Python:** pyxdg compiles each `FilePattern` item with Python's `re`; an invalid one is a validation error, which rejects the entry.
+- **Rust:** `FilePattern` is never an error.
+- **Why:** there is no Python regex engine to check against, and the key is deprecated.
+- **Test:** `entry::validator::tests::validate_fixtures_match` (case `keys.desktop`, tagged `D-011` in `tests/parity/fixtures/entries.json`).
