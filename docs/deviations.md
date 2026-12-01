@@ -183,3 +183,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** reads `/proc/self/loginuid` and compares the session's UID.
 - **Why:** resolving a user name needs NSS (a new dependency or `unsafe`). Same result unless two user names share a UID.
 - **Test:** `cmd::login::tests::session_by_vt_fixtures_match_d026`.
+
+## D-027: non-UTF-8 compositor arguments are rejected
+
+- **Python:** accepts them, then fails later with `UnicodeEncodeError` when it writes drop-ins or prints.
+- **Rust:** fails at once with `Compositor argument "…" is not valid UTF-8!`.
+- **Why:** drop-in content is text; failing before any unit is written is cleaner.
+- **Test:** `comp::tests::resolve_rejects_non_utf8_arg_d027`.

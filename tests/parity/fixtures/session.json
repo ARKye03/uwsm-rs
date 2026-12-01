@@ -1,4 +1,137 @@
 {
+ "base_env": {
+  "HOME": "$ROOT/home",
+  "PATH": "$ROOT/bin:$ROOT/menu",
+  "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+  "XDG_CONFIG_HOME": "$ROOT/home/.config",
+  "XDG_DATA_DIRS": "$ROOT/usr/share",
+  "XDG_DATA_HOME": "$ROOT/home/.local/share",
+  "XDG_RUNTIME_DIR": "$ROOT/run"
+ },
+ "corpus": [
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/sway"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/Hyprland"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/uwsm"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "menu/whiptail"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/sh"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/systemd-cat"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/1-My.WM"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Sway\nComment=An i3-compatible Wayland compositor\nExec=sway\nDesktopNames=sway;wlroots;\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/sway.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Hyprland\nGenericName=Tiling\nComment=Dynamic tiling\nExec=Hyprland\nActions=debug;broken;\n\n[Desktop Action debug]\nName=Debug\nExec=Hyprland --debug\n\n[Desktop Action broken]\nName=Broken\nExec=nobin\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/hypr.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Plain\nExec=sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/nocomment.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Multi\nComment=line\\nbreak\nExec=sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/multiline.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Wrap\nExec=uwsm start -D nested -N Nested -- sway.desktop --extra\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-wrap.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Self\nExec=uwsm start uwsm-self.desktop\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-self.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Dry\nExec=uwsm start -n sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-dry.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Only\nExec=uwsm start -o sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-only.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=BadDn\nExec=uwsm start -D \"a b\" sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-bad-dn.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NotStart\nExec=uwsm stop\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-notstart.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Alone\nExec=uwsm\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-alone.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Chain\nExec=uwsm start uwsm-wrap.desktop\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-chain.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=ExclEmpty\nExec=uwsm start -e sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-excl-empty.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Excl\nExec=uwsm start -e -D x:y sway.desktop\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-excl.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=BadArgs\nExec=uwsm start --bogus sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-badargs.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Hardcode\nExec=uwsm start -F sway\n",
+   "kind": "file",
+   "path": "usr/share/wayland-sessions/uwsm-hardcode.desktop"
+  }
+ ],
  "fg_vt": [
   [
    "tty1\n",
@@ -42,6 +175,913 @@
    null,
    "[Errno 2] No such file or directory: '/sys/class/tty/tty0/active'\n"
   ]
+ ],
+ "resolve": [
+  {
+   "argv": [
+    "start",
+    "sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "sway"
+    ],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "sway",
+    "-d"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start sway -d",
+   "result": {
+    "exit": 2
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-D",
+    "a:b:a",
+    "sway"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "GNOME:a"
+   },
+   "env_login": null,
+   "name": "start -D a:b:a sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [
+     "a",
+     "b"
+    ],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "GNOME",
+     "a",
+     "b"
+    ],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-e",
+    "-D",
+    "a:b",
+    "sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -e -D a:b sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [
+     "a",
+     "b"
+    ],
+    "cli_desktop_names_exclusive": true,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "a",
+     "b"
+    ],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-e",
+    "sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -e sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": true,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "",
+    "desktop_names": [],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-F",
+    "sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -F sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "$ROOT/bin/sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "sway"
+    ],
+    "hardcode": true,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "$ROOT/bin/sway",
+    "-d"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start $ROOT/bin/sway -d",
+   "result": {
+    "exit": 2
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "nobin"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start nobin",
+   "result": {
+    "error": "\"nobin\" not found or is not executable!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "Bad Id"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start Bad Id",
+   "result": {
+    "error": "\"Bad Id\" does not conform to \"\\A[a-zA-Z0-9_:.-]+\\Z\" pattern!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "1-My.WM"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start 1-My.WM",
+   "result": {
+    "bin_id": "_my_wm",
+    "bin_name": "1-My.WM",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "1-My.WM"
+    ],
+    "description": "",
+    "desktop_names": [
+     "1-My.WM"
+    ],
+    "hardcode": false,
+    "id": "1-My.WM",
+    "id_unit_string": "1\\x2dMy.WM",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "sway.desktop"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "GNOME:sway"
+   },
+   "env_login": null,
+   "name": "start sway.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "An i3-compatible Wayland compositor",
+    "desktop_names": [
+     "GNOME",
+     "sway",
+     "wlroots"
+    ],
+    "hardcode": false,
+    "id": "sway.desktop",
+    "id_unit_string": "sway.desktop",
+    "name": "Sway"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-N",
+    "Custom",
+    "-C",
+    "Desc",
+    "sway.desktop",
+    "--x"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -N Custom -C Desc sway.desktop --x",
+   "result": {
+    "exit": 2
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "hypr.desktop:debug"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start hypr.desktop:debug",
+   "result": {
+    "bin_id": "hyprland",
+    "bin_name": "Hyprland",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "Hyprland",
+     "--debug"
+    ],
+    "description": "Dynamic tiling",
+    "desktop_names": [
+     "Hyprland"
+    ],
+    "hardcode": false,
+    "id": "hypr.desktop:debug",
+    "id_unit_string": "hypr.desktop:debug",
+    "name": "Hyprland - Tiling"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "hypr.desktop:nope"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start hypr.desktop:nope",
+   "result": {
+    "error": "Entry $ROOT/usr/share/wayland-sessions/hypr.desktop has no action nope"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "missing.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start missing.desktop",
+   "result": {
+    "error": "Could not find entry \"missing.desktop\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "nocomment.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start nocomment.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": null,
+    "desktop_names": [
+     "sway"
+    ],
+    "hardcode": false,
+    "id": "nocomment.desktop",
+    "id_unit_string": "nocomment.desktop",
+    "name": "Plain"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-D",
+    "a::b",
+    "sway.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -D a::b sway.desktop",
+   "result": {
+    "error": "Got malformed desktop names: \"a::b\"!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "-e",
+    "sway.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start -e sway.desktop",
+   "result": {
+    "error": "Requested exclusive desktop names (\"-e\") but no desktop names were given via \"-D\"!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "$ROOT/usr/share/wayland-sessions/sway.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start $ROOT/usr/share/wayland-sessions/sway.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "$ROOT/bin/sway"
+    ],
+    "description": "An i3-compatible Wayland compositor",
+    "desktop_names": [
+     "sway",
+     "wlroots"
+    ],
+    "hardcode": true,
+    "id": "sway.desktop",
+    "id_unit_string": "sway.desktop",
+    "name": "Sway"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-wrap.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-wrap.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway",
+     "--extra"
+    ],
+    "description": "An i3-compatible Wayland compositor",
+    "desktop_names": [
+     "sway",
+     "wlroots",
+     "nested"
+    ],
+    "hardcode": false,
+    "id": "uwsm-wrap.desktop",
+    "id_unit_string": "uwsm\\x2dwrap.desktop",
+    "name": "Nested"
+   },
+   "stdout": "Entry \"uwsm-wrap.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-self.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-self.desktop",
+   "result": {
+    "error": "Entry \"uwsm-self.desktop\" uses uwsm that points to itself!"
+   },
+   "stdout": "Entry \"uwsm-self.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-dry.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-dry.desktop",
+   "result": {
+    "error": "Entry \"uwsm-dry.desktop\" uses uwsm in \"dry run\" mode!"
+   },
+   "stdout": "Entry \"uwsm-dry.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-only.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-only.desktop",
+   "result": {
+    "error": "Entry \"uwsm-only.desktop\" uses uwsm in \"only generate\" mode!"
+   },
+   "stdout": "Entry \"uwsm-only.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-bad-dn.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-bad-dn.desktop",
+   "result": {
+    "error": "Entry \"uwsm-bad-dn.desktop\" uses uwsm with malformed desktop names: \"a b\"!"
+   },
+   "stdout": "Entry \"uwsm-bad-dn.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-notstart.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-notstart.desktop",
+   "result": {
+    "error": "Entry \"uwsm-notstart.desktop\" uses uwsm, but the second argument \"stop\" is not \"start\"!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-alone.desktop"
+   ],
+   "builtin_error": true,
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-alone.desktop",
+   "result": {
+    "error": "list index out of range"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-chain.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-chain.desktop",
+   "result": {
+    "error": "Entry \"uwsm-chain.desktop\" uses uwsm that points to another Entry that also uses uwsm!"
+   },
+   "stdout": "Entry \"uwsm-chain.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-excl-empty.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-excl-empty.desktop",
+   "result": {
+    "error": "uwsm in entry \"uwsm-excl-empty.desktop\" requests exclusive desktop names (\"-e\") but has no desktop names listed via \"-D\"!"
+   },
+   "stdout": "Entry \"uwsm-excl-empty.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-excl.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-excl.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "An i3-compatible Wayland compositor",
+    "desktop_names": [
+     "x",
+     "y"
+    ],
+    "hardcode": false,
+    "id": "uwsm-excl.desktop",
+    "id_unit_string": "uwsm\\x2dexcl.desktop",
+    "name": "Sway"
+   },
+   "stdout": "Entry \"uwsm-excl.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-badargs.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-badargs.desktop",
+   "result": {
+    "exit": 2
+   },
+   "stdout": "Entry \"uwsm-badargs.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-hardcode.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "start uwsm-hardcode.desktop",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "$ROOT/bin/sway"
+    ],
+    "description": null,
+    "desktop_names": [
+     "sway"
+    ],
+    "hardcode": true,
+    "id": "uwsm-hardcode.desktop",
+    "id_unit_string": "uwsm\\x2dhardcode.desktop",
+    "name": "Hardcode"
+   },
+   "stdout": "Entry \"uwsm-hardcode.desktop\" uses uwsm, reparsing args...\n"
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "env": {},
+   "env_login": {
+    "XDG_CURRENT_DESKTOP": "GNOME"
+   },
+   "name": "aux prepare-env sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "GNOME"
+    ],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "-D",
+    "x",
+    "hypr.desktop"
+   ],
+   "env": {},
+   "env_login": {
+    "XDG_CURRENT_DESKTOP": "GNOME"
+   },
+   "name": "aux prepare-env -D x hypr.desktop",
+   "result": {
+    "bin_id": "hyprland",
+    "bin_name": "Hyprland",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [
+     "x"
+    ],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "Hyprland"
+    ],
+    "description": "Dynamic tiling",
+    "desktop_names": [
+     "GNOME",
+     "x"
+    ],
+    "hardcode": false,
+    "id": "hypr.desktop",
+    "id_unit_string": "hypr.desktop",
+    "name": "Hyprland - Tiling"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "--",
+    "sway",
+    "$ROOT/bin/sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux prepare-env -- sway $ROOT/bin/sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": "",
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": "",
+    "cmdline": [
+     "$ROOT/bin/sway"
+    ],
+    "description": "",
+    "desktop_names": [
+     "sway"
+    ],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": ""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "$ROOT/bin/sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux prepare-env $ROOT/bin/sway",
+   "result": {
+    "error": "Aux Compositor ID argument cannot be a path"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux exec sway",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [],
+    "cli_description": null,
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": null,
+    "cmdline": [
+     "sway"
+    ],
+    "description": null,
+    "desktop_names": [],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": null
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "--",
+    "sway",
+    "sway",
+    "-d"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux exec -- sway sway -d",
+   "result": {
+    "bin_id": "",
+    "bin_name": "",
+    "cli_args": [],
+    "cli_description": null,
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": null,
+    "cmdline": [
+     "sway",
+     "-d"
+    ],
+    "description": null,
+    "desktop_names": [],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": null
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "--",
+    "sway",
+    "",
+    "-d"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux exec -- sway  -d",
+   "result": {
+    "bin_id": "sway",
+    "bin_name": "sway",
+    "cli_args": [
+     "-d"
+    ],
+    "cli_description": null,
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": null,
+    "cmdline": [
+     "sway",
+     "-d"
+    ],
+    "description": null,
+    "desktop_names": [],
+    "hardcode": false,
+    "id": "sway",
+    "id_unit_string": "sway",
+    "name": null
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "hypr.desktop"
+   ],
+   "env": {},
+   "env_login": null,
+   "name": "aux exec hypr.desktop",
+   "result": {
+    "bin_id": "hyprland",
+    "bin_name": "Hyprland",
+    "cli_args": [],
+    "cli_description": null,
+    "cli_desktop_names": [],
+    "cli_desktop_names_exclusive": false,
+    "cli_name": null,
+    "cmdline": [
+     "Hyprland"
+    ],
+    "description": null,
+    "desktop_names": [],
+    "hardcode": false,
+    "id": "hypr.desktop",
+    "id_unit_string": "hypr.desktop",
+    "name": null
+   },
+   "stdout": ""
+  }
  ],
  "session_by_vt": [
   {
