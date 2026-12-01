@@ -28,4 +28,13 @@ pub enum EntryError {
     PathNotReadable(String),
     #[error("Path \"{0}\" is not executable!")]
     PathNotExecutable(String),
+    #[error("Failed to parse entry \"{id}\" from \"{path}\"")]
+    ParseFailed {
+        id: String,
+        path: String,
+        #[source]
+        source: super::ParseError,
+    },
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
 }

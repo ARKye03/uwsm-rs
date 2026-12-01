@@ -893,6 +893,505 @@
    "\u00fc "
   ]
  ],
+ "find": [
+  {
+   "by_ids": [
+    {
+     "action": null,
+     "id": "dup.desktop",
+     "result": {
+      "error": "Entry $ROOT/home/.local/share/applications/dup.desktop is hidden"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "sys.desktop",
+     "result": {
+      "filename": "$ROOT/usr/share/applications/sys.desktop"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": "act",
+     "id": "sys.desktop",
+     "result": {
+      "filename": "$ROOT/usr/share/applications/sys.desktop"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": "nope",
+     "id": "sys.desktop",
+     "result": {
+      "error": "Entry $ROOT/usr/share/applications/sys.desktop has no action nope"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "sub-nested.desktop",
+     "result": {
+      "filename": "$ROOT/home/.local/share/applications/sub/nested.desktop"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "linked-extra.desktop",
+     "result": {
+      "filename": "$ROOT/usr/share/applications/linked/extra.desktop"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "missing.desktop",
+     "result": {
+      "none": true
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "unreadable.desktop",
+     "result": {
+      "error": "Entry  failed validation:\n  err: Key 'Name' is missing\n  err: Key 'Type' is missing"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": null,
+     "id": "broken.desktop",
+     "result": {
+      "error": "Entry $ROOT/usr/share/applications/broken.desktop failed validation:\n  err: Key 'Name' is missing"
+     },
+     "subpath": "applications"
+    },
+    {
+     "action": "a",
+     "id": "hypr.desktop",
+     "result": {
+      "filename": "$ROOT/usr/share/wayland-sessions/hypr.desktop"
+     },
+     "subpath": "wayland-sessions"
+    }
+   ],
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_DATA_DIRS": "$ROOT/usr/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "list": [
+    [
+     "0lead.desktop",
+     "$ROOT/home/.local/share/applications/0lead.desktop"
+    ],
+    [
+     "broken.desktop",
+     "$ROOT/usr/share/applications/broken.desktop"
+    ],
+    [
+     "dup.desktop",
+     "$ROOT/home/.local/share/applications/dup.desktop"
+    ],
+    [
+     "linked-extra.desktop",
+     "$ROOT/usr/share/applications/linked/extra.desktop"
+    ],
+    [
+     "sub-nested.desktop",
+     "$ROOT/home/.local/share/applications/sub/nested.desktop"
+    ],
+    [
+     "sys.desktop",
+     "$ROOT/usr/share/applications/sys.desktop"
+    ],
+    [
+     "unreadable.desktop",
+     "$ROOT/usr/share/applications/unreadable.desktop"
+    ],
+    [
+     "user.desktop",
+     "$ROOT/home/.local/share/applications/user.desktop"
+    ]
+   ],
+   "name": "main",
+   "session": [
+    "hypr.desktop",
+    "onlyx.desktop",
+    "sway.desktop"
+   ],
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/okbin"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/sway"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/hypr"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=User\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/user.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Dup\nExec=okbin\nHidden=true\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/dup.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Nested\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/sub/nested.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/bad id.desktop"
+    },
+    {
+     "content": "x",
+     "kind": "file",
+     "path": "home/.local/share/applications/notes.txt"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Lead\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/0lead.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Dup\nExec=okbin\n",
+     "kind": "file",
+     "path": "usr/share/applications/dup.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Sys\nExec=okbin\nActions=act;\n\n[Desktop Action act]\nName=Act\nExec=okbin -a\n",
+     "kind": "file",
+     "path": "usr/share/applications/sys.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=SubNested\nExec=okbin\n",
+     "kind": "file",
+     "path": "usr/share/applications/sub-nested.desktop"
+    },
+    {
+     "kind": "symlink",
+     "path": "usr/share/applications/broken.desktop",
+     "target": "$ROOT/nowhere"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=U\nExec=okbin\n",
+     "kind": "file",
+     "mode": 0,
+     "path": "usr/share/applications/unreadable.desktop"
+    },
+    {
+     "kind": "dir",
+     "path": "usr/share/applications/dir.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Extra\nExec=okbin\n",
+     "kind": "file",
+     "path": "extra/extra.desktop"
+    },
+    {
+     "kind": "symlink",
+     "path": "usr/share/applications/linked",
+     "target": "$ROOT/extra"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Sway\nExec=sway\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/sway.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Hypr\nExec=hypr\nActions=a;\n\n[Desktop Action a]\nName=A\nExec=hypr -a\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/hypr.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=H\nExec=sway\nHidden=true\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/hidden.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=N\nExec=nobin\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/nobin.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=O\nExec=sway\nOnlyShowIn=X-None\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/onlyx.desktop"
+    }
+   ]
+  },
+  {
+   "by_ids": [],
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_DATA_DIRS": "$ROOT/usr/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "list": [
+    [
+     "a.desktop",
+     "$ROOT/usr/share/applications/a.desktop"
+    ],
+    [
+     "loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/a.desktop"
+    ],
+    [
+     "loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ],
+    [
+     "loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-loop-a.desktop",
+     "$ROOT/usr/share/applications/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/loop/a.desktop"
+    ]
+   ],
+   "name": "loop",
+   "session": [],
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/okbin"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/sway"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/hypr"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=okbin\n",
+     "kind": "file",
+     "path": "usr/share/applications/a.desktop"
+    },
+    {
+     "kind": "symlink",
+     "path": "usr/share/applications/loop",
+     "target": "."
+    }
+   ]
+  },
+  {
+   "by_ids": [],
+   "deviation": "D-019",
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_DATA_DIRS": "$ROOT/usr/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "list": [],
+   "name": "badexec",
+   "session": [
+    "sway.desktop"
+   ],
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/okbin"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/sway"
+    },
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/hypr"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Sway\nExec=sway\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/sway.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=sway a|b\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/bad.desktop"
+    }
+   ]
+  }
+ ],
  "gen_args": [
   {
    "action": null,

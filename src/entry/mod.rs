@@ -4,6 +4,7 @@ mod check;
 mod desktop_entry;
 mod error;
 mod exec;
+mod find;
 pub mod locale;
 mod main_arg;
 #[cfg(test)]
@@ -17,6 +18,7 @@ pub use exec::{
     ActionKeys, EntryArgs, entry_action_keys, entry_expand_str, entry_tokenize_exec,
     gen_entry_args, path2url,
 };
+pub use find::{NegCache, ParserAction, entry_parser_by_ids, entry_parser_session, find_entries};
 pub use main_arg::MainArg;
 
 use std::ffi::OsString;

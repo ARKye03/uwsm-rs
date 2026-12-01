@@ -127,3 +127,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** it lists errors only, and says `all clear` when there are none.
 - **Why:** the spec rules warnings out; they never affect acceptance.
 - **Test:** `entry::check::tests::basic_debug_text_lists_errors_only_d018`.
+
+## D-019: an entry with bad Exec quoting is skipped while scanning
+
+- **Python:** the tokenizer's `ValueError` isn't caught by the scanning parsers, so one broken session or terminal entry aborts `select` and the terminal search.
+- **Rust:** the scanning parsers drop such an entry like one that failed its checks. Looking an entry up by ID still reports the error.
+- **Why:** one bad entry in a data dir shouldn't break the whole menu or search.
+- **Test:** `entry::find::tests::find_fixtures_match` (case `badexec`, tagged `D-019`).

@@ -289,6 +289,97 @@ def gen_showin(m, root):
     return out
 
 
+
+def app_text(name, extra="", exec_="okbin"):
+    return f"[Desktop Entry]\nType=Application\nName={name}\nExec={exec_}\n{extra}"
+
+
+FIND_ENV = {"PATH": "$ROOT/bin", "HOME": "$ROOT/home", "XDG_DATA_HOME": "$ROOT/home/.local/share",
+            "XDG_DATA_DIRS": "$ROOT/usr/share"}
+BINS = [{"path": f"bin/{b}", "kind": "file", "content": "#!/bin/sh\n", "mode": 0o755} for b in ("okbin", "sway", "hypr")]
+UA = "home/.local/share/applications/"
+SA = "usr/share/applications/"
+WS = "usr/share/wayland-sessions/"
+FIND_CASES = [
+    {"name": "main", "tree": BINS + [
+        {"path": UA + "user.desktop", "kind": "file", "content": app_text("User")},
+        {"path": UA + "dup.desktop", "kind": "file", "content": app_text("Dup", "Hidden=true\n")},
+        {"path": UA + "sub/nested.desktop", "kind": "file", "content": app_text("Nested")},
+        {"path": UA + "bad id.desktop", "kind": "file", "content": app_text("Bad")},
+        {"path": UA + "notes.txt", "kind": "file", "content": "x"},
+        {"path": UA + "0lead.desktop", "kind": "file", "content": app_text("Lead")},
+        {"path": SA + "dup.desktop", "kind": "file", "content": app_text("Dup")},
+        {"path": SA + "sys.desktop", "kind": "file",
+         "content": app_text("Sys", "Actions=act;\n\n[Desktop Action act]\nName=Act\nExec=okbin -a\n")},
+        {"path": SA + "sub-nested.desktop", "kind": "file", "content": app_text("SubNested")},
+        {"path": SA + "broken.desktop", "kind": "symlink", "target": "$ROOT/nowhere"},
+        {"path": SA + "unreadable.desktop", "kind": "file", "content": app_text("U"), "mode": 0},
+        {"path": SA + "dir.desktop", "kind": "dir"},
+        {"path": "extra/extra.desktop", "kind": "file", "content": app_text("Extra")},
+        {"path": SA + "linked", "kind": "symlink", "target": "$ROOT/extra"},
+        {"path": WS + "sway.desktop", "kind": "file", "content": app_text("Sway", "", "sway")},
+        {"path": WS + "hypr.desktop", "kind": "file",
+         "content": app_text("Hypr", "Actions=a;\n\n[Desktop Action a]\nName=A\nExec=hypr -a\n", "hypr")},
+        {"path": WS + "hidden.desktop", "kind": "file", "content": app_text("H", "Hidden=true\n", "sway")},
+        {"path": WS + "nobin.desktop", "kind": "file", "content": app_text("N", "", "nobin")},
+        {"path": WS + "onlyx.desktop", "kind": "file", "content": app_text("O", "OnlyShowIn=X-None\n", "sway")},
+    ], "by_ids": [("applications", i, a) for i, a in (
+        ("dup.desktop", None), ("sys.desktop", None), ("sys.desktop", "act"), ("sys.desktop", "nope"),
+        ("sub-nested.desktop", None), ("linked-extra.desktop", None), ("missing.desktop", None),
+        ("unreadable.desktop", None), ("broken.desktop", None))] + [("wayland-sessions", "hypr.desktop", "a")]},
+    {"name": "loop", "tree": BINS + [
+        {"path": SA + "a.desktop", "kind": "file", "content": app_text("A")},
+        {"path": SA + "loop", "kind": "symlink", "target": "."},
+    ], "by_ids": []},
+    {"name": "badexec", "tree": BINS + [
+        {"path": WS + "sway.desktop", "kind": "file", "content": app_text("Sway", "", "sway")},
+        {"path": WS + "bad.desktop", "kind": "file", "content": app_text("Bad", "", "sway a|b")},
+    ], "by_ids": []},
+]
+
+
+def run_find(m, root, case):
+    from xdg.DesktopEntry import DesktopEntry
+
+    set_env({k: v.replace("$ROOT", root) for k, v in FIND_ENV.items()})
+    rel = lambda s: s.replace(root, "$ROOT")
+    out = {"list": sorted([i, rel(p)] for i, p in m.find_entries("applications"))}
+    try:
+        out["session"] = sorted(i for i, _ in m.find_entries("wayland-sessions", parser=m.entry_parser_session))
+    except (RuntimeError, ValueError) as e:
+        out["session"] = {"error": rel(str(e))}
+    by_ids = []
+    for subpath, eid, action in case["by_ids"]:
+        try:
+            r = m.find_entries(subpath, parser=m.entry_parser_by_ids,
+                               parser_args={"match_entry_id": eid, "match_entry_action": action})
+            result = {"filename": rel(r[0].getFileName())} if r else {"none": True}
+        except (RuntimeError, ValueError) as e:
+            result = {"error": sort_err_lines(rel(str(e)))}
+        by_ids.append({"subpath": subpath, "id": eid, "action": action, "result": result})
+    out["by_ids"] = by_ids
+    return out
+
+
+def gen_find(m):
+    out = []
+    for case in FIND_CASES:
+        with tempfile.TemporaryDirectory() as root:
+            build_tree(root, case["tree"])
+            res = run_find(m, root, case)
+        row = {"name": case["name"], "env": FIND_ENV, "tree": case["tree"], **res}
+        if case["name"] == "badexec":
+            tree = [dict(e, content=app_text("Bad", "Hidden=true\n", "sway a|b")) if e["path"].endswith("bad.desktop")
+                    else e for e in case["tree"]]
+            with tempfile.TemporaryDirectory() as root:
+                build_tree(root, tree)
+                row["session"] = run_find(m, root, case)["session"]
+            row["deviation"] = "D-019"
+        out.append(row)
+    set_env({})
+    return out
+
+
 def corpus_files():
     return [e["path"] for e in CORPUS if e["path"].startswith("corpus/") and e["path"].endswith(".desktop")]
 
@@ -380,6 +471,7 @@ def main():
             data["mainarg"] = gen_mainarg(m, root)
             data["check_basic"] = gen_check_basic(m, root, [c["file"] for c in data["validate"]])
             data["showin"] = gen_showin(m, root)
+            data["find"] = gen_find(m)
             os.chdir(REPO)
             set_env({})
             import xdg.Locale
