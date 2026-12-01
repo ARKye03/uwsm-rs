@@ -3,6 +3,8 @@
 pub mod login;
 #[cfg(test)]
 pub(crate) mod testutil;
+pub mod waitenv;
+pub mod waitpid;
 
 use std::ffi::OsString;
 use std::os::unix::process::{CommandExt, ExitStatusExt};

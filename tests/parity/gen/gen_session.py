@@ -14,7 +14,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_units  # noqa: E402
-from upstream import build_tree, capture, cli, upstream_main, write_fixture  # noqa: E402
+import re  # noqa: E402
+import copy  # noqa: E402
+import subprocess  # noqa: E402
+from upstream import build_tree, capture, cli, notify_recorder, upstream_main, write_fixture  # noqa: E402
 
 
 class Bus(gen_units.FakeBus):
@@ -260,11 +263,235 @@ def gen_resolve(m):
     return out
 
 
+
+class ExecCalled(BaseException):
+    def __init__(self, argv):
+        super().__init__(argv)
+        self.argv = argv
+
+
+class _TtyStream:
+    def __init__(self, name, tty):
+        self._name, self._tty = name, tty
+
+    def isatty(self):
+        return self._tty
+
+    def __getattr__(self, attr):
+        return getattr(getattr(sys, self._name), attr)
+
+
+class _SysProxy:
+    def __init__(self, tty):
+        self.stdin = _TtyStream("stdin", tty)
+        self.stdout = _TtyStream("stdout", tty)
+
+    def __getattr__(self, attr):
+        return getattr(sys, attr)
+
+
+PREFIX = re.compile(r"^<[0-7]>", re.M)
+SET_HEADERS = ("Exporting variables to systemd user manager:", "Removing variables from systemd user manager:")
+SET_MSGS = ("Expected variables appeared in activation environment:", "Still expecting:",
+            "Expecting variables to appear in activation environment:",
+            "Still waiting for variables in activation environment, nearing timeout:",
+            "Timed out waiting for variables in activation environment:")
+
+
+def normalize(text):
+    "Strip journal prefixes; sort lines and lists that python prints in set order."
+    lines = PREFIX.sub("", text).split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        if line in SET_HEADERS:
+            j = i
+            while j < len(lines) and lines[j].startswith("  "):
+                j += 1
+            out.extend(sorted(lines[i:j]))
+            i = j
+        elif line in SET_MSGS and i < len(lines) and lines[i].startswith("  "):
+            out.append("  " + ", ".join(sorted(lines[i][2:].split(", "))))
+            i += 1
+    return "\n".join(out)
+
+
+def snapshot_files(root):
+    files = {}
+    for top in ("run", "home/.config"):
+        base = Path(root, top)
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.is_file():
+                files[str(p.relative_to(root))] = p.read_bytes().decode(errors="replace")
+    return files
+
+
+def run_main(m, case):
+    "Run uwsm.main.main() for one case with every side effect faked; returns the recording."
+    calls = {"session": [], "system": []}
+    sleeps, proc, dup2 = [], [], []
+    old_cwd, old_env = os.getcwd(), dict(os.environ)
+    saved_sets = {s: set(getattr(m.Varnames, s)) for s in ("always_export", "never_export", "always_cleanup",
+                                                           "never_cleanup")}
+    patched = {}
+
+    def patch(obj, name, value):
+        patched.setdefault((obj, name), getattr(obj, name, None))
+        setattr(obj, name, value)
+
+    with tempfile.TemporaryDirectory() as root:
+        build_tree(root, CORPUS + case.get("tree", []))
+        env = {"MANAGERPID": "4243", **case.get("env", {})}
+        set_os_env(root, env)
+        rel = lambda v: v.replace(root, "$ROOT") if isinstance(v, str) else (
+            [rel(x) for x in v] if isinstance(v, list) else ({k: rel(x) for k, x in v.items()} if isinstance(v, dict) else v))
+        script = case.get("script", {})
+        buses = {lvl: Bus(script.get(lvl), calls[lvl]) for lvl in ("session", "system")}
+        reset_comp(m)
+        m.UnitsState.changed = False
+        m.LogFlag.log = m.LogFlag.prefix = False
+        m.NoStdOutFlag.nostdout = m.NoStdOutFlag.nowarn = False
+
+        def fake_run(argv, *a, **k):
+            name = os.path.basename(argv[0])
+            if name == "systemctl":
+                proc.append(["run", list(argv)])
+                rc = case.get("systemctl_rc", 0)
+                if k.get("check") and rc:
+                    raise subprocess.CalledProcessError(rc, argv)
+                return subprocess.CompletedProcess(argv, rc)
+            if name == "whiptail":
+                proc.append(["capture", list(argv), {}])
+                rc, err = case.get("whiptail", [1, ""])
+                return subprocess.CompletedProcess(argv, rc, b"", err.encode() if k.get("text") is not True else err)
+            proc.append(["capture", list(argv), dict(k.get("env") or {})])
+            rc, out, err = case.get("shell", [0, "", ""])
+            if k.get("text"):
+                return subprocess.CompletedProcess(argv, rc, out, err)
+            return subprocess.CompletedProcess(argv, rc, out.encode(), err.encode())
+
+        def fake_execlp(file, *args):
+            raise ExecCalled(list(args))
+
+        def fake_getlogin():
+            if case.get("login") is None:
+                raise OSError(6, "No such device or address")
+            return case["login"]
+
+        def fake_terminal_size(*a):
+            if case.get("columns") is None:
+                raise OSError(25, "Inappropriate ioctl for device")
+            return os.terminal_size((case["columns"], 24))
+
+        forks = list(case.get("fork", []))
+        patch(m, "DbusInteractions", lambda level: buses[level])
+        def fake_sleep(s):
+            s = float(s)
+            if s < 0 or s != s or s == float("inf"):
+                raise ValueError("sleep length must be non-negative")
+            sleeps.append(s)
+
+        patch(m.time, "sleep", fake_sleep)
+        patch(m.subprocess, "run", fake_run)
+        patch(m.os, "execlp", fake_execlp)
+        patch(m.os, "dup2", lambda a, b: dup2.append([a, b]))
+        patch(m.os, "fork", lambda: forks.pop(0))
+        patch(m.os, "waitpid", lambda *a: (0, 0))
+        patch(m.os, "kill", lambda pid, sig: proc.append(["kill", pid, sig.name]))
+        patch(m.os, "getpid", lambda: 4242)
+        patch(m.os, "getppid", lambda: 4243)
+        patch(m.os, "getlogin", fake_getlogin)
+        patch(m.os, "get_terminal_size", fake_terminal_size)
+        patch(m, "get_fg_vt", lambda: case.get("fg_vt"))
+        patch(m, "random_hex", lambda *a: "0123456789abcdef")
+        patch(m, "sys", _SysProxy(case.get("tty", False)))
+        old_argv = sys.argv
+        sys.argv = ["uwsm"] + [a.replace("$ROOT", root) for a in case["argv"]]
+        rec = {"exit": 0, "exec": None, "raises": None}
+        try:
+            with notify_recorder() as notes, capture(False) as (o, e):
+                try:
+                    m.main()
+                except SystemExit as ex:
+                    rec["exit"] = ex.code or 0
+                except ExecCalled as ex:
+                    rec["exec"] = {"argv": rel(ex.argv)}
+                except Exception as ex:
+                    rec["exit"] = 1
+                    rec["raises"] = f"{type(ex).__name__}: {rel(str(ex))}"
+        finally:
+            sys.argv = old_argv
+            for (obj, name), value in patched.items():
+                setattr(obj, name, value)
+            for s, v in saved_sets.items():
+                setattr(m.Varnames, s, v)
+            os.chdir(old_cwd)
+            os.environ.clear()
+            os.environ.update(old_env)
+        rec.update({
+            "name": case["name"], "argv": case["argv"], "env": case.get("env", {}), "tree": case.get("tree", []),
+            "script": script, "stdout": normalize(rel(o.getvalue())), "stderr": normalize(rel(e.getvalue())),
+            "notify": rel(notes), "calls": rel(calls), "sleeps": sleeps, "proc": rel(proc), "files": snapshot_files(root),
+        })
+        for k in ("fg_vt", "login", "shell", "systemctl_rc", "whiptail", "columns", "tty", "fork"):
+            if k in case:
+                rec[k] = rel(case[k])
+        if dup2:
+            rec["dup2"] = dup2
+        return rec
+
+
+WAIT_PROP = [["wayland-session-waitenv.service", "TimeoutStartUSec", 30000000]]
+WD = {"WAYLAND_DISPLAY": "wayland-1"}
+WAITENV_CASES = [
+    {"name": "immediate", "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": WD}}},
+    {"name": "progress", "env": {"UWSM_WAIT_VARNAMES": "BAR FOO"}, "script": {"session": {
+        "unit_props": WAIT_PROP, "vars_seq": [{}, WD, dict(WD, BAR="1"), dict(WD, BAR="1", FOO="2")]}}},
+    {"name": "timeout", "env": {"UWSM_WAIT_VARNAMES_TIMEOUT": "2"}, "script": {"session": {}}},
+    {"name": "timeout_zero", "env": {"UWSM_WAIT_VARNAMES_TIMEOUT": "0"}, "script": {"session": {"vars_seq": [{}, WD]}}},
+    {"name": "settle_invalid", "env": {"UWSM_WAIT_VARNAMES_SETTLETIME": "abc"},
+     "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": WD}}},
+    {"name": "settle_spaces", "env": {"UWSM_WAIT_VARNAMES_SETTLETIME": " 1.5 "},
+     "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": WD}}},
+    {"name": "settle_negative", "env": {"UWSM_WAIT_VARNAMES_SETTLETIME": "-1"}, "builtin_error": True,
+     "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": WD}}},
+    {"name": "illegal_name", "env": {"UWSM_WAIT_VARNAMES": "1BAD OK"},
+     "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": dict(WD, OK="1")}}},
+    {"name": "not_manager", "env": {"MANAGERPID": "1"}, "script": {"session": {"systemd_vars": WD}}},
+]
+
+
+def gen_waitenv(m):
+    out = []
+    for case in WAITENV_CASES:
+        rec = run_main(m, dict(case, argv=["aux", "waitenv"]))
+        if case.get("builtin_error"):
+            rec["builtin_error"] = True
+        out.append(rec)
+    cli = run_main(m, {"name": "cli_names", "argv": ["aux", "waitenv"], "env": {"UWSM_WAIT_VARNAMES": "BAR FOO"},
+                       "script": {"session": {"unit_props": WAIT_PROP, "systemd_vars": dict(WD, BAR="1", FOO="2")}}})
+    cli.update(argv=["aux", "waitenv", "BAR", "FOO"], env={}, deviation="D-001")
+    out.append(cli)
+    ut = run_main(m, {"name": "unit_timeout", "argv": ["aux", "waitenv"], "env": {"UWSM_WAIT_VARNAMES_TIMEOUT": "2"},
+                      "script": {"session": {}}})
+    ut.update(env={}, script={"session": {"unit_props": [["wayland-session-waitenv.service", "TimeoutStartUSec", 2000000]]}},
+              deviation="D-028")
+    out.append(ut)
+    for rec in out:
+        rec["calls"]["session"] = [c for c in rec["calls"]["session"] if c[0] != "get_unit_property"]
+        rec["omit_calls"] = ["get_unit_property"]
+    return out
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         data = {"fg_vt": gen_fg_vt(m), "session_by_vt": gen_session_by_vt(m), "corpus": CORPUS,
-                "base_env": BASE_ENV, "resolve": gen_resolve(m)}
+                "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m)}
     write_fixture("session", data)
 
 

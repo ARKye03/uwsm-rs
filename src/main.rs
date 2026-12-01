@@ -1,7 +1,7 @@
 use std::process::ExitCode;
 
 use uwsm::cli::{AuxCommand, CheckCommand, Command, parse_args};
-use uwsm::output;
+use uwsm::{cmd, output};
 
 fn name(command: &Command) -> &'static str {
     match command {
@@ -21,6 +21,35 @@ fn name(command: &Command) -> &'static str {
     }
 }
 
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "same shape as the ported arms until every command is ported"
+)]
+fn not_ported(command: &Command) -> anyhow::Result<u8> {
+    output::error(format_args!("uwsm: {} is not yet ported", name(command)));
+    Ok(1)
+}
+
+fn dispatch(command: &Command) -> anyhow::Result<u8> {
+    let env = |k: &str| std::env::var(k).ok();
+    match command {
+        Command::Aux(aux) => {
+            output::set_prefix(true);
+            let ppid =
+                rustix::process::getppid().map_or(0, |p| p.as_raw_nonzero().get().unsigned_abs());
+            if let Some(code) = cmd::aux_guard(&env, ppid) {
+                return Ok(code);
+            }
+            match aux {
+                AuxCommand::Waitpid { pid } => cmd::waitpid::run(*pid),
+                AuxCommand::Waitenv { env_names } => cmd::waitenv::run(env_names),
+                _ => not_ported(command),
+            }
+        }
+        _ => not_ported(command),
+    }
+}
+
 fn main() -> ExitCode {
     uwsm::dbus::register_notifier();
     if let Some(w) = output::debug_warning() {
@@ -36,9 +65,11 @@ fn main() -> ExitCode {
     for warning in &parsed.warnings {
         output::warning(warning);
     }
-    output::error(format_args!(
-        "uwsm: {} is not yet ported",
-        name(&parsed.cli.command)
-    ));
-    ExitCode::FAILURE
+    match dispatch(&parsed.cli.command) {
+        Ok(code) => ExitCode::from(code),
+        Err(e) => {
+            output::error(e);
+            ExitCode::FAILURE
+        }
+    }
 }

@@ -190,3 +190,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** fails at once with `Compositor argument "…" is not valid UTF-8!`.
 - **Why:** drop-in content is text; failing before any unit is written is cleaner.
 - **Test:** `comp::tests::resolve_rejects_non_utf8_arg_d027`.
+
+## D-028: `aux waitenv` uses the unit's start timeout
+
+- **Python:** reads `TimeoutStartUSec` through a variable that doesn't exist in that branch, swallows the `NameError` and always falls back to `UWSM_WAIT_VARNAMES_TIMEOUT` (30 s).
+- **Rust:** reads the property of `wayland-session-waitenv.service` as the code intends, so `systemctl edit` overrides take effect; the generated drop-in already sets it to the same value.
+- **Why:** the property read is the intended behavior.
+- **Test:** `cmd::waitenv::tests::waitenv_unit_timeout_used_d028`.
