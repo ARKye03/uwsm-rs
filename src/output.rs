@@ -122,6 +122,10 @@ fn debug_flag(env: impl Fn(&str) -> Option<String>) -> (bool, Option<String>) {
 }
 
 fn flags() -> Flags {
+    #[cfg(test)]
+    if let Some(f) = FLAGS_OVERRIDE.with(std::cell::Cell::get) {
+        return f;
+    }
     Flags {
         log: LOG.load(Ordering::Relaxed),
         prefix: PREFIX.load(Ordering::Relaxed),
@@ -229,6 +233,29 @@ pub(crate) struct Captured {
 #[cfg(test)]
 thread_local! {
     static CAPTURE: std::cell::RefCell<Option<Captured>> = const { std::cell::RefCell::new(None) };
+}
+
+#[cfg(test)]
+thread_local! {
+    static FLAGS_OVERRIDE: std::cell::Cell<Option<Flags>> = const { std::cell::Cell::new(None) };
+}
+
+/// Like `capture`, with `nostdout`/`nowarn` set for this thread only (the globals stay untouched).
+#[cfg(test)]
+pub(crate) fn capture_with<R>(
+    nostdout: bool,
+    nowarn: bool,
+    f: impl FnOnce() -> R,
+) -> (R, Captured) {
+    let flags = Flags {
+        nostdout,
+        nowarn,
+        ..Flags::default()
+    };
+    FLAGS_OVERRIDE.with(|c| c.set(Some(flags)));
+    let r = capture(f);
+    FLAGS_OVERRIDE.with(|c| c.set(None));
+    r
 }
 
 /// Runs `f` with all output of this thread collected instead of written. Streams count as non-tty.

@@ -328,10 +328,10 @@ def snapshot_files(root):
         for p in sorted(base.rglob("*")):
             if p.is_file():
                 text = p.read_bytes().decode(errors="replace")
-                if p.name == "env_pre" and text:
+                if p.name in ("env_pre", "env_login") and text:
                     # D-009: env files are written in key order
                     text = "\0".join(sorted(text.split("\0"), key=lambda i: i.split("=", 1)[0]))
-                files[str(p.relative_to(root))] = text
+                files[str(p.relative_to(root))] = text.replace(str(root), "$ROOT")
     return files
 
 
@@ -434,6 +434,9 @@ def run_main(m, case):
                     rec["exit"] = ex.code or 0
                 except ExecCalled as ex:
                     rec["exec"] = {"argv": rel(ex.argv)}
+                    sh_env = {k: os.environ[k] for k in ("UWSM_SH_NO_STDOUT", "UWSM_SH_NO_WARN") if k in os.environ}
+                    if sh_env:
+                        rec["exec"]["env"] = sh_env
                 except Exception as ex:
                     rec["exit"] = 1
                     rec["raises"] = f"{type(ex).__name__}: {rel(str(ex))}"
@@ -512,7 +515,7 @@ BASIC_SHELL = [0, "Loading plugin\nSourcing x\n" + MARK + DUMP, "warn\n"]
 
 
 def env_login_file(env):
-    return {"path": "run/uwsm/env_login", "kind": "file", "content": "\0".join(f"{k}={v}" for k, v in env.items())}
+    return {"path": "run/uwsm/env_login", "kind": "file", "content": "\0".join(f"{k}={v}" for k, v in sorted(env.items()))}
 
 
 def prep(name, args=("sway",), login=LOGIN_OK, pre=PRE, shell=BASIC_SHELL, session=None, system=None, **kw):
@@ -715,6 +718,140 @@ def gen_select(m):
     return out
 
 
+
+GRAPHICAL_OK = {"units": [[["graphical.target", "x", "active"]]]}
+GRAPHICAL_NEVER = {"units": [[]], "jobs": [[["graphical.target", "start"]]]}
+START_ENV = {"XDG_SEAT": "seat0", "XDG_VTNR": "1"}
+MARKED = [{"path": "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf", "kind": "file",
+           "content": "[Unit]\nX-UWSMMark=sway\n"}]
+
+
+SYSTEMD_DIRS = [{"path": "run/systemd", "kind": "dir"}, {"path": "home/.config/systemd", "kind": "dir"}]
+
+
+def st(name, args, system=GRAPHICAL_OK, session=None, **kw):
+    env = dict(START_ENV, **kw.pop("env", {}))
+    kw["tree"] = SYSTEMD_DIRS + kw.get("tree", [])
+    return dict({"name": name, "argv": ["start", *args], "systemctl_rc": 0, "env": env,
+                 "script": {"system": system, "session": session or {}}}, **kw)
+
+
+START_CASES = [
+    st("plain", ["sway"]),
+    st("dry_run", ["-n", "hypr.desktop"]),
+    st("only_generate", ["-o", "sway"]),
+    st("already_active", ["sway"], session={"units": [[["graphical-session.target", "x", "active"]]]}),
+    st("already_active_dry", ["-n", "sway"], session={"units": [[["graphical-session.target", "x", "active"]]]}),
+    st("graphical_abort", ["-G", "2", "sway"], system=GRAPHICAL_NEVER),
+    st("graphical_warn", ["-g", "1", "sway"], system=GRAPHICAL_NEVER),
+    st("silent", ["-g", "1", "sway"], system=GRAPHICAL_NEVER, env={"UWSM_SILENT_START": "2"}),
+    st("silent_invalid", ["sway"], env={"UWSM_SILENT_START": "maybe"}),
+    st("select_default", ["default", "--", "-ignored"], tree=default_id("home/.config/uwsm/default-id", "sway.desktop\n")),
+    st("select_menu", ["select"], tty=[True, True], columns=80, whiptail=[0, "hypr.desktop:debug"]),
+    st("select_none", ["select"], tty=[True, True], columns=80, whiptail=[1, ""]),
+    st("hardcode_path", ["--", "$ROOT/bin/sway", "-d"]),
+    st("home_rung", ["-U", "home", "sway"], tree=MARKED),
+    st("no_tweaks", ["-t", "sway"]),
+    st("quoting", ["--", "sway", "x y", "it's", ""]),
+    st("entry_nested", ["uwsm-wrap.desktop"]),
+    st("description_none", ["nocomment.desktop"]),
+    st("multiline_comment", ["multiline.desktop"]),
+    st("bindpid_fails", ["sway"], systemctl_rc=1, builtin_error=True),
+]
+WRAPPER = 'exec 3>&1 4>&2; exec "$@"'
+
+
+def gen_start(m):
+    out = []
+    for case in START_CASES:
+        rec = run_main(m, case)
+        if case.get("builtin_error"):
+            rec["builtin_error"] = True
+        devs = []
+        if rec["exec"] and rec["exec"]["argv"][0] == "systemd-cat":
+            sh = "$ROOT/bin/sh"
+            rec["exec"]["argv"] = [sh, "-c", WRAPPER, sh] + rec["exec"]["argv"]
+            rec.pop("dup2", None)
+            devs.append("D-035")
+        if case["name"] == "multiline_comment":
+            rec["stdout"] = "\n".join(l[20:] if l.startswith(" " * 20) else l for l in rec["stdout"].split("\n"))
+            devs.append("D-034")
+        if devs:
+            rec["deviation"] = ", ".join(devs)
+        out.append(rec)
+    return out
+
+
+WM_ACTIVE = [["wayland-wm@sway.service", "x", "active"]]
+
+
+def sp(name, args=(), session=None, **kw):
+    return dict({"name": name, "argv": ["stop", *args], "script": {"session": session or {}}}, **kw)
+
+
+STOP_CASES = [
+    sp("not_running"),
+    sp("running", session={"units": [WM_ACTIVE], "stop_job": "/job/1",
+                           "jobs": [[["wayland-wm@sway.service", "stop", "/job/1"]], []]}),
+    sp("dry_run", ["-n"], session={"units": [WM_ACTIVE]}),
+    sp("bad_job_mode", env={"UWSM_STOP_JOB_MODE": "bogus"}, session={"units": [WM_ACTIVE], "stop_job": "/job/1"}),
+    sp("multiple", session={"units": [WM_ACTIVE + [["wayland-wm@hypr.service", "y", "active"]]], "stop_job": "/job/1"}),
+    sp("remove_all", ["-r"], tree=MARKED),
+    sp("remove_marks_unchanged", ["-r", "tweaks"]),
+]
+FIN_ENV = {"WAYLAND_DISPLAY": "wayland-1", "DISPLAY": ":0", "FOO": "1"}
+CLEANUP_LIST = [{"path": "run/uwsm/env_cleanup.list", "kind": "file", "content": "OLD\n"}]
+
+
+def fin(name, args=(), units=None, props=None, tree=CLEANUP_LIST, env=None, **kw):
+    return dict({"name": name, "argv": ["finalize", *args], "env": dict(FIN_ENV, **(env or {})), "tree": tree,
+                 "script": {"session": {"units": units or [[]], "unit_props": props or []}}}, **kw)
+
+
+FINALIZE_CASES = [
+    fin("activating", ["FOO", "BAR=2", "WAYLAND_DISPLAY=x", "1BAD", "FOO"], env={"UWSM_FINALIZE_VARNAMES": "BAZ"},
+        units=[[["wayland-wm@sway.service", "x", "activating"]]]),
+    fin("active_notify_all", units=[WM_ACTIVE, []], props=[["wayland-wm@sway.service", "NotifyAccess", "all"]]),
+    fin("active_restricted", units=[WM_ACTIVE, []], props=[["wayland-wm@sway.service", "NotifyAccess", "exec"]]),
+    fin("no_wayland_display", env={"WAYLAND_DISPLAY": ""}),
+    fin("no_unit"),
+    fin("conflict", units=[[["wayland-wm@a.service", "x", "active"]], [["wayland-wm@b.service", "y", "activating"]]]),
+    fin("no_cleanup_file", tree=[], units=[[["wayland-wm@sway.service", "x", "activating"]]]),
+]
+
+
+def gen_finalize(m):
+    out = []
+    for case in FINALIZE_CASES:
+        rec = run_main(m, case)
+        devs = []
+        for k in ("stdout", "stderr"):
+            new = re.sub(r"wayland-wm@([^.\"]+)\.service", r"\1", rec[k])
+            if new != rec[k]:
+                rec[k] = new
+                if "D-024" not in devs:
+                    devs.append("D-024")
+        for n in rec["notify"]:
+            n["body"] = re.sub(r"wayland-wm@([^.\"]+)\.service", r"\1", n["body"])
+        if case["name"] == "no_wayland_display":
+            rec["exit"] = 1
+            devs.append("D-033")
+        if devs:
+            rec["deviation"] = ", ".join(devs)
+        out.append(rec)
+    return out
+
+
+DBUS = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/x"}
+IS_ACTIVE_CASES = [
+    {"name": "no_dbus", "argv": ["check", "is-active"]},
+    {"name": "active", "argv": ["check", "is-active"], "env": DBUS,
+     "script": {"session": {"units": [[["graphical-session.target", "x", "active"]]]}}},
+    {"name": "inactive_verbose", "argv": ["check", "is-active", "-v", "sway"], "env": DBUS,
+     "script": {"session": {"units": [[], [["graphical-session.target", "x", "inactive"]]]}}},
+]
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
@@ -722,7 +859,9 @@ def main():
                 "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m),
                 "prepare": gen_prepare(m), "cleanup": gen_cleanup(m),
                 "exec": gen_exec(m),
-                "shorten": gen_shorten(), "select": gen_select(m)}
+                "shorten": gen_shorten(), "select": gen_select(m),
+                "start": gen_start(m), "stop": [run_main(m, c) for c in STOP_CASES],
+                "finalize": gen_finalize(m), "is_active": [run_main(m, c) for c in IS_ACTIVE_CASES]}
     write_fixture("session", data)
 
 

@@ -53,7 +53,7 @@ fn missing_subcommand_exits_2() {
 
 #[test]
 fn parsed_command_exits_1_not_ported() {
-    let out = uwsm(["check", "is-active"]);
+    let out = uwsm(["app", "uwsm-smoke-no-such-cmd"]);
     assert_eq!(out.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&out.stderr).contains("not yet ported"));
 }

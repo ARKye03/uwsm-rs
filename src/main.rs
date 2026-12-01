@@ -34,6 +34,12 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
     let env = |k: &str| std::env::var(k).ok();
     match command {
         Command::Select => cmd::select::run(),
+        Command::Start(args) => cmd::start::run(args),
+        Command::Stop(args) => cmd::stop::run(args),
+        Command::Finalize { env_names } => cmd::finalize::run(env_names),
+        Command::Check(CheckCommand::IsActive { wm, verbose }) => {
+            cmd::is_active::run(wm.as_deref(), *verbose)
+        }
         Command::Aux(aux) => {
             output::set_prefix(true);
             let ppid =

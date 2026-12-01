@@ -369,6 +369,16 @@ impl MainCase {
         case: &Value,
         f: impl FnOnce(&super::Deps<'_, FakeBus, FakeHost>) -> anyhow::Result<super::Outcome>,
     ) -> Vec<String> {
+        self.check_flags(case, (false, false), f)
+    }
+
+    /// `check` with the `nostdout`/`nowarn` output flags set for the run.
+    pub(crate) fn check_flags(
+        &self,
+        case: &Value,
+        (nostdout, nowarn): (bool, bool),
+        f: impl FnOnce(&super::Deps<'_, FakeBus, FakeHost>) -> anyhow::Result<super::Outcome>,
+    ) -> Vec<String> {
         let runtime = self.lookup("XDG_RUNTIME_DIR").map(std::path::PathBuf::from);
         let env = |k: &str| self.lookup(k);
         let deps = super::Deps {
@@ -379,7 +389,7 @@ impl MainCase {
             dirs: &self.dirs,
             env: &env,
         };
-        let (outcome, c) = crate::output::capture(|| match f(&deps) {
+        let (outcome, c) = crate::output::capture_with(nostdout, nowarn, || match f(&deps) {
             Ok(o) => o,
             Err(e) => {
                 crate::output::error(&e);
@@ -390,10 +400,18 @@ impl MainCase {
         let rel = |s: &str| s.replace(&rs, "$ROOT");
         let (exit, exec) = match outcome {
             super::Outcome::Exit(n) => (json!(n), Value::Null),
-            super::Outcome::Exec(spec) => (
-                json!(0),
-                json!({"argv": spec.argv.iter().map(|a| rel(&a.to_string_lossy())).collect::<Vec<_>>()}),
-            ),
+            super::Outcome::Exec(spec) => {
+                let mut e = json!({"argv": spec.argv.iter().map(|a| rel(&a.to_string_lossy())).collect::<Vec<_>>()});
+                if !spec.env.is_empty() {
+                    e["env"] = spec
+                        .env
+                        .iter()
+                        .map(|(k, v)| (k.clone(), Value::from(v.clone())))
+                        .collect::<serde_json::Map<_, _>>()
+                        .into();
+                }
+                (json!(0), e)
+            }
         };
         let omit: Vec<Value> = case
             .get("omit_calls")
@@ -428,6 +446,9 @@ impl MainCase {
         let mut files = serde_json::Map::new();
         for top in ["run", "home/.config"] {
             collect_files(self.root(), &self.root().join(top), &mut files);
+        }
+        for v in files.values_mut() {
+            *v = Value::from(rel(v.as_str().unwrap_or_default()));
         }
         let builtin = case.get("builtin_error").is_some() || !case["raises"].is_null();
         let mut got = vec![

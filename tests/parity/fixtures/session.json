@@ -1478,6 +1478,682 @@
    "[Errno 2] No such file or directory: '/sys/class/tty/tty0/active'\n"
   ]
  ],
+ "finalize": [
+  {
+   "argv": [
+    "finalize",
+    "FOO",
+    "BAR=2",
+    "WAYLAND_DISPLAY=x",
+    "1BAD",
+    "FOO"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "BAR": "2",
+       "DISPLAY": ":0",
+       "FOO": "1",
+       "WAYLAND_DISPLAY": "wayland-1"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "deviation": "D-024",
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "UWSM_FINALIZE_VARNAMES": "BAZ",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "READY=1",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\nBAR\nDISPLAY\nFOO\nWAYLAND_DISPLAY\n"
+   },
+   "name": "activating",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Encountered illegal var \"1BAD\".\nRefusing to override WAYLAND_DISPLAY, will take from environment\nMarking variables for later cleanup from systemd user manager on stop:\n  BAR\n  DISPLAY\n  FOO\n  WAYLAND_DISPLAY\nExporting variables to systemd user manager:\n  BAR\n  DISPLAY\n  FOO\n  WAYLAND_DISPLAY\nDeclaring unit for sway ready and restricting notification access.\n",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "DISPLAY": ":0",
+       "WAYLAND_DISPLAY": "wayland-1"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "NotifyAccess",
+      true
+     ]
+    ],
+    "system": []
+   },
+   "deviation": "D-024",
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\nDISPLAY\nWAYLAND_DISPLAY\n"
+   },
+   "name": "active_notify_all",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ]
+      ],
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Marking variables for later cleanup from systemd user manager on stop:\n  DISPLAY\n  WAYLAND_DISPLAY\nExporting variables to systemd user manager:\n  DISPLAY\n  WAYLAND_DISPLAY\nUnit for sway is already active, restricting notification access.\n",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "DISPLAY": ":0",
+       "WAYLAND_DISPLAY": "wayland-1"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "NotifyAccess",
+      true
+     ]
+    ],
+    "system": []
+   },
+   "deviation": "D-024",
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\nDISPLAY\nWAYLAND_DISPLAY\n"
+   },
+   "name": "active_restricted",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "exec"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ]
+      ],
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Marking variables for later cleanup from systemd user manager on stop:\n  DISPLAY\n  WAYLAND_DISPLAY\nExporting variables to systemd user manager:\n  DISPLAY\n  WAYLAND_DISPLAY\nUnit for sway is already active, notification access is restricted.\n",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "deviation": "D-033",
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": ""
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\n"
+   },
+   "name": "no_wayland_display",
+   "notify": [
+    {
+     "body": "WAYLAND_DISPLAY is not defined or empty. Are we being run by a wayland compositor or not?",
+     "icon": "dialog-error",
+     "summary": "Error",
+     "urgency": 2
+    }
+   ],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [],
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "WAYLAND_DISPLAY is not defined or empty. Are we being run by a wayland compositor or not?\n",
+   "stdout": "",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\n"
+   },
+   "name": "no_unit",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [],
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "Finalization: Could not get ID of active or activating Wayland session. If it is in activating state, it will time out in 30 seconds (by default).\n",
+   "stdout": "",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "deviation": "D-024",
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/env_cleanup.list": "OLD\n"
+   },
+   "name": "conflict",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [],
+     "units": [
+      [
+       [
+        "wayland-wm@a.service",
+        "x",
+        "active"
+       ]
+      ],
+      [
+       [
+        "wayland-wm@b.service",
+        "y",
+        "activating"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "Finalization: Unit conflict, active: \"a\", but another is activating: \"b\"!\n",
+   "stdout": "",
+   "tree": [
+    {
+     "content": "OLD\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "finalize"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "DISPLAY": ":0",
+    "FOO": "1",
+    "WAYLAND_DISPLAY": "wayland-1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_cleanup_file",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "\"$ROOT/run/uwsm/env_cleanup.list\" does not exist! Assuming env preloader failed.\n",
+   "stdout": "",
+   "tree": []
+  }
+ ],
+ "is_active": [
+  {
+   "argv": [
+    "check",
+    "is-active"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_dbus",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "DBUS_SESSION_BUS_ADDRESS is not available\n",
+   "stdout": "",
+   "tree": []
+  },
+  {
+   "argv": [
+    "check",
+    "is-active"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "DBUS_SESSION_BUS_ADDRESS": "unix:path=/x"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "active",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "units": [
+      [
+       [
+        "graphical-session.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "",
+   "tree": []
+  },
+  {
+   "argv": [
+    "check",
+    "is-active",
+    "-v",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@sway.service"
+      ]
+     ],
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "DBUS_SESSION_BUS_ADDRESS": "unix:path=/x"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "inactive_verbose",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "units": [
+      [],
+      [
+       [
+        "graphical-session.target",
+        "x",
+        "inactive"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "No units matched. Listing other relevant units:\n  1 inactive:\n    graphical-session.target (x)\n",
+   "tree": []
+  }
+ ],
  "prepare": [
   {
    "argv": [
@@ -1587,7 +2263,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2273,7 +2949,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\noops\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2387,7 +3063,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nmsg\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2512,7 +3188,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nMarking variables for later cleanup from systemd user manager on stop:\n  A\nExporting variables to systemd user manager:\n  A\nRemoving variables from systemd user manager:\n  HOME\n  LANG\n  PATH\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2641,7 +3317,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nAdding to always_export set: BAR\nAdding to never_export set: FOO\nMarking variables for later cleanup from systemd user manager on stop:\n  BAR\n  PATH\n  UWSM_ALWAYS_EXPORT_VARNAMES\n  UWSM_NEVER_EXPORT_VARNAMES\nExporting variables to systemd user manager:\n  BAR (already set)\n  PATH (already set)\n  UWSM_ALWAYS_EXPORT_VARNAMES\n  UWSM_NEVER_EXPORT_VARNAMES\nRemoving variables from systemd user manager:\n  HOME\n  LANG\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2768,7 +3444,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nMarking variables for later cleanup from systemd user manager on stop:\n  PATH\nExporting variables to systemd user manager:\n  PATH (already set)\nRemoving variables from systemd user manager:\n  DISPLAY\n  OLDVAR\n  XDG_SEAT\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2884,7 +3560,7 @@
    "stdout": "Preparing environment for Hyprland - Tiling...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -2980,7 +3656,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -3103,7 +3779,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nAlso exporting vars to dbus environment (consider switching to dbus-broker)\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -3217,7 +3893,7 @@
    "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     },
@@ -3242,7 +3918,7 @@
    "exec": null,
    "exit": 1,
    "files": {
-    "run/uwsm/env_login": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C"
+    "run/uwsm/env_login": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2"
    },
    "login": "u",
    "name": "resolve_error",
@@ -3294,7 +3970,7 @@
    "stdout": "",
    "tree": [
     {
-     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "content": "LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME\u0000XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2",
      "kind": "file",
      "path": "run/uwsm/env_login"
     }
@@ -5292,6 +5968,2551 @@
    "[...]",
    "D-032"
   ]
+ ],
+ "start": [
+  {
+   "argv": [
+    "start",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "plain",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-n",
+    "hypr.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "dry_run",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: hypr.desktop\n          Command Line: Hyprland\n      Plugin/binary ID: hyprland\n Initial Desktop Names: Hyprland\n                  Name: Hyprland - Tiling\n           Description: Dynamic tiling\n\nWill create dir \"$ROOT/run/systemd/user/\"\nWill create unit subdir \"wayland-wm-env@hypr.desktop.service.d/\" (run).\nWill create \"wayland-wm-env@hypr.desktop.service.d/50_custom.conf\" (run).\nWill create unit subdir \"wayland-wm@hypr.desktop.service.d/\" (run).\nWill create \"wayland-wm@hypr.desktop.service.d/50_custom.conf\" (run).\nWill create unit subdir \"app-@autostart.service.d/\" (run).\nWill create \"app-@autostart.service.d/slice-tweak.conf\" (run).\nWill create unit subdir \"app-flatpak-.scope.d/\" (run).\nWill create \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nWill create unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nWill create \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nWill reload systemd user manager.\nWill start hypr.desktop...\nDry Run Mode. Will not go further.\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-o",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   },
+   "name": "only_generate",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nOnly unit creation was requested. Will not go further.\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "already_active",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "units": [
+      [
+       [
+        "graphical-session.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    },
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "A compositor or graphical-session* target is already active!\n",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nMatched 1 units, 1 active:\n  graphical-session.target (x)\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-n",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "already_active_dry",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "units": [
+      [
+       [
+        "graphical-session.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    },
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "A compositor or graphical-session* target is already active!\n",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nMatched 1 units, 1 active:\n  graphical-session.target (x)\n...but this is dry run, so the dream continues.\nWill create dir \"$ROOT/run/systemd/user/\"\nWill create unit subdir \"app-@autostart.service.d/\" (run).\nWill create \"app-@autostart.service.d/slice-tweak.conf\" (run).\nWill create unit subdir \"app-flatpak-.scope.d/\" (run).\nWill create \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nWill create unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nWill create \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nWill reload systemd user manager.\nWill start sway...\nDry Run Mode. Will not go further.\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-G",
+    "2",
+    "sway"
+   ],
+   "calls": {
+    "session": [],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "graphical_abort",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "jobs": [
+      [
+       [
+        "graphical.target",
+        "start"
+       ]
+      ]
+     ],
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [
+    1.0,
+    1.0
+   ],
+   "stderr": "System has not reached graphical.target. Aborting.\n",
+   "stdout": "graphical.target is queued for start, waiting for 2s...\n1 0\nTimed out.\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-g",
+    "1",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "graphical_warn",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "jobs": [
+      [
+       [
+        "graphical.target",
+        "start"
+       ]
+      ]
+     ],
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [
+    1.0,
+    5.0
+   ],
+   "stderr": "",
+   "stdout": "graphical.target is queued for start, waiting for 1s...\n0\nTimed out.\nSystem has not reached graphical.target.\nIt might be a good idea to check default system target or screen for this\nwith a condition, i.e. via \"uwsm check may-start\".\nWill continue in 5 seconds...\n\nSelected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-g",
+    "1",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "UWSM_SILENT_START": "2",
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "1",
+     "UWSM_SH_NO_WARN": "1"
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000UWSM_SILENT_START=2\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "silent",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "jobs": [
+      [
+       [
+        "graphical.target",
+        "start"
+       ]
+      ]
+     ],
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [
+    1.0
+   ],
+   "stderr": "",
+   "stdout": "Timed out.\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "UWSM_SILENT_START": "maybe",
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000UWSM_SILENT_START=maybe\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "silent_invalid",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Expected boolean or numeric or empty value for UWSM_SILENT_START, got \"maybe\", assuming False\nSelected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "default",
+    "--",
+    "-ignored"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.desktop.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "home/.config/uwsm/default-id": "sway.desktop\n",
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway.desktop\nDescription=Environment preloader for Sway, An i3-compatible Wayland compositor\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -D sway:wlroots -- %I\n",
+    "run/systemd/user/wayland-wm@sway.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway.desktop\nDescription=Main service for Sway, An i3-compatible Wayland compositor\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "select_default",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Could not get terminal width, assuming 128\nDefault compositor ID unchanged: sway.desktop.\nSelected compositor ID: sway.desktop\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway:wlroots\n                  Name: Sway\n           Description: An i3-compatible Wayland compositor\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@sway.desktop.service.d/\" (run).\nCreated \"wayland-wm-env@sway.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@sway.desktop.service.d/\" (run).\nCreated \"wayland-wm@sway.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway.desktop and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    },
+    {
+     "content": "sway.desktop\n",
+     "kind": "file",
+     "path": "home/.config/uwsm/default-id"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "select"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "columns": 80,
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@hypr.desktop:debug.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "home/.config/uwsm/default-id": "hypr.desktop:debug\n",
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@hypr.desktop:debug.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hypr.desktop:debug\nDescription=Environment preloader for Hyprland - Tiling, Dynamic tiling\n",
+    "run/systemd/user/wayland-wm@hypr.desktop:debug.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hypr.desktop:debug\nDescription=Main service for Hyprland - Tiling, Dynamic tiling\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "select_menu",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ],
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Saved default compositor ID: hypr.desktop:debug.\nSelected compositor ID: hypr.desktop:debug\n          Command Line: Hyprland --debug\n      Plugin/binary ID: hyprland\n Initial Desktop Names: Hyprland\n                  Name: Hyprland - Tiling\n           Description: Dynamic tiling\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@hypr.desktop:debug.service.d/\" (run).\nCreated \"wayland-wm-env@hypr.desktop:debug.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@hypr.desktop:debug.service.d/\" (run).\nCreated \"wayland-wm@hypr.desktop:debug.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting hypr.desktop:debug and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    0,
+    "hypr.desktop:debug"
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "columns": 80,
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "select_none",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "No compositor was selected!\n",
+   "stdout": "",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "--",
+    "$ROOT/bin/sway",
+    "-d"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I $ROOT/bin/sway\n",
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I $ROOT/bin/sway -d\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "hardcode_path",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: $ROOT/bin/sway -d\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@sway.service.d/\" (run).\nCreated \"wayland-wm-env@sway.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@sway.service.d/\" (run).\nCreated \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-U",
+    "home",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "home/.config/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "home/.config/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "home_rung",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/home/.config/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (home).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (home).\nCreated unit subdir \"app-flatpak-.scope.d/\" (home).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (home).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (home).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (home).\nRemoved \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm@sway.service.d\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    },
+    {
+     "content": "[Unit]\nX-UWSMMark=sway\n",
+     "kind": "file",
+     "path": "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "-t",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "no_tweaks",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nUnits unchanged.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "--",
+    "sway",
+    "x y",
+    "it's",
+    ""
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@sway.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' 'x y' 'it'\"'\"'s' ''\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "quoting",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway 'x y' 'it'\"'\"'s' ''\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm@sway.service.d/\" (run).\nCreated \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "uwsm-wrap.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@uwsm\\x2dwrap.desktop.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@uwsm\\x2dwrap.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=uwsm-wrap.desktop\nDescription=Environment preloader for Nested, An i3-compatible Wayland compositor\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -D sway:wlroots:nested -- %I\n",
+    "run/systemd/user/wayland-wm@uwsm\\x2dwrap.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=uwsm-wrap.desktop\nDescription=Main service for Nested, An i3-compatible Wayland compositor\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "entry_nested",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Entry \"uwsm-wrap.desktop\" uses uwsm, reparsing args...\nSelected compositor ID: uwsm-wrap.desktop\n          Command Line: sway --extra\n      Plugin/binary ID: sway\n Initial Desktop Names: sway:wlroots:nested\n                  Name: Nested\n           Description: An i3-compatible Wayland compositor\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@uwsm\\x2dwrap.desktop.service.d/\" (run).\nCreated \"wayland-wm-env@uwsm\\x2dwrap.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@uwsm\\x2dwrap.desktop.service.d/\" (run).\nCreated \"wayland-wm@uwsm\\x2dwrap.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting uwsm-wrap.desktop and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "nocomment.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@nocomment.desktop.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@nocomment.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=nocomment.desktop\nDescription=Environment preloader for Plain\n",
+    "run/systemd/user/wayland-wm@nocomment.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=nocomment.desktop\nDescription=Main service for Plain\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "description_none",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: nocomment.desktop\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: Plain\n           Description: None\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@nocomment.desktop.service.d/\" (run).\nCreated \"wayland-wm-env@nocomment.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@nocomment.desktop.service.d/\" (run).\nCreated \"wayland-wm@nocomment.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting nocomment.desktop and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "multiline.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "deviation": "D-035, D-034",
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": {
+    "argv": [
+     "$ROOT/bin/sh",
+     "-c",
+     "exec 3>&1 4>&2; exec \"$@\"",
+     "$ROOT/bin/sh",
+     "systemd-cat",
+     "--identifier=uwsm",
+     "--stderr-priority=err",
+     "--",
+     "$ROOT/bin/sh",
+     "/usr/libexec/uwsm/signal-handler.sh",
+     "wayland-session-envelope@multiline.desktop.target"
+    ],
+    "env": {
+     "UWSM_SH_NO_STDOUT": "",
+     "UWSM_SH_NO_WARN": ""
+    }
+   },
+   "exit": 0,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@multiline.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=multiline.desktop\nDescription=Environment preloader for Multi, line\nbreak\n",
+    "run/systemd/user/wayland-wm@multiline.desktop.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=multiline.desktop\nDescription=Main service for Multi, line\nbreak\n",
+    "run/uwsm/env_login": "HOME=$ROOT/home\u0000MANAGERPID=4243\u0000PATH=$ROOT/bin:$ROOT/menu\u0000XDG_CONFIG_DIRS=$ROOT/etc/xdg\u0000XDG_CONFIG_HOME=$ROOT/home/.config\u0000XDG_DATA_DIRS=$ROOT/usr/share\u0000XDG_DATA_HOME=$ROOT/home/.local/share\u0000XDG_RUNTIME_DIR=$ROOT/run\u0000XDG_SEAT=seat0\u0000XDG_VTNR=1",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_VTNR=1\n"
+   },
+   "name": "multiline_comment",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Selected compositor ID: multiline.desktop\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: Multi\n           Description: line\nbreak\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@multiline.desktop.service.d/\" (run).\nCreated \"wayland-wm-env@multiline.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"wayland-wm@multiline.desktop.service.d/\" (run).\nCreated \"wayland-wm@multiline.desktop.service.d/50_custom.conf\" (run).\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting multiline.desktop and waiting while it is running...\n",
+   "systemctl_rc": 0,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "start",
+    "sway"
+   ],
+   "builtin_error": true,
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "graphical-session-pre.target",
+       "wayland-session-pre@*.target",
+       "graphical-session.target",
+       "wayland-session@*.target",
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "graphical.target"
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_VTNR": "1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   },
+   "name": "bindpid_fails",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@4242.service"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {},
+    "system": {
+     "units": [
+      [
+       [
+        "graphical.target",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "Command '['systemctl', '--user', 'start', 'wayland-session-bindpid@4242.service']' returned non-zero exit status 1.\n",
+   "stdout": "Selected compositor ID: sway\n          Command Line: sway\n      Plugin/binary ID: sway\n Initial Desktop Names: sway\n                  Name: \n           Description:\n\nCreated dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nReloading systemd user manager.\nStarting sway and waiting while it is running...\n",
+   "systemctl_rc": 1,
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/systemd"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/systemd"
+    }
+   ]
+  }
+ ],
+ "stop": [
+  {
+   "argv": [
+    "stop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "not_running",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {}
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nCompositor is not running.\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "stop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "stop_unit",
+      "wayland-wm@sway.service",
+      "replace"
+     ],
+     [
+      "list_systemd_jobs"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "running",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "jobs": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "stop",
+        "/job/1"
+       ]
+      ],
+      []
+     ],
+     "stop_job": "/job/1",
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [
+    0.1
+   ],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nFound running compositor wayland-wm@sway.service.\nSent stop job.\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "stop",
+    "-n"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "dry_run",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nWill stop compositor wayland-wm@sway.service.\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "stop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "stop_unit",
+      "wayland-wm@sway.service",
+      "replace"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "UWSM_STOP_JOB_MODE": "bogus"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "bad_job_mode",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "stop_job": "/job/1",
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nFound running compositor wayland-wm@sway.service.\nExpected fail|replace|replace-irreversibly from UWSM_STOP_JOB_MODE, got \"bogus\", ignored and set to \"replace\".\nSent stop job.\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "stop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "stop_unit",
+      "wayland-wm@sway.service",
+      "replace"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "multiple",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "stop_job": "/job/1",
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "active"
+       ],
+       [
+        "wayland-wm@hypr.service",
+        "y",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nMultiple compositor units found: wayland-wm@sway.service, wayland-wm@hypr.service!\nFound running compositor wayland-wm@sway.service.\nSent stop job.\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "stop",
+    "-r"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "reload_systemd"
+     ],
+     [
+      "list_systemd_jobs"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "remove_all",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {}
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nCompositor is not running.\nRemoved \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm@sway.service.d\" (run).\nReloading systemd user manager.\n",
+   "tree": [
+    {
+     "content": "[Unit]\nX-UWSMMark=sway\n",
+     "kind": "file",
+     "path": "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "stop",
+    "-r",
+    "tweaks"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "remove_marks_unchanged",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {}
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Stopping compositor...\nCompositor is not running.\nUnits unchanged.\n",
+   "tree": []
+  }
  ],
  "waitenv": [
   {

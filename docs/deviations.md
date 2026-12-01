@@ -225,3 +225,31 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** only breaks after hyphens. Only where a long comment is cut changes.
 - **Why:** the em-dash rules are a large regex for a cosmetic difference.
 - **Test:** `cmd::select::tests::em_dash_is_not_a_break_point_d032`.
+
+## D-033: `finalize` exits 1 on errors
+
+- **Python:** prints the error (with a notification) and falls off `main()`, so the exit code is 0.
+- **Rust:** exits 1.
+- **Why:** callers (compositor configs, units) should see the failure.
+- **Test:** `cmd::finalize::tests::finalize_error_exits_1_d033`.
+
+## D-034: the start banner isn't re-indented by multi-line values
+
+- **Python:** dedents the banner after inserting values; a newline inside a value (Comment `line\nbreak`) stops the dedent and every line keeps 20–38 spaces.
+- **Rust:** the banner keeps its layout; only the continuation line of the value is unindented.
+- **Why:** cosmetic fix.
+- **Test:** `cmd::start::tests::banner_keeps_layout_with_multiline_values_d034`.
+
+## D-035: file descriptors 3 and 4 are set up by a shell
+
+- **Python:** `dup2`s stdout and stderr to fds 3 and 4, then execs `systemd-cat`.
+- **Rust:** execs `sh -c 'exec 3>&1 4>&2; exec "$@"'` in front of the same `systemd-cat` command. Same PID, same fds; one extra exec.
+- **Why:** safe Rust can't target fd numbers (`unsafe_code = "forbid"`).
+- **Test:** `cmd::start::tests::start_execs_through_fd_wrapper_d035`.
+
+## D-036: programs exec'd by uwsm start with default `SIGPIPE`
+
+- **Python:** ignores `SIGPIPE`, and `os.exec*` hands that on to the compositor, the `systemd-cat` chain and `systemd-notify`.
+- **Rust:** `std::process` resets it to default before exec.
+- **Why:** keeping it ignored needs `unsafe`. Default `SIGPIPE` is what programs normally start with.
+- **Test:** `cmd::tests::children_start_with_default_sigpipe_d036` (plan 7's checklist also checks the live compositor).

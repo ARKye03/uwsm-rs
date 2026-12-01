@@ -2,9 +2,13 @@
 
 pub mod cleanup_env;
 pub mod exec;
+pub mod finalize;
+pub mod is_active;
 pub mod login;
 pub mod prepare_env;
 pub mod select;
+pub mod start;
+pub mod stop;
 #[cfg(test)]
 pub(crate) mod testutil;
 pub mod waitenv;
@@ -237,6 +241,23 @@ mod tests {
             deps.runtime_dir().unwrap_err().to_string(),
             "'XDG_RUNTIME_DIR'"
         );
+    }
+
+    #[test]
+    fn children_start_with_default_sigpipe_d036() {
+        let argv: Vec<OsString> = ["/bin/sh", "-c", "grep ^SigIgn: /proc/self/status"]
+            .map(OsString::from)
+            .to_vec();
+        let out = RealHost
+            .capture(
+                &argv,
+                &Env::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
+            )
+            .unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        let mask =
+            u64::from_str_radix(text.trim().trim_start_matches("SigIgn:").trim(), 16).unwrap();
+        assert_eq!(mask & (1 << 12), 0, "{text}");
     }
 
     #[test]
