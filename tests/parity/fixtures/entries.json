@@ -2737,6 +2737,63 @@
    "stdout": ""
   }
  ],
+ "neg_cache": {
+  "read": [
+   {
+    "content": "/a;1.5\n/b;1700000000.0\n",
+    "exists_after": true,
+    "result": {
+     "/a": 1.5,
+     "/b": 1700000000.0
+    }
+   },
+   {
+    "content": "/a;1.5\n\n",
+    "exists_after": false,
+    "result": {
+     "/a": 1.5
+    }
+   },
+   {
+    "content": "/a;x\n",
+    "exists_after": false,
+    "result": {}
+   },
+   {
+    "content": "/a;b;1\n",
+    "exists_after": false,
+    "result": {}
+   },
+   {
+    "content": "/a;1.5",
+    "exists_after": true,
+    "result": {
+     "/a": 1.5
+    }
+   },
+   {
+    "content": "/a ; 2\n",
+    "exists_after": true,
+    "result": {
+     "/a ": 2.0
+    }
+   }
+  ],
+  "write": [
+   {
+    "content": "/a;1.5\n/b;1700000000.0\n/c;1700000000.123456\n",
+    "data": {
+     "/a": 1.5,
+     "/b": 1700000000.0,
+     "/c": 1700000000.123456
+    }
+   },
+   {
+    "content": "",
+    "data": {}
+   }
+  ]
+ },
  "normalize": [
   [
    "de",
@@ -6323,6 +6380,567 @@
     "\\;"
    ]
   ]
+ ],
+ "terminal": [
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "search",
+   "neg_cache": [
+    "$ROOT/home/.local/share/applications/notterm.desktop;1700000000.0"
+   ],
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=NotTerm\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/notterm.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "explicit",
+   "neg_cache": null,
+   "result": {
+    "action": "new-window",
+    "default_execargs": {
+     "term-a.desktop": "--exec"
+    },
+    "entry_id": "term-b.desktop",
+    "filename": "$ROOT/usr/share/applications/term-b.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=B\nExec=term\nCategories=System;TerminalEmulator;\nActions=new-window;\n\n[Desktop Action new-window]\nName=NW\nExec=term --nw\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-b.desktop"
+    },
+    {
+     "content": "# c\n\nterm-b.desktop:new-window\nterm-a.desktop\n-term-c.desktop\n+term-a.desktop\n-term-a.desktop\n/execarg_default:term-a.desktop:--exec\n/execarg_default:term-a.desktop:-x\ngarbage line\n0bad.desktop\nx.desktop:bad_action\nterm-a.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "explicit-fallthrough",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=T\nExec=term\nCategories=System;TerminalEmulator;\nTryExec=nobin\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-t.desktop"
+    },
+    {
+     "content": "gone.desktop\nterm-t.desktop\nterm-a.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "exclude",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-z.desktop",
+    "filename": "$ROOT/usr/share/applications/term-z.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Z\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-z.desktop"
+    },
+    {
+     "content": "-term-a.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_CURRENT_DESKTOP": "sway:GNOME",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "desktop-list",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-h.desktop",
+    "filename": "$ROOT/usr/share/applications/term-h.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=s\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-s.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=h\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-h.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=u\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-u.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=o\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-o.desktop"
+    },
+    {
+     "content": "term-s.desktop\n",
+     "kind": "file",
+     "path": "etc/xdg/sway-xdg-terminals.list"
+    },
+    {
+     "content": "term-h.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    },
+    {
+     "content": "term-u.desktop\n",
+     "kind": "file",
+     "path": "usr/share/xdg-terminal-exec/xdg-terminals.list"
+    },
+    {
+     "content": "term-o.desktop\n",
+     "kind": "file",
+     "path": "home/other/share/xdg-terminal-exec/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "none",
+   "neg_cache": null,
+   "result": {
+    "error": "Could not find a Terminal Emulator application"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=NotTerm\nExec=okbin\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/notterm.desktop"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "cache-hit",
+   "neg_cache": [
+    "$ROOT/home/.local/share/applications/term-a.desktop;1700000000.0"
+   ],
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-z.desktop",
+    "filename": "$ROOT/usr/share/applications/term-z.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Z\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-z.desktop"
+    },
+    {
+     "content": "$ROOT/home/.local/share/applications/term-a.desktop;1700000000.0\n",
+     "kind": "file",
+     "path": "home/.cache/uwsm-not-terminals"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "cache-stale",
+   "neg_cache": [
+    "$ROOT/home/.local/share/applications/term-a.desktop;1.0"
+   ],
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/home/.local/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Z\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-z.desktop"
+    },
+    {
+     "content": "$ROOT/home/.local/share/applications/term-a.desktop;1.0\n",
+     "kind": "file",
+     "path": "home/.cache/uwsm-not-terminals"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "showin",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-z.desktop",
+    "filename": "$ROOT/usr/share/applications/term-z.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\nOnlyShowIn=X-Other;\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Z\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-z.desktop"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "crlf-bom",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=X\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-x.desktop"
+    },
+    {
+     "content": "\ufeffterm-x.desktop\r\nterm-a.desktop\r\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "list-is-dir",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "[Errno 21] Is a directory: '$ROOT/home/.config/xdg-terminals.list'\n",
+   "stdout_builtin": true,
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "kind": "dir",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ]
+  },
+  {
+   "deviation": "D-020",
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "broken-link",
+   "neg_cache": null,
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "kind": "symlink",
+     "path": "home/.local/share/applications/dangling.desktop",
+     "target": "$ROOT/nowhere"
+    }
+   ]
+  },
+  {
+   "deviation": "D-019",
+   "env": {
+    "HOME": "$ROOT/home",
+    "PATH": "$ROOT/bin",
+    "XDG_CACHE_HOME": "$ROOT/home/.cache",
+    "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+    "XDG_CONFIG_HOME": "$ROOT/home/.config",
+    "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+    "XDG_DATA_HOME": "$ROOT/home/.local/share"
+   },
+   "name": "badexec",
+   "neg_cache": [
+    "$ROOT/home/.local/share/applications/term-q.desktop;1700000000.0"
+   ],
+   "result": {
+    "action": null,
+    "default_execargs": {},
+    "entry_id": "term-a.desktop",
+    "filename": "$ROOT/usr/share/applications/term-a.desktop"
+   },
+   "stdout": "",
+   "tree": [
+    {
+     "content": "#!/bin/sh\n",
+     "kind": "file",
+     "mode": 493,
+     "path": "bin/term"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=A\nExec=term\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "usr/share/applications/term-a.desktop"
+    },
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=Q\nExec=term a|b\nCategories=System;TerminalEmulator;\n",
+     "kind": "file",
+     "path": "home/.local/share/applications/term-q.desktop"
+    }
+   ]
+  }
  ],
  "tokenize": [
   [

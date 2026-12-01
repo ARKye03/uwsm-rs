@@ -37,12 +37,11 @@ pub(crate) fn build_tree(root: &Path, tree: &Value) {
                         .iter()
                         .map(|x| u8::try_from(x.as_u64().unwrap()).unwrap())
                         .collect(),
-                    None => e
-                        .get("content")
-                        .and_then(Value::as_str)
-                        .unwrap_or_default()
-                        .as_bytes()
-                        .to_vec(),
+                    None => sub_root(
+                        e.get("content").and_then(Value::as_str).unwrap_or_default(),
+                        root,
+                    )
+                    .into_bytes(),
                 };
                 fs::write(&p, bytes).unwrap();
                 let mtime = e

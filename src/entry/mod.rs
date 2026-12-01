@@ -7,6 +7,7 @@ mod exec;
 mod find;
 pub mod locale;
 mod main_arg;
+mod terminal;
 #[cfg(test)]
 pub(crate) mod testutil;
 mod validator;
@@ -20,6 +21,9 @@ pub use exec::{
 };
 pub use find::{NegCache, ParserAction, entry_parser_by_ids, entry_parser_session, find_entries};
 pub use main_arg::MainArg;
+pub use terminal::{
+    Terminal, entry_parser_terminal, find_terminal_entry, read_neg_cache, write_neg_cache,
+};
 
 use std::ffi::OsString;
 use std::path::PathBuf;

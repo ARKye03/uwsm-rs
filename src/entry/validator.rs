@@ -1,7 +1,7 @@
 //! Error-level port of pyxdg's `DesktopEntry.validate()`. Warnings are not computed (D-018).
 
 use super::desktop_entry::{DesktopEntry, split_list};
-use crate::misc::py_strip;
+use crate::misc::py_float;
 
 const MAIN_CATEGORIES: [&str; 13] = [
     "AudioVideo",
@@ -160,15 +160,8 @@ enum Check {
 }
 
 /// Python `float(s)` succeeds.
-// shortcut: non-ASCII digits rejected, extend if a real entry uses them.
 pub(crate) fn py_float_ok(s: &str) -> bool {
-    let s = py_strip(s);
-    let b = s.as_bytes();
-    let underscores_ok = b.iter().enumerate().all(|(i, &c)| {
-        c != b'_'
-            || (i > 0 && b[i - 1].is_ascii_digit() && b.get(i + 1).is_some_and(u8::is_ascii_digit))
-    });
-    underscores_ok && s.replace('_', "").parse::<f64>().is_ok()
+    py_float(s).is_some()
 }
 
 /// `key` is `base` plus an optional pyxdg locale suffix (`xdg.Locale.regex`).

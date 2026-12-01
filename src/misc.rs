@@ -155,6 +155,22 @@ pub fn py_relpath(path: &OsStr, start: &OsStr, cwd: &Path) -> OsString {
     OsString::from_vec(parts.join(&b'/'))
 }
 
+/// Python `float(s)`: surrounding whitespace and `_` between digits allowed, `inf`/`nan` in any case.
+// shortcut: non-ASCII digits rejected, extend if a real value uses them.
+#[must_use]
+pub fn py_float(s: &str) -> Option<f64> {
+    let s = py_strip(s);
+    let b = s.as_bytes();
+    let underscores_ok = b.iter().enumerate().all(|(i, &c)| {
+        c != b'_'
+            || (i > 0 && b[i - 1].is_ascii_digit() && b.get(i + 1).is_some_and(u8::is_ascii_digit))
+    });
+    if !underscores_ok {
+        return None;
+    }
+    s.replace('_', "").parse().ok()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

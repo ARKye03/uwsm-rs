@@ -134,3 +134,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** the scanning parsers drop such an entry like one that failed its checks. Looking an entry up by ID still reports the error.
 - **Why:** one bad entry in a data dir shouldn't break the whole menu or search.
 - **Test:** `entry::find::tests::find_fixtures_match` (case `badexec`, tagged `D-019`).
+
+## D-020: a broken `.desktop` symlink doesn't break the terminal search
+
+- **Python:** the terminal search calls `os.path.getmtime` on a broken `.desktop` symlink to cache it, which raises `FileNotFoundError`, so `app -T` fails.
+- **Rust:** an entry whose mtime can't be read is not cached and not rejected; the search goes on.
+- **Why:** one dangling symlink in a data dir shouldn't make every terminal launch fail.
+- **Test:** `entry::terminal::tests::terminal_fixtures_match` (case `broken-link`, tagged `D-020`).

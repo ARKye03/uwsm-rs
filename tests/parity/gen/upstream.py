@@ -68,7 +68,7 @@ def build_tree(root, tree):
         elif e["kind"] == "symlink":
             p.symlink_to(e["target"].replace("$ROOT", str(root)))
         else:
-            p.write_bytes(bytes(e["bytes"]) if "bytes" in e else e.get("content", "").encode())
+            p.write_bytes(bytes(e["bytes"]) if "bytes" in e else e.get("content", "").replace("$ROOT", str(root)).encode())
             mtime = e.get("mtime", 1700000000.0)
             os.utime(p, (mtime, mtime))
             modes.append((p, e.get("mode", 0o644)))

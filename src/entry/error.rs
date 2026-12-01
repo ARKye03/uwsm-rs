@@ -37,4 +37,6 @@ pub enum EntryError {
     },
     #[error(transparent)]
     Io(#[from] std::io::Error),
+    #[error("Could not find a Terminal Emulator application")]
+    NoTerminal,
 }

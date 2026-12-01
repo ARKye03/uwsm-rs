@@ -380,6 +380,127 @@ def gen_find(m):
     return out
 
 
+
+NEG_READ = ["/a;1.5\n/b;1700000000.0\n", "/a;1.5\n\n", "/a;x\n", "/a;b;1\n", "/a;1.5", "/a ; 2\n"]
+NEG_WRITE = [{"/a": 1.5, "/b": 1700000000.0, "/c": 1700000000.123456}, {}]
+TERM_ENV = {"HOME": "$ROOT/home", "XDG_CONFIG_HOME": "$ROOT/home/.config", "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+            "XDG_DATA_HOME": "$ROOT/home/.local/share", "XDG_DATA_DIRS": "$ROOT/usr/share:$ROOT/home/other/share",
+            "XDG_CACHE_HOME": "$ROOT/home/.cache", "PATH": "$ROOT/bin"}
+HA = "home/.local/share/applications/"
+CACHE = "home/.cache/uwsm-not-terminals"
+
+
+def term(name, extra=""):
+    return f"[Desktop Entry]\nType=Application\nName={name}\nExec=term\nCategories=System;TerminalEmulator;\n{extra}"
+
+
+def tfile(path, content, **kw):
+    return dict({"path": path, "kind": "file", "content": content}, **kw)
+
+
+TBIN = [tfile("bin/term", "#!/bin/sh\n", mode=0o755)]
+NOTTERM = tfile(HA + "notterm.desktop", app_text("NotTerm"))
+TERM_A_SYS = tfile(SA + "term-a.desktop", term("A"))
+TERM_CASES = [
+    {"name": "search", "tree": [NOTTERM, TERM_A_SYS]},
+    {"name": "explicit", "tree": [TERM_A_SYS, tfile(SA + "term-b.desktop", term(
+        "B", "Actions=new-window;\n\n[Desktop Action new-window]\nName=NW\nExec=term --nw\n")),
+        tfile("home/.config/xdg-terminals.list",
+              "# c\n\nterm-b.desktop:new-window\nterm-a.desktop\n-term-c.desktop\n+term-a.desktop\n-term-a.desktop\n"
+              "/execarg_default:term-a.desktop:--exec\n/execarg_default:term-a.desktop:-x\ngarbage line\n"
+              "0bad.desktop\nx.desktop:bad_action\nterm-a.desktop\n")]},
+    {"name": "explicit-fallthrough", "tree": [TERM_A_SYS, tfile(SA + "term-t.desktop", term("T", "TryExec=nobin\n")),
+        tfile("home/.config/xdg-terminals.list", "gone.desktop\nterm-t.desktop\nterm-a.desktop\n")]},
+    {"name": "exclude", "tree": [tfile(HA + "term-a.desktop", term("A")), tfile(SA + "term-z.desktop", term("Z")),
+        tfile("home/.config/xdg-terminals.list", "-term-a.desktop\n")]},
+    {"name": "desktop-list", "env": {"XDG_CURRENT_DESKTOP": "sway:GNOME"}, "tree": [
+        tfile(SA + f"term-{x}.desktop", term(x)) for x in "shuo"] + [
+        tfile("etc/xdg/sway-xdg-terminals.list", "term-s.desktop\n"),
+        tfile("home/.config/xdg-terminals.list", "term-h.desktop\n"),
+        tfile("usr/share/xdg-terminal-exec/xdg-terminals.list", "term-u.desktop\n"),
+        tfile("home/other/share/xdg-terminal-exec/xdg-terminals.list", "term-o.desktop\n")]},
+    {"name": "none", "tree": [NOTTERM]},
+    {"name": "cache-hit", "tree": [tfile(HA + "term-a.desktop", term("A")), tfile(SA + "term-z.desktop", term("Z")),
+        tfile(CACHE, f"$ROOT/{HA}term-a.desktop;1700000000.0\n")]},
+    {"name": "cache-stale", "tree": [tfile(HA + "term-a.desktop", term("A")), tfile(SA + "term-z.desktop", term("Z")),
+        tfile(CACHE, f"$ROOT/{HA}term-a.desktop;1.0\n")]},
+    {"name": "showin", "tree": [tfile(HA + "term-a.desktop", term("A", "OnlyShowIn=X-Other;\n")),
+        tfile(SA + "term-z.desktop", term("Z"))]},
+    {"name": "crlf-bom", "tree": [TERM_A_SYS, tfile(SA + "term-x.desktop", term("X")),
+        tfile("home/.config/xdg-terminals.list", "﻿term-x.desktop\r\nterm-a.desktop\r\n")]},
+    {"name": "list-is-dir", "stdout_builtin": True, "tree": [TERM_A_SYS,
+        {"path": "home/.config/xdg-terminals.list", "kind": "dir"}]},
+    {"name": "broken-link", "tree": [TERM_A_SYS, {"path": HA + "dangling.desktop", "kind": "symlink",
+                                                 "target": "$ROOT/nowhere"}]},
+    {"name": "badexec", "tree": [TERM_A_SYS, tfile(HA + "term-q.desktop", term("Q").replace("Exec=term", "Exec=term a|b"))]},
+]
+
+
+def gen_neg_cache(m):
+    reads, writes = [], []
+    for content in NEG_READ:
+        with tempfile.TemporaryDirectory() as root:
+            set_env({"XDG_CACHE_HOME": root, "HOME": root})
+            p = Path(root) / "uwsm-not-terminals"
+            p.write_text(content)
+            reads.append({"content": content, "result": m.read_neg_cache("not-terminals"), "exists_after": p.exists()})
+    for data in NEG_WRITE:
+        with tempfile.TemporaryDirectory() as root:
+            set_env({"XDG_CACHE_HOME": root + "/sub", "HOME": root})
+            m.write_neg_cache("not-terminals", data)
+            p = Path(root) / "sub" / "uwsm-not-terminals"
+            writes.append({"data": data, "content": p.read_text() if p.exists() else None})
+    set_env({})
+    return {"read": reads, "write": writes}
+
+
+def run_terminal(m, root, case):
+    env = {k: v.replace("$ROOT", root) for k, v in TERM_ENV.items()}
+    env.update(case.get("env", {}))
+    set_env(env)
+    os.chdir(root)
+    m.Terminal.default_execargs = {}
+    m.Terminal.neg_cache = {}
+    rel = lambda s: s.replace(root, "$ROOT")
+    with notify_recorder(), capture(False) as (o, _):
+        try:
+            entry, eid, action = m.find_terminal_entry()
+            result = {"entry_id": eid, "action": action, "filename": rel(entry.getFileName()),
+                      "default_execargs": dict(m.Terminal.default_execargs)}
+        except (RuntimeError, ValueError, OSError) as e:
+            result = {"error": rel(str(e))}
+    cache = Path(root) / CACHE
+    lines = sorted(rel(l) for l in cache.read_text().splitlines()) if cache.exists() else None
+    return {"result": result, "neg_cache": lines, "stdout": rel(o.getvalue())}
+
+
+def gen_terminal(m):
+    out = []
+    for case in TERM_CASES:
+        tree = TBIN + case["tree"]
+        with tempfile.TemporaryDirectory() as root:
+            build_tree(root, tree)
+            res = run_terminal(m, root, case)
+        row = {"name": case["name"], "env": dict(TERM_ENV, **case.get("env", {})), "tree": tree, **res}
+        if case.get("stdout_builtin"):
+            row["stdout_builtin"] = True
+        dev_tree = None
+        if case["name"] == "broken-link":
+            dev_tree, row["deviation"] = [e for e in tree if e["kind"] != "symlink"], "D-020"
+        if case["name"] == "badexec":
+            dev_tree = [tfile(e["path"], e["content"].replace("Exec=term a|b", "Hidden=true\nExec=term a|b"))
+                        if e["path"].endswith("term-q.desktop") else e for e in tree]
+            row["deviation"] = "D-019"
+        if dev_tree is not None:
+            with tempfile.TemporaryDirectory() as root:
+                build_tree(root, dev_tree)
+                row.update(run_terminal(m, root, case))
+        out.append(row)
+    os.chdir(REPO)
+    set_env({})
+    return out
+
+
 def corpus_files():
     return [e["path"] for e in CORPUS if e["path"].startswith("corpus/") and e["path"].endswith(".desktop")]
 
@@ -472,6 +593,8 @@ def main():
             data["check_basic"] = gen_check_basic(m, root, [c["file"] for c in data["validate"]])
             data["showin"] = gen_showin(m, root)
             data["find"] = gen_find(m)
+            data["neg_cache"] = gen_neg_cache(m)
+            data["terminal"] = gen_terminal(m)
             os.chdir(REPO)
             set_env({})
             import xdg.Locale
