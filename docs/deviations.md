@@ -295,3 +295,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** the five `Invalid key: TerminalArg*` errors are exempt, like `ExecArg`.
 - **Why:** these are the xdg-terminal-exec keys uwsm supports.
 - **Test:** `cmd::app::tests::app_terminal_fixtures_match` (case `term_opts_keys`, tagged `D-042`).
+
+## D-043: `-S` silences every instance scope
+
+- **Python:** redirects stdio only on its exec path, so scopes launched per instance keep printing.
+- **Rust:** `-S` silences each instance scope too.
+- **Why:** the flag means the same for one launch or many.
+- **Test:** `tests/app_cli.rs::instances_scopes_are_silenced_d043`.

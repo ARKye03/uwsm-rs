@@ -61,7 +61,13 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
                 AuxCommand::AppDaemon => not_ported(command),
             }
         }
-        _ => not_ported(command),
+        Command::App(a) => match cmd::app::run(a) {
+            Ok(c) => Ok(c),
+            Err(e) => {
+                output::error_notify(&e);
+                Ok(1)
+            }
+        },
     }
 }
 

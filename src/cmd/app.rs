@@ -3,7 +3,7 @@
 use std::ffi::{OsStr, OsString};
 use std::os::unix::ffi::OsStrExt;
 
-use crate::cli::{AppArgs, Silent};
+use crate::cli::{AppArgs, AppUnitType, Silent};
 use crate::dbus::{DbusError, DbusInteractions, Level};
 use crate::entry::{
     Context, DesktopEntry, EntryArgs, EntryError, MainArg, Terminal, check_entry_basic,
@@ -12,7 +12,7 @@ use crate::entry::{
 };
 use crate::env::SESSION_SPECIFIC;
 use crate::escape::simple_systemd_escape;
-use crate::misc::{py_normpath, random_hex, sane_split};
+use crate::misc::{py_normpath, random_hex, sane_split, shlex_join};
 use crate::output;
 use crate::xdg::which_in;
 
@@ -456,6 +456,78 @@ pub fn build(
 }
 
 /// python `os.path.splitext(s)[0]`
+fn command(argv: &[OsString], scope_silent: Option<Silent>) -> std::process::Command {
+    use std::process::Stdio;
+    let mut cmd = std::process::Command::new(&argv[0]);
+    cmd.args(&argv[1..]);
+    for v in DESKTOP_ENTRY_VARS {
+        cmd.env_remove(v);
+    }
+    if let Some(s) = scope_silent {
+        if matches!(s, Silent::Out | Silent::Both) {
+            output::debug("silencing scope stdout");
+            cmd.stdout(Stdio::null());
+        }
+        if matches!(s, Silent::Err | Silent::Both) {
+            output::debug("silencing scope stderr");
+            cmd.stderr(Stdio::null());
+        }
+    }
+    cmd
+}
+
+/// Runs `uwsm app`: execs `systemd-run`, or spawns one per instance and reports each exit.
+///
+/// # Errors
+/// Launch planning failures and spawn/exec errors.
+pub fn run(args: &AppArgs) -> anyhow::Result<u8> {
+    use std::os::unix::process::{CommandExt, ExitStatusExt};
+    output::set_prefix(true);
+    let scope_silent = args
+        .silent
+        .filter(|_| args.app_unit_type == AppUnitType::Scope);
+    match build(args, args.silent, &Context::current(), &mut ProcessHost)? {
+        Launch::Single(line) => Err(command(&line, scope_silent).exec().into()),
+        Launch::PerInstance(launches) => {
+            let mut children = Vec::new();
+            for line in &launches {
+                children.push(Some(command(line, scope_silent).spawn()?));
+            }
+            let mut failed = false;
+            while children.iter().any(Option::is_some) {
+                for (slot, line) in children.iter_mut().zip(&launches) {
+                    let Some(child) = slot else { continue };
+                    let Some(status) = child.try_wait()? else {
+                        continue;
+                    };
+                    *slot = None;
+                    let rc = status
+                        .code()
+                        .unwrap_or_else(|| -status.signal().unwrap_or(0));
+                    let cmdline: Vec<String> = line
+                        .iter()
+                        .skip_while(|a| *a != "--")
+                        .skip(1)
+                        .map(|a| a.to_string_lossy().into_owned())
+                        .collect();
+                    let msg = format!(
+                        "systemd-run for \"{}\" returned {rc}.",
+                        shlex_join(&cmdline)
+                    );
+                    if rc == 0 {
+                        output::normal(msg);
+                    } else {
+                        failed = true;
+                        output::error_notify(msg);
+                    }
+                }
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+            Ok(u8::from(failed))
+        }
+    }
+}
+
 fn stem(s: &str) -> &str {
     match s.rsplit_once('.') {
         Some((head, _)) if !head.trim_start_matches('.').is_empty() => head,
