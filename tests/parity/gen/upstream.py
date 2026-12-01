@@ -38,6 +38,24 @@ def clean_env(env):
     os.environ.update(env)
 
 
+ENTRY_KEYS = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG", "PATH", "HOME", "XDG_CURRENT_DESKTOP", "XDG_DATA_HOME",
+              "XDG_DATA_DIRS", "XDG_CONFIG_HOME", "XDG_CONFIG_DIRS", "XDG_CACHE_HOME"]
+
+
+def set_env(env):
+    """clean_env plus locale/XDG/PATH keys, then reload pyxdg's import-time state."""
+    import importlib
+
+    import xdg.BaseDirectory
+    import xdg.Locale
+
+    for key in ENTRY_KEYS:
+        os.environ.pop(key, None)
+    clean_env(env)
+    importlib.reload(xdg.BaseDirectory)
+    xdg.Locale.update()
+
+
 @contextlib.contextmanager
 def upstream_main(upstream):
     with tempfile.TemporaryDirectory() as tmp:
