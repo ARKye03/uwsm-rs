@@ -22,3 +22,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** `DEBUG <rust file>:<line>` and `Debug`-formatted values.
 - **Why:** debug output describes the implementation and can't match.
 - **Test:** `output::tests::debug_text_wraps_with_location_and_markers`.
+
+## D-004: output write errors are ignored
+
+- **Python:** `print` raises `BrokenPipeError`/`OSError` on a closed stream and the command fails.
+- **Rust:** the text is dropped and the command goes on.
+- **Why:** a closed log stream shouldn't change what a command does.
+- **Test:** `closed_output_streams_do_not_panic` (`tests/cli_smoke.rs`).

@@ -1,6 +1,7 @@
 use std::process::ExitCode;
 
 use uwsm::cli::{AuxCommand, CheckCommand, Command, parse_args};
+use uwsm::output;
 
 fn name(command: &Command) -> &'static str {
     match command {
@@ -21,16 +22,22 @@ fn name(command: &Command) -> &'static str {
 }
 
 fn main() -> ExitCode {
+    if let Some(w) = output::debug_warning() {
+        output::warning(w);
+    }
     let parsed = match parse_args(std::env::args_os().skip(1).collect(), |k| {
         std::env::var(k).ok()
     }) {
         Ok(p) => p,
         Err(e) => e.exit(),
     };
-    // shortcut: plain eprintln output, replaced by misc print_* port in plan 2.
+    output::debug(format_args!("Args.parsed {:?}", parsed.cli));
     for warning in &parsed.warnings {
-        eprintln!("Warning: {warning}");
+        output::warning(warning);
     }
-    eprintln!("uwsm: {} is not yet ported", name(&parsed.cli.command));
+    output::error(format_args!(
+        "uwsm: {} is not yet ported",
+        name(&parsed.cli.command)
+    ));
     ExitCode::FAILURE
 }
