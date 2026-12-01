@@ -2,6 +2,7 @@
 
 pub mod cli;
 pub mod config;
+pub mod dbus;
 pub mod entry;
 pub mod env;
 pub mod escape;

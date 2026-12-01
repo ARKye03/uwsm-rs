@@ -22,6 +22,7 @@ fn name(command: &Command) -> &'static str {
 }
 
 fn main() -> ExitCode {
+    uwsm::dbus::register_notifier();
     if let Some(w) = output::debug_warning() {
         output::warning(w);
     }
