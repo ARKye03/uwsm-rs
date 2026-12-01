@@ -1,18 +1,72 @@
 //! Small helpers shared across commands.
 
+use std::fmt::Write as _;
+use std::hash::{BuildHasher, RandomState};
+use std::sync::atomic::{AtomicU64, Ordering};
+
 /// Boolean'ish string to bool, as python `str2bool_plus(s)`: numbers are true when > 0,
 /// empty/no/false/n are false, yes/true/y are true (case-insensitive). `None` if neither.
 #[must_use]
 pub fn str2bool(s: &str) -> Option<bool> {
+    str2bool_numeric(s).map(|n| n > 0)
+}
+
+/// Python `str2bool_plus(s, numeric=True)`: numbers as is (saturating at `u64::MAX`),
+/// empty/no/false/n give 0, yes/true/y give 1. `None` if neither.
+#[must_use]
+pub fn str2bool_numeric(s: &str) -> Option<u64> {
     // shortcut: python isnumeric() also accepts non-ASCII digits; ASCII only here, extend if anyone sets such values.
     if !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()) {
-        return Some(s.bytes().any(|b| b != b'0'));
+        return Some(s.bytes().fold(0u64, |n, b| {
+            n.saturating_mul(10).saturating_add(u64::from(b - b'0'))
+        }));
     }
     match s.to_lowercase().as_str() {
-        "" | "no" | "false" | "n" => Some(false),
-        "yes" | "true" | "y" => Some(true),
+        "" | "no" | "false" | "n" => Some(0),
+        "yes" | "true" | "y" => Some(1),
         _ => None,
     }
+}
+
+/// Splits by `delimiter`, but an empty string gives an empty list.
+#[must_use]
+pub fn sane_split(s: &str, delimiter: char) -> Vec<&str> {
+    if s.is_empty() {
+        Vec::new()
+    } else {
+        s.split(delimiter).collect()
+    }
+}
+
+/// `len` random lowercase hex chars. Not cryptographic.
+#[must_use]
+pub fn random_hex(len: usize) -> String {
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let mut out = String::with_capacity(len + 16);
+    while out.len() < len {
+        let n = RandomState::new().hash_one(COUNTER.fetch_add(1, Ordering::Relaxed));
+        let _ = write!(out, "{n:016x}");
+    }
+    out.truncate(len);
+    out
+}
+
+/// Python `str.isspace()` for one char.
+#[must_use]
+pub fn py_space(c: char) -> bool {
+    c.is_whitespace() || ('\x1c'..='\x1f').contains(&c)
+}
+
+/// Python `str.split()` with no arguments.
+#[must_use]
+pub fn py_split(s: &str) -> Vec<&str> {
+    s.split(py_space).filter(|t| !t.is_empty()).collect()
+}
+
+/// Python `str.strip()` with no arguments.
+#[must_use]
+pub fn py_strip(s: &str) -> &str {
+    s.trim_matches(py_space)
 }
 
 #[cfg(test)]
@@ -36,5 +90,66 @@ mod tests {
     #[test]
     fn str2bool_rejects_other_strings() {
         assert_eq!(str2bool("maybe"), None);
+    }
+
+    fn fixture() -> serde_json::Value {
+        serde_json::from_str(include_str!("../tests/parity/fixtures/misc.json")).unwrap()
+    }
+
+    fn s(v: &serde_json::Value) -> &str {
+        v.as_str().unwrap()
+    }
+
+    #[test]
+    fn misc_fixtures_match() {
+        let f = fixture();
+        let mut bad = Vec::new();
+        for row in f["str2bool"].as_array().unwrap() {
+            let want = row[1].as_bool();
+            if str2bool(s(&row[0])) != want {
+                bad.push(format!("str2bool {row}"));
+            }
+        }
+        for row in f["str2bool_numeric"].as_array().unwrap() {
+            if str2bool_numeric(s(&row[0])) != row[1].as_u64() {
+                bad.push(format!("str2bool_numeric {row}"));
+            }
+        }
+        for row in f["sane_split"].as_array().unwrap() {
+            let d = s(&row[1]).chars().next().unwrap();
+            let want: Vec<&str> = row[2].as_array().unwrap().iter().map(s).collect();
+            if sane_split(s(&row[0]), d) != want {
+                bad.push(format!("sane_split {row}"));
+            }
+        }
+        for row in f["split"].as_array().unwrap() {
+            let want: Vec<&str> = row[1].as_array().unwrap().iter().map(s).collect();
+            if py_split(s(&row[0])) != want {
+                bad.push(format!("split {row}"));
+            }
+        }
+        for row in f["strip"].as_array().unwrap() {
+            if py_strip(s(&row[0])) != s(&row[1]) {
+                bad.push(format!("strip {row}"));
+            }
+        }
+        assert!(bad.is_empty(), "mismatches:\n{}", bad.join("\n"));
+    }
+
+    #[test]
+    fn random_hex_has_requested_length_and_charset() {
+        for n in [0, 8, 16, 40] {
+            let h = random_hex(n);
+            assert_eq!(h.len(), n);
+            assert!(
+                h.bytes()
+                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+            );
+        }
+    }
+
+    #[test]
+    fn random_hex_differs_between_calls() {
+        assert_ne!(random_hex(16), random_hex(16));
     }
 }
