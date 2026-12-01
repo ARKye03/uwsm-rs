@@ -64,3 +64,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** sorted by name.
 - **Why:** env maps are `BTreeMap`s; no reader depends on the order.
 - **Test:** `env::tests::save_fixtures_match`.
+
+## D-010: `~user` paths are not expanded
+
+- **Python:** `os.path.expanduser` looks `~user/…` up with `pwd`.
+- **Rust:** `~user/…` stays literal; only `~` and `~/…` use `HOME`.
+- **Why:** no NSS lookup without a new dependency.
+- **Test:** `misc::tests::path_fixtures_match` (row tagged `D-010` in `tests/parity/fixtures/misc.json`).

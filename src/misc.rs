@@ -1,7 +1,10 @@
 //! Small helpers shared across commands.
 
+use std::ffi::{OsStr, OsString};
 use std::fmt::Write as _;
 use std::hash::{BuildHasher, RandomState};
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::path::Path;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 /// Boolean'ish string to bool, as python `str2bool_plus(s)`: numbers are true when > 0,
@@ -67,6 +70,89 @@ pub fn py_split(s: &str) -> Vec<&str> {
 #[must_use]
 pub fn py_strip(s: &str) -> &str {
     s.trim_matches(py_space)
+}
+
+/// Python `posixpath.normpath`, on bytes.
+#[must_use]
+pub fn py_normpath(p: &OsStr) -> OsString {
+    let b = p.as_bytes();
+    if b.is_empty() {
+        return OsString::from(".");
+    }
+    let lead: &[u8] = if b.starts_with(b"//") && !b.starts_with(b"///") {
+        b"//"
+    } else if b.starts_with(b"/") {
+        b"/"
+    } else {
+        b""
+    };
+    let mut parts: Vec<&[u8]> = Vec::new();
+    for part in b.split(|&c| c == b'/') {
+        match part {
+            b"" | b"." => {}
+            b".." => {
+                if !lead.is_empty() && parts.is_empty() {
+                } else if parts.last().is_some_and(|l| *l != b"..") {
+                    parts.pop();
+                } else {
+                    parts.push(part);
+                }
+            }
+            _ => parts.push(part),
+        }
+    }
+    let mut out = lead.to_vec();
+    out.extend(parts.join(&b'/'));
+    if out.is_empty() {
+        out.push(b'.');
+    }
+    OsString::from_vec(out)
+}
+
+/// Python `posixpath.expanduser` with `HOME = home`. `~user` is left as is (D-010).
+#[must_use]
+pub fn py_expanduser(p: &OsStr, home: &OsStr) -> OsString {
+    let b = p.as_bytes();
+    let rest = match b.strip_prefix(b"~") {
+        Some(r) if r.is_empty() || r.starts_with(b"/") => r,
+        _ => return p.to_owned(),
+    };
+    let h = home.as_bytes();
+    let end = h.iter().rposition(|&c| c != b'/').map_or(0, |i| i + 1);
+    let mut out = h[..end].to_vec();
+    out.extend_from_slice(rest);
+    if out.is_empty() {
+        out.push(b'/');
+    }
+    OsString::from_vec(out)
+}
+
+/// Python `posixpath.relpath`, with relative paths made absolute against `cwd`.
+#[must_use]
+pub fn py_relpath(path: &OsStr, start: &OsStr, cwd: &Path) -> OsString {
+    let abs = |p: &OsStr| -> Vec<u8> {
+        let joined = if p.as_bytes().starts_with(b"/") {
+            p.to_owned()
+        } else {
+            cwd.join(p).into_os_string()
+        };
+        py_normpath(&joined).into_vec()
+    };
+    let (p, s) = (abs(path), abs(start));
+    let split = |v: &[u8]| -> Vec<Vec<u8>> {
+        v.split(|&c| c == b'/')
+            .filter(|x| !x.is_empty())
+            .map(<[u8]>::to_vec)
+            .collect()
+    };
+    let (p, s) = (split(&p), split(&s));
+    let i = p.iter().zip(&s).take_while(|(a, b)| a == b).count();
+    let mut parts: Vec<Vec<u8>> = vec![b"..".to_vec(); s.len() - i];
+    parts.extend(p[i..].iter().cloned());
+    if parts.is_empty() {
+        return OsString::from(".");
+    }
+    OsString::from_vec(parts.join(&b'/'))
 }
 
 #[cfg(test)]
@@ -151,5 +237,30 @@ mod tests {
     #[test]
     fn random_hex_differs_between_calls() {
         assert_ne!(random_hex(16), random_hex(16));
+    }
+    fn os(v: &serde_json::Value) -> &OsStr {
+        OsStr::new(s(v))
+    }
+
+    #[test]
+    fn path_fixtures_match() {
+        let f = fixture();
+        let mut bad = Vec::new();
+        for row in f["normpath"].as_array().unwrap() {
+            if py_normpath(os(&row[0])) != os(&row[1]) {
+                bad.push(format!("normpath {row}"));
+            }
+        }
+        for row in f["expanduser"].as_array().unwrap() {
+            if py_expanduser(os(&row[0]), os(&row[1])) != os(&row[2]) {
+                bad.push(format!("expanduser {row}"));
+            }
+        }
+        for row in f["relpath"].as_array().unwrap() {
+            if py_relpath(os(&row[0]), os(&row[1]), Path::new("/")) != os(&row[2]) {
+                bad.push(format!("relpath {row}"));
+            }
+        }
+        assert!(bad.is_empty(), "mismatches:\n{}", bad.join("\n"));
     }
 }
