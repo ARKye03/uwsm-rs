@@ -1,3 +1,4 @@
+mod bench;
 mod install;
 mod render;
 
@@ -21,6 +22,15 @@ enum Task {
     Test,
     /// Build and install the package (layout and options match the old meson build)
     Install(Box<install::InstallOpts>),
+    /// Time `uwsm app -- true` startup (never fails on a slow result)
+    BenchApp {
+        /// Timed runs per binary
+        #[arg(long, default_value_t = 50)]
+        runs: u32,
+        /// Also time this command, e.g. the Python uwsm
+        #[arg(long)]
+        compare: Option<String>,
+    },
 }
 
 fn cargo(args: &[&str]) -> Result<()> {
@@ -48,5 +58,6 @@ fn main() -> Result<()> {
         }
         Task::Test => cargo(&["test", "--workspace", "--locked"]),
         Task::Install(opts) => install::install(&opts),
+        Task::BenchApp { runs, compare } => bench::bench_app(runs, compare.as_deref()),
     }
 }
