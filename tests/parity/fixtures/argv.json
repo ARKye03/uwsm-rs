@@ -1,0 +1,1010 @@
+[
+ {
+  "argv": [
+   "select"
+  ],
+  "env": {},
+  "parsed": {
+   "mode": "select"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "hyprland",
+   "-D",
+   "foo"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "foo",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "hyprland"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "--",
+   "sway",
+   "-d"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "sway",
+    "-d"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "-e",
+   "-D",
+   "a:b",
+   "-N",
+   "Name",
+   "-C",
+   "c",
+   "-F",
+   "-G",
+   "5",
+   "-o",
+   "-n",
+   "-U",
+   "home",
+   "-T",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "a:b",
+   "desktop_names_exclusive": true,
+   "dry_run": true,
+   "gst_abort_seconds": 5,
+   "gst_warn_seconds": 60,
+   "hardcode": true,
+   "mode": "start",
+   "only_generate": true,
+   "tweaks": true,
+   "unit_rung": "home",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "c",
+   "wm_name": "Name"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "-a",
+   "-t",
+   "sway.desktop:action"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": false,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "sway.desktop:action"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "-g",
+   "1",
+   "-G",
+   "2",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "start",
+   "-a",
+   "-e",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "start",
+   "-U",
+   "bogus",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_UNIT_RUNG": "home"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "home",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_UNIT_RUNG": "bogus"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "maybe"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "no"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": false,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "yes"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "stop",
+   "-r"
+  ],
+  "env": {},
+  "parsed": {
+   "dry_run": false,
+   "mode": "stop",
+   "remove_units": null,
+   "unit_rung": "run"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "stop",
+   "-r",
+   "sway"
+  ],
+  "env": {},
+  "parsed": {
+   "dry_run": false,
+   "mode": "stop",
+   "remove_units": "sway",
+   "unit_rung": "run"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "stop",
+   "-n",
+   "-U",
+   "home"
+  ],
+  "env": {},
+  "parsed": {
+   "dry_run": true,
+   "mode": "stop",
+   "remove_units": false,
+   "unit_rung": "home"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "stop"
+  ],
+  "env": {},
+  "parsed": {
+   "dry_run": false,
+   "mode": "stop",
+   "remove_units": false,
+   "unit_rung": "run"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "finalize"
+  ],
+  "env": {},
+  "parsed": {
+   "env_names": [],
+   "mode": "finalize"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "finalize",
+   "A",
+   "B=1"
+  ],
+  "env": {},
+  "parsed": {
+   "env_names": [
+    "A",
+    "B=1"
+   ],
+   "mode": "finalize"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "firefox",
+   "-a",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "x",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "firefox"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": false,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "firefox",
+   "--",
+   "-a",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "firefox",
+    "-a",
+    "x"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": false,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "-s",
+   "b",
+   "-u",
+   "u.scope",
+   "-d",
+   "desc",
+   "firefox"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "firefox"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "b",
+   "terminal": false,
+   "unit_description": "desc",
+   "unit_name": "u.scope",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "-T",
+   "--hold",
+   "-e",
+   "--",
+   "vim",
+   "-p"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "vim",
+    "-p"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": true,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [
+   "--hold",
+   "-e"
+  ],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "-T",
+   "--print-foo",
+   "-s",
+   "b"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "b",
+   "terminal": true,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": [
+   "--print-foo"
+  ]
+ },
+ {
+  "argv": [
+   "app",
+   "-T"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": true,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "app",
+   "-p",
+   "A=1",
+   "-p",
+   "B=2",
+   "-S",
+   "both",
+   "-t",
+   "service",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "service",
+   "cmdline": [
+    "x"
+   ],
+   "mode": "app",
+   "silent": "both",
+   "slice_name": "a",
+   "terminal": false,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": [
+    "A=1",
+    "B=2"
+   ]
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "-S",
+   "bogus",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "app",
+   "x"
+  ],
+  "env": {
+   "UWSM_APP_UNIT_TYPE": "service"
+  },
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "service",
+   "cmdline": [
+    "x"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": false,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "x"
+  ],
+  "env": {
+   "UWSM_APP_UNIT_TYPE": "x"
+  },
+  "parsed": {
+   "app_name": "",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "x"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "a",
+   "terminal": false,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "check",
+   "is-active"
+  ],
+  "env": {},
+  "parsed": {
+   "checker": "is-active",
+   "mode": "check",
+   "verbose": false,
+   "wm": null
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check",
+   "is-active",
+   "-v",
+   "sway"
+  ],
+  "env": {},
+  "parsed": {
+   "checker": "is-active",
+   "mode": "check",
+   "verbose": true,
+   "wm": "sway"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check",
+   "may-start"
+  ],
+  "env": {},
+  "parsed": {
+   "allow_remote": false,
+   "checker": "may-start",
+   "gst_seconds": 60,
+   "mode": "check",
+   "nologin": false,
+   "quiet": false,
+   "verbose": false,
+   "vtnr": [
+    1
+   ]
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "0",
+   "2",
+   "-q",
+   "-i",
+   "-r",
+   "-g",
+   "5"
+  ],
+  "env": {},
+  "parsed": {
+   "allow_remote": true,
+   "checker": "may-start",
+   "gst_seconds": 5,
+   "mode": "check",
+   "nologin": true,
+   "quiet": true,
+   "verbose": false,
+   "vtnr": [
+    0,
+    2
+   ]
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "-v",
+   "-q"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "aux"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "aux",
+   "prepare-env",
+   "sway",
+   "--",
+   "sway",
+   "-d"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "prepare-env",
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "mode": "aux",
+   "wm_cmdline": [
+    "sway",
+    "-d"
+   ],
+   "wm_comment": "",
+   "wm_id": "sway",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "prepare-env",
+   "-D",
+   "a",
+   "-e",
+   "-N",
+   "n",
+   "-C",
+   "c",
+   "sway"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "prepare-env",
+   "desktop_names": "a",
+   "desktop_names_exclusive": true,
+   "mode": "aux",
+   "wm_cmdline": [],
+   "wm_comment": "c",
+   "wm_id": "sway",
+   "wm_name": "n"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "cleanup-env"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "cleanup-env",
+   "mode": "aux"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "exec",
+   "sway.desktop"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "exec",
+   "mode": "aux",
+   "wm_cmdline": [],
+   "wm_id": "sway.desktop"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "exec",
+   "sway",
+   "--",
+   "sway",
+   "--unsupported-gpu"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "exec",
+   "mode": "aux",
+   "wm_cmdline": [
+    "sway",
+    "--unsupported-gpu"
+   ],
+   "wm_id": "sway"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "waitpid",
+   "123"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "waitpid",
+   "mode": "aux",
+   "pid": 123
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "waitpid",
+   "x"
+  ],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "aux",
+   "waitenv"
+  ],
+  "deviation": "D-001",
+  "env": {},
+  "parsed": {
+   "aux_action": "waitenv",
+   "env_names": [],
+   "mode": "aux"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "waitenv",
+   "FOO",
+   "BAR"
+  ],
+  "deviation": "D-001",
+  "env": {},
+  "parsed": {
+   "aux_action": "waitenv",
+   "env_names": [
+    "FOO",
+    "BAR"
+   ],
+   "mode": "aux"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "aux",
+   "app-daemon"
+  ],
+  "env": {},
+  "parsed": {
+   "aux_action": "app-daemon",
+   "mode": "aux"
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "-v"
+  ],
+  "env": {},
+  "exit": 0
+ },
+ {
+  "argv": [
+   "--version"
+  ],
+  "env": {},
+  "exit": 0
+ },
+ {
+  "argv": [
+   "--vers"
+  ],
+  "env": {},
+  "exit": 0
+ },
+ {
+  "argv": [
+   "-h"
+  ],
+  "env": {},
+  "exit": 0
+ },
+ {
+  "argv": [
+   "start",
+   "-h"
+  ],
+  "env": {},
+  "exit": 0
+ },
+ {
+  "argv": [],
+  "env": {},
+  "exit": 2
+ },
+ {
+  "argv": [
+   "bogus"
+  ],
+  "env": {},
+  "exit": 2
+ }
+]

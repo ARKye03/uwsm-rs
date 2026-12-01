@@ -1,0 +1,488 @@
+[
+ {
+  "argv": [
+   "select"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "hyprland",
+   "-D",
+   "foo"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "--",
+   "sway",
+   "-d"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-e",
+   "-D",
+   "a:b",
+   "-N",
+   "Name",
+   "-C",
+   "c",
+   "-F",
+   "-G",
+   "5",
+   "-o",
+   "-n",
+   "-U",
+   "home",
+   "-T",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-a",
+   "-t",
+   "sway.desktop:action"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-g",
+   "1",
+   "-G",
+   "2",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-a",
+   "-e",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-U",
+   "bogus",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_UNIT_RUNG": "home"
+  }
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_UNIT_RUNG": "bogus"
+  }
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "maybe"
+  }
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "no"
+  }
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "yes"
+  }
+ },
+ {
+  "argv": [
+   "start"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop",
+   "-r"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop",
+   "-r",
+   "sway"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop",
+   "-n",
+   "-U",
+   "home"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "finalize"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "finalize",
+   "A",
+   "B=1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "firefox",
+   "-a",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "firefox",
+   "--",
+   "-a",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-s",
+   "b",
+   "-u",
+   "u.scope",
+   "-d",
+   "desc",
+   "firefox"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-T",
+   "--hold",
+   "-e",
+   "--",
+   "vim",
+   "-p"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-T",
+   "--print-foo",
+   "-s",
+   "b"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-T"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-p",
+   "A=1",
+   "-p",
+   "B=2",
+   "-S",
+   "both",
+   "-t",
+   "service",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-S",
+   "bogus",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "x"
+  ],
+  "env": {
+   "UWSM_APP_UNIT_TYPE": "service"
+  }
+ },
+ {
+  "argv": [
+   "app",
+   "x"
+  ],
+  "env": {
+   "UWSM_APP_UNIT_TYPE": "x"
+  }
+ },
+ {
+  "argv": [
+   "check"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "is-active"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "is-active",
+   "-v",
+   "sway"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "0",
+   "2",
+   "-q",
+   "-i",
+   "-r",
+   "-g",
+   "5"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "-v",
+   "-q"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "prepare-env",
+   "sway",
+   "--",
+   "sway",
+   "-d"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "prepare-env",
+   "-D",
+   "a",
+   "-e",
+   "-N",
+   "n",
+   "-C",
+   "c",
+   "sway"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "cleanup-env"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "exec",
+   "sway.desktop"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "exec",
+   "sway",
+   "--",
+   "sway",
+   "--unsupported-gpu"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "waitpid",
+   "123"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "waitpid",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "waitenv"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "waitenv",
+   "FOO",
+   "BAR"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "app-daemon"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "-v"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "--version"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "--vers"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "-h"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-h"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [],
+  "env": {}
+ },
+ {
+  "argv": [
+   "bogus"
+  ],
+  "env": {}
+ }
+]
