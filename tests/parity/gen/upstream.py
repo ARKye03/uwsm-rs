@@ -1,0 +1,105 @@
+"""Shared helpers for parity fixture generators (dev-only)."""
+
+import argparse
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PARITY = HERE.parent
+FIXTURES = PARITY / "fixtures"
+
+PARAMS = """\
+PROJECT_NAME = "uwsm"
+PROJECT_VERSION = "0.28.0"
+BIN_NAME = "uwsm"
+BIN_PATH = "/usr/bin/uwsm"
+SH_BIN = "sh"
+WAITPID_BIN = "waitpid"
+WHIPTAIL_BIN = "whiptail"
+PKG_LIBEXEC_DIR = "/usr/libexec/uwsm"
+"""
+
+
+def cli():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--upstream", required=True, type=Path)
+    return ap.parse_args()
+
+
+def clean_env(env):
+    for key in [k for k in os.environ if k.startswith("UWSM_") or k in ("DEBUG", "XDG_RUNTIME_DIR")]:
+        del os.environ[key]
+    os.environ.update(env)
+
+
+@contextlib.contextmanager
+def upstream_main(upstream):
+    with tempfile.TemporaryDirectory() as tmp:
+        pkg = Path(tmp) / "uwsm"
+        pkg.mkdir()
+        for src in (Path(upstream) / "uwsm").glob("*.py"):
+            shutil.copy(src, pkg)
+        (pkg / "params.py").write_text(PARAMS)
+        clean_env({})
+        sys.path.insert(0, tmp)
+        try:
+            import uwsm.main as m
+
+            yield m
+        finally:
+            sys.path.remove(tmp)
+
+
+def write_fixture(name, data):
+    path = FIXTURES / f"{name}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=True) + "\n")
+    print(f"wrote {len(data)} cases to {path}")
+    return path
+
+
+class _TtyIO(io.StringIO):
+    def __init__(self, tty):
+        super().__init__()
+        self._tty = tty
+
+    def isatty(self):
+        return self._tty
+
+
+@contextlib.contextmanager
+def capture(tty):
+    out, err = _TtyIO(tty), _TtyIO(tty)
+    old = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = out, err
+    try:
+        yield out, err
+    finally:
+        sys.stdout, sys.stderr = old
+
+
+@contextlib.contextmanager
+def notify_recorder():
+    import uwsm.dbus as d
+
+    calls = []
+
+    class Fake:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def notify(self, summary, app_icon, body, urgency, **kwargs):
+            calls.append({"summary": summary, "icon": app_icon, "body": body, "urgency": urgency})
+
+    old = d.DbusInteractions
+    d.DbusInteractions = Fake
+    try:
+        yield calls
+    finally:
+        d.DbusInteractions = old

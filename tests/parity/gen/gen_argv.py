@@ -8,24 +8,11 @@ import argparse
 import contextlib
 import json
 import os
-import shutil
 import sys
-import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-PARITY = HERE.parent
-
-PARAMS = """\
-PROJECT_NAME = "uwsm"
-PROJECT_VERSION = "0.28.0"
-BIN_NAME = "uwsm"
-BIN_PATH = "/usr/bin/uwsm"
-SH_BIN = "sh"
-WAITPID_BIN = "waitpid"
-WHIPTAIL_BIN = "whiptail"
-PKG_LIBEXEC_DIR = "/usr/libexec/uwsm"
-"""
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from upstream import PARITY, clean_env, cli, upstream_main, write_fixture  # noqa: E402
 
 
 def apply_deviations(case, result):
@@ -37,9 +24,7 @@ def apply_deviations(case, result):
 
 
 def run_case(m, case):
-    for key in [k for k in os.environ if k.startswith("UWSM_") or k == "DEBUG"]:
-        del os.environ[key]
-    os.environ.update(case["env"])
+    clean_env(case["env"])
     with open(os.devnull, "w") as null, contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
         try:
             a = m.Args(custom_args=list(case["argv"]), exit_on_error=False)
@@ -55,30 +40,15 @@ def run_case(m, case):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--upstream", required=True, type=Path)
-    args = ap.parse_args()
-
-    with tempfile.TemporaryDirectory() as tmp:
-        pkg = Path(tmp) / "uwsm"
-        pkg.mkdir()
-        for src in (args.upstream / "uwsm").glob("*.py"):
-            shutil.copy(src, pkg)
-        (pkg / "params.py").write_text(PARAMS)
-        sys.path.insert(0, tmp)
-        import uwsm.main as m
-
+    args = cli()
+    with upstream_main(args.upstream) as m:
         cases = json.loads((PARITY / "argv_cases.json").read_text())
         out = []
         for case in cases:
             result = run_case(m, case)
             apply_deviations(case, result)
             out.append({**case, **result})
-
-    fixtures = PARITY / "fixtures" / "argv.json"
-    fixtures.parent.mkdir(exist_ok=True)
-    fixtures.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
-    print(f"wrote {len(out)} cases to {fixtures}")
+    write_fixture("argv", out)
 
 
 if __name__ == "__main__":
