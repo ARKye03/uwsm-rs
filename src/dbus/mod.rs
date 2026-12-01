@@ -166,10 +166,12 @@ impl DbusInteractions {
         if let Some(c) = self.conn.get() {
             return Ok(c);
         }
-        let c = match self.level {
-            Level::System => Connection::system()?,
-            Level::Session => Connection::session()?,
+        // libdbus' default reply timeout, as dbus-python uses
+        let builder = match self.level {
+            Level::System => zbus::blocking::connection::Builder::system()?,
+            Level::Session => zbus::blocking::connection::Builder::session()?,
         };
+        let c = builder.method_timeout(Duration::from_secs(25)).build()?;
         Ok(self.conn.get_or_init(|| c))
     }
 
@@ -520,6 +522,16 @@ mod tests {
         assert_eq!(
             DbusError::from(e).to_string(),
             "org.freedesktop.systemd1.NoSuchUnit: Unit x.service not loaded."
+        );
+    }
+
+    #[test]
+    #[ignore = "needs live session"]
+    fn live_connection_has_dbus_python_reply_timeout() {
+        let d = DbusInteractions::new(Level::Session);
+        assert_eq!(
+            d.conn().unwrap().method_timeout(),
+            Some(Duration::from_secs(25))
         );
     }
 

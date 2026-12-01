@@ -153,7 +153,7 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 
 - **Python:** `generate_dropins` dedents the `[Service]` block after inserting the shlex-joined command line, so an argument containing a newline stops the dedent and leaves 16-space indents in the drop-in.
 - **Rust:** the block is written unindented.
-- **Why:** both units carry the newline inside a quoted argument; the Rust one at least keeps `[Service]` parseable.
+- **Why:** cosmetic. systemd strips leading whitespace, so both files parse the same way, and in both the newline inside the quoted argument still breaks the `ExecStart=` line.
 - **Test:** `units::tests::ops_fixtures_match` (comp `newline_arg`, tagged `D-022`).
 
 ## D-023: missing parents of the unit dir are created
