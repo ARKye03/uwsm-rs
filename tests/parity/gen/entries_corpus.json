@@ -1,0 +1,267 @@
+[
+ {
+  "path": "bin/okbin",
+  "kind": "file",
+  "content": "#!/bin/sh\n",
+  "mode": 493
+ },
+ {
+  "path": "bin/term",
+  "kind": "file",
+  "content": "#!/bin/sh\n",
+  "mode": 493
+ },
+ {
+  "path": "bin/noexec",
+  "kind": "file",
+  "content": "",
+  "mode": 420
+ },
+ {
+  "path": "corpus/basic.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Basic\nExec=okbin %U\nIcon=basic\nCategories=Utility;\n"
+ },
+ {
+  "path": "corpus/localized.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Localized\nName[de]=Lokal\nName[de_DE]=Lokal DE\nName[sr@latin]=Lokalno\nName[pt_BR]=Localizado\nName[zh-TW]=Zh\nGenericName=Generic\nGenericName[de]=Allgemein\nComment[de]=Kommentar\nIcon=loc\nIcon[de]=loc-de\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/escapes.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Tab\\tName\\sX\\\\Y\nComment=line\\nbreak\nExec=okbin \"a \\\\\"q\\\\\" b\" \\s plain\n"
+ },
+ {
+  "path": "corpus/actions.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Actions\nExec=okbin\nActions=new-window;private;noexec;missing;\n\n[Desktop Action new-window]\nName=New Window\nExec=okbin --new-window\nIcon=nw\n\n[Desktop Action private]\nName=Private\nExec=okbin --private\n\n[Desktop Action noexec]\nName=No Exec\n\n[Desktop Action bad_id]\nName=Bad\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/tryexec-ok.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=TryOk\nExec=okbin\nTryExec=okbin\n"
+ },
+ {
+  "path": "corpus/tryexec-missing.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=TryMissing\nExec=okbin\nTryExec=nobin\n"
+ },
+ {
+  "path": "corpus/tryexec-empty.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=TryEmpty\nExec=okbin\nTryExec=\n"
+ },
+ {
+  "path": "corpus/onlyshowin.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Only\nExec=okbin\nOnlyShowIn=GNOME;X-Foo;\n"
+ },
+ {
+  "path": "corpus/notshowin.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Not\nExec=okbin\nNotShowIn=sway;\n"
+ },
+ {
+  "path": "corpus/both-showin.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Both\nExec=okbin\nOnlyShowIn=GNOME;\nNotShowIn=sway;\n"
+ },
+ {
+  "path": "corpus/comma-showin.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Comma\nExec=okbin\nOnlyShowIn=sway,Hyprland\n"
+ },
+ {
+  "path": "corpus/hidden.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Hidden\nExec=okbin\nHidden=true\n"
+ },
+ {
+  "path": "corpus/hidden-1.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Hidden1\nExec=okbin\nHidden=1\n"
+ },
+ {
+  "path": "corpus/hidden-cap.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=HiddenCap\nExec=okbin\nHidden=True\n"
+ },
+ {
+  "path": "corpus/nodisplay.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=NoDisplay\nExec=okbin\nNoDisplay=true\n"
+ },
+ {
+  "path": "corpus/terminal.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Term\nExec=okbin\nTerminal=true\nCategories=System;TerminalEmulator;\n"
+ },
+ {
+  "path": "corpus/noeq.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=NoEq\nExec=okbin\ngarbage\n"
+ },
+ {
+  "path": "corpus/nogroup.desktop",
+  "kind": "file",
+  "content": "Name=x\n[Desktop Entry]\nType=Application\nName=NoGroup\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/noheader.desktop",
+  "kind": "file",
+  "content": "[Other]\nName=x\n"
+ },
+ {
+  "path": "corpus/empty.desktop",
+  "kind": "file",
+  "content": ""
+ },
+ {
+  "path": "corpus/bom.desktop",
+  "kind": "file",
+  "content": "﻿[Desktop Entry]\nType=Application\nName=Bom\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/kde.desktop",
+  "kind": "file",
+  "content": "[KDE Desktop Entry]\nType=Application\nName=KDE\nExec=okbin\nActions=x;\n\n[Desktop Action x]\nName=X\nExec=okbin -x\n"
+ },
+ {
+  "path": "corpus/dup.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=First\nExec=okbin\n[X-Other]\nA=b\n[Desktop Entry]\nType=Application\nName=Second\nName=Second2\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/header.desktop",
+  "kind": "file",
+  "content": "[[Desktop Entry]]]\nType=Application\nName=Header\nExec=okbin\n[X-Foo\nA=1\n"
+ },
+ {
+  "path": "corpus/crlf.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\r\nType=Application\r\nName = Spaced\r\n  # comment\r\nExec=okbin\rIcon=cr\r\n"
+ },
+ {
+  "path": "corpus/latin1.desktop",
+  "kind": "file",
+  "bytes": [
+   91,
+   68,
+   101,
+   115,
+   107,
+   116,
+   111,
+   112,
+   32,
+   69,
+   110,
+   116,
+   114,
+   121,
+   93,
+   10,
+   84,
+   121,
+   112,
+   101,
+   61,
+   65,
+   112,
+   112,
+   108,
+   105,
+   99,
+   97,
+   116,
+   105,
+   111,
+   110,
+   10,
+   78,
+   97,
+   109,
+   101,
+   61,
+   67,
+   97,
+   102,
+   233,
+   10,
+   69,
+   120,
+   101,
+   99,
+   61,
+   111,
+   107,
+   98,
+   105,
+   110,
+   32,
+   233,
+   10
+  ]
+ },
+ {
+  "path": "corpus/keys.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Keys\nExec=okbin\nImplements=\nDBusActivatable=true\nDesktopNames=a;b\nExecArg=-e\nX-Foo=1\nX-=bad\nFoo=bar\nKeywords=a;b;\nURL=x\nVersion=1.5\nInitialPreference=abc\nFilePattern=[\nMimeType=text/plain;\nCategories=Utility,TerminalEmulator,Bogus\n"
+ },
+ {
+  "path": "corpus/implements.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Impl\nExec=okbin\nCategories=Utility;\nImplements=org.freedesktop.Foo\n"
+ },
+ {
+  "path": "corpus/bad-type.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Foo\nName=BadType\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/no-type.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nName=NoType\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/no-name.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nExec=okbin\n"
+ },
+ {
+  "path": "corpus/no-exec.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=NoExec\n"
+ },
+ {
+  "path": "corpus/nobin.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=NoBin\nExec=nobin\n"
+ },
+ {
+  "path": "corpus/nonascii-exec.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=NonAscii\nExec=okbin ü\n"
+ },
+ {
+  "path": "corpus/badquote.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=BadQuote\nExec=okbin a|b\n"
+ },
+ {
+  "path": "corpus/unreadable.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Unreadable\nExec=okbin\n",
+  "mode": 0
+ },
+ {
+  "path": "corpus/broken.desktop",
+  "kind": "symlink",
+  "target": "$ROOT/nowhere"
+ },
+ {
+  "path": "corpus/dir.desktop",
+  "kind": "dir"
+ }
+]

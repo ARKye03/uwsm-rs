@@ -1,4 +1,271 @@
 {
+ "corpus": [
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/okbin"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/term"
+  },
+  {
+   "content": "",
+   "kind": "file",
+   "mode": 420,
+   "path": "bin/noexec"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Basic\nExec=okbin %U\nIcon=basic\nCategories=Utility;\n",
+   "kind": "file",
+   "path": "corpus/basic.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Localized\nName[de]=Lokal\nName[de_DE]=Lokal DE\nName[sr@latin]=Lokalno\nName[pt_BR]=Localizado\nName[zh-TW]=Zh\nGenericName=Generic\nGenericName[de]=Allgemein\nComment[de]=Kommentar\nIcon=loc\nIcon[de]=loc-de\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/localized.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Tab\\tName\\sX\\\\Y\nComment=line\\nbreak\nExec=okbin \"a \\\\\"q\\\\\" b\" \\s plain\n",
+   "kind": "file",
+   "path": "corpus/escapes.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Actions\nExec=okbin\nActions=new-window;private;noexec;missing;\n\n[Desktop Action new-window]\nName=New Window\nExec=okbin --new-window\nIcon=nw\n\n[Desktop Action private]\nName=Private\nExec=okbin --private\n\n[Desktop Action noexec]\nName=No Exec\n\n[Desktop Action bad_id]\nName=Bad\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/actions.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=TryOk\nExec=okbin\nTryExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/tryexec-ok.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=TryMissing\nExec=okbin\nTryExec=nobin\n",
+   "kind": "file",
+   "path": "corpus/tryexec-missing.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=TryEmpty\nExec=okbin\nTryExec=\n",
+   "kind": "file",
+   "path": "corpus/tryexec-empty.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Only\nExec=okbin\nOnlyShowIn=GNOME;X-Foo;\n",
+   "kind": "file",
+   "path": "corpus/onlyshowin.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Not\nExec=okbin\nNotShowIn=sway;\n",
+   "kind": "file",
+   "path": "corpus/notshowin.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Both\nExec=okbin\nOnlyShowIn=GNOME;\nNotShowIn=sway;\n",
+   "kind": "file",
+   "path": "corpus/both-showin.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Comma\nExec=okbin\nOnlyShowIn=sway,Hyprland\n",
+   "kind": "file",
+   "path": "corpus/comma-showin.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Hidden\nExec=okbin\nHidden=true\n",
+   "kind": "file",
+   "path": "corpus/hidden.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Hidden1\nExec=okbin\nHidden=1\n",
+   "kind": "file",
+   "path": "corpus/hidden-1.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=HiddenCap\nExec=okbin\nHidden=True\n",
+   "kind": "file",
+   "path": "corpus/hidden-cap.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NoDisplay\nExec=okbin\nNoDisplay=true\n",
+   "kind": "file",
+   "path": "corpus/nodisplay.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nExec=okbin\nTerminal=true\nCategories=System;TerminalEmulator;\n",
+   "kind": "file",
+   "path": "corpus/terminal.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NoEq\nExec=okbin\ngarbage\n",
+   "kind": "file",
+   "path": "corpus/noeq.desktop"
+  },
+  {
+   "content": "Name=x\n[Desktop Entry]\nType=Application\nName=NoGroup\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/nogroup.desktop"
+  },
+  {
+   "content": "[Other]\nName=x\n",
+   "kind": "file",
+   "path": "corpus/noheader.desktop"
+  },
+  {
+   "content": "",
+   "kind": "file",
+   "path": "corpus/empty.desktop"
+  },
+  {
+   "content": "\ufeff[Desktop Entry]\nType=Application\nName=Bom\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/bom.desktop"
+  },
+  {
+   "content": "[KDE Desktop Entry]\nType=Application\nName=KDE\nExec=okbin\nActions=x;\n\n[Desktop Action x]\nName=X\nExec=okbin -x\n",
+   "kind": "file",
+   "path": "corpus/kde.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=First\nExec=okbin\n[X-Other]\nA=b\n[Desktop Entry]\nType=Application\nName=Second\nName=Second2\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/dup.desktop"
+  },
+  {
+   "content": "[[Desktop Entry]]]\nType=Application\nName=Header\nExec=okbin\n[X-Foo\nA=1\n",
+   "kind": "file",
+   "path": "corpus/header.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\r\nType=Application\r\nName = Spaced\r\n  # comment\r\nExec=okbin\rIcon=cr\r\n",
+   "kind": "file",
+   "path": "corpus/crlf.desktop"
+  },
+  {
+   "bytes": [
+    91,
+    68,
+    101,
+    115,
+    107,
+    116,
+    111,
+    112,
+    32,
+    69,
+    110,
+    116,
+    114,
+    121,
+    93,
+    10,
+    84,
+    121,
+    112,
+    101,
+    61,
+    65,
+    112,
+    112,
+    108,
+    105,
+    99,
+    97,
+    116,
+    105,
+    111,
+    110,
+    10,
+    78,
+    97,
+    109,
+    101,
+    61,
+    67,
+    97,
+    102,
+    233,
+    10,
+    69,
+    120,
+    101,
+    99,
+    61,
+    111,
+    107,
+    98,
+    105,
+    110,
+    32,
+    233,
+    10
+   ],
+   "kind": "file",
+   "path": "corpus/latin1.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Keys\nExec=okbin\nImplements=\nDBusActivatable=true\nDesktopNames=a;b\nExecArg=-e\nX-Foo=1\nX-=bad\nFoo=bar\nKeywords=a;b;\nURL=x\nVersion=1.5\nInitialPreference=abc\nFilePattern=[\nMimeType=text/plain;\nCategories=Utility,TerminalEmulator,Bogus\n",
+   "kind": "file",
+   "path": "corpus/keys.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Impl\nExec=okbin\nCategories=Utility;\nImplements=org.freedesktop.Foo\n",
+   "kind": "file",
+   "path": "corpus/implements.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Foo\nName=BadType\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/bad-type.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nName=NoType\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/no-type.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/no-name.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NoExec\n",
+   "kind": "file",
+   "path": "corpus/no-exec.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NoBin\nExec=nobin\n",
+   "kind": "file",
+   "path": "corpus/nobin.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=NonAscii\nExec=okbin \u00fc\n",
+   "kind": "file",
+   "path": "corpus/nonascii-exec.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=BadQuote\nExec=okbin a|b\n",
+   "kind": "file",
+   "path": "corpus/badquote.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Unreadable\nExec=okbin\n",
+   "kind": "file",
+   "mode": 0,
+   "path": "corpus/unreadable.desktop"
+  },
+  {
+   "kind": "symlink",
+   "path": "corpus/broken.desktop",
+   "target": "$ROOT/nowhere"
+  },
+  {
+   "kind": "dir",
+   "path": "corpus/dir.desktop"
+  }
+ ],
  "langs": [
   {
    "env": {},
@@ -306,6 +573,2291 @@
    [
     "no_NO",
     "no"
+   ]
+  ]
+ ],
+ "parse": [
+  {
+   "file": "corpus/basic.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/basic.desktop",
+    "get": {
+     "actions": [],
+     "categories": [
+      "Utility"
+     ],
+     "comment": "",
+     "exec": "okbin %U",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "basic",
+     "name": "Basic",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Basic"
+       ],
+       [
+        "Exec",
+        "okbin %U"
+       ],
+       [
+        "Icon",
+        "basic"
+       ],
+       [
+        "Categories",
+        "Utility;"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Generic",
+     "hidden": false,
+     "icon": "loc",
+     "name": "Localized",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/escapes.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/escapes.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "line\\nbreak",
+     "exec": "okbin \"a \\\\\"q\\\\\" b\" \\s plain",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Tab\\tName\\sX\\\\Y",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Tab\\tName\\sX\\\\Y"
+       ],
+       [
+        "Comment",
+        "line\\nbreak"
+       ],
+       [
+        "Exec",
+        "okbin \"a \\\\\"q\\\\\" b\" \\s plain"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/actions.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/actions.desktop",
+    "get": {
+     "actions": [
+      "new-window",
+      "private",
+      "noexec",
+      "missing"
+     ],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Actions",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Actions"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Actions",
+        "new-window;private;noexec;missing;"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action new-window",
+      [
+       [
+        "Name",
+        "New Window"
+       ],
+       [
+        "Exec",
+        "okbin --new-window"
+       ],
+       [
+        "Icon",
+        "nw"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action private",
+      [
+       [
+        "Name",
+        "Private"
+       ],
+       [
+        "Exec",
+        "okbin --private"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action noexec",
+      [
+       [
+        "Name",
+        "No Exec"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action bad_id",
+      [
+       [
+        "Name",
+        "Bad"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/tryexec-ok.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/tryexec-ok.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "TryOk",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "TryOk"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "TryExec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/tryexec-missing.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/tryexec-missing.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "TryMissing",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "TryMissing"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "TryExec",
+        "nobin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/tryexec-empty.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/tryexec-empty.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "TryEmpty",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "TryEmpty"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "TryExec",
+        ""
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/onlyshowin.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Only",
+     "not_show_in": [],
+     "only_show_in": [
+      "GNOME",
+      "X-Foo"
+     ],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Only"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "OnlyShowIn",
+        "GNOME;X-Foo;"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/notshowin.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Not",
+     "not_show_in": [
+      "sway"
+     ],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Not"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "NotShowIn",
+        "sway;"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/both-showin.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/both-showin.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Both",
+     "not_show_in": [
+      "sway"
+     ],
+     "only_show_in": [
+      "GNOME"
+     ],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Both"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "OnlyShowIn",
+        "GNOME;"
+       ],
+       [
+        "NotShowIn",
+        "sway;"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/comma-showin.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Comma",
+     "not_show_in": [],
+     "only_show_in": [
+      "sway",
+      "Hyprland"
+     ],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Comma"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "OnlyShowIn",
+        "sway,Hyprland"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/hidden.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/hidden.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": true,
+     "icon": "",
+     "name": "Hidden",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Hidden"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Hidden",
+        "true"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/hidden-1.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/hidden-1.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Hidden1",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Hidden1"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Hidden",
+        "1"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/hidden-cap.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/hidden-cap.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": true,
+     "icon": "",
+     "name": "HiddenCap",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "HiddenCap"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Hidden",
+        "True"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/nodisplay.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/nodisplay.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "NoDisplay",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "NoDisplay"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "NoDisplay",
+        "true"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/terminal.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/terminal.desktop",
+    "get": {
+     "actions": [],
+     "categories": [
+      "System",
+      "TerminalEmulator"
+     ],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Term",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": true
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Term"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Terminal",
+        "true"
+       ],
+       [
+        "Categories",
+        "System;TerminalEmulator;"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/noeq.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/noeq.desktop', Invalid line: garbage"
+   }
+  },
+  {
+   "file": "corpus/nogroup.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/nogroup.desktop', Parsing error on key, group missing"
+   }
+  },
+  {
+   "file": "corpus/noheader.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/noheader.desktop', [Desktop Entry]-Header missing"
+   }
+  },
+  {
+   "file": "corpus/empty.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/empty.desktop', [Desktop Entry]-Header missing"
+   }
+  },
+  {
+   "file": "corpus/bom.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/bom.desktop', Invalid line: \ufeff[Desktop Entry]"
+   }
+  },
+  {
+   "file": "corpus/kde.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "KDE Desktop Entry",
+    "filename": "$ROOT/corpus/kde.desktop",
+    "get": {
+     "actions": [
+      "x"
+     ],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "KDE",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "KDE Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "KDE"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Actions",
+        "x;"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action x",
+      [
+       [
+        "Name",
+        "X"
+       ],
+       [
+        "Exec",
+        "okbin -x"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/dup.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/dup.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Second2",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Second2"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ],
+     [
+      "X-Other",
+      [
+       [
+        "A",
+        "b"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/header.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/header.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Header",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Header"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ],
+     [
+      "X-Foo",
+      [
+       [
+        "A",
+        "1"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/crlf.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/crlf.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "cr",
+     "name": "Spaced",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Spaced"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Icon",
+        "cr"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/latin1.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/latin1.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin \ufffd",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Caf\ufffd",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Caf\ufffd"
+       ],
+       [
+        "Exec",
+        "okbin \ufffd"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/keys.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/keys.desktop",
+    "get": {
+     "actions": [],
+     "categories": [
+      "Utility",
+      "TerminalEmulator",
+      "Bogus"
+     ],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Keys",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Keys"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Implements",
+        ""
+       ],
+       [
+        "DBusActivatable",
+        "true"
+       ],
+       [
+        "DesktopNames",
+        "a;b"
+       ],
+       [
+        "ExecArg",
+        "-e"
+       ],
+       [
+        "X-Foo",
+        "1"
+       ],
+       [
+        "X-",
+        "bad"
+       ],
+       [
+        "Foo",
+        "bar"
+       ],
+       [
+        "Keywords",
+        "a;b;"
+       ],
+       [
+        "URL",
+        "x"
+       ],
+       [
+        "Version",
+        "1.5"
+       ],
+       [
+        "InitialPreference",
+        "abc"
+       ],
+       [
+        "FilePattern",
+        "["
+       ],
+       [
+        "MimeType",
+        "text/plain;"
+       ],
+       [
+        "Categories",
+        "Utility,TerminalEmulator,Bogus"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/implements.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/implements.desktop",
+    "get": {
+     "actions": [],
+     "categories": [
+      "Utility"
+     ],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Impl",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Impl"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ],
+       [
+        "Categories",
+        "Utility;"
+       ],
+       [
+        "Implements",
+        "org.freedesktop.Foo"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/bad-type.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/bad-type.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "BadType",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Foo"
+       ],
+       [
+        "Name",
+        "BadType"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/no-type.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/no-type.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "NoType",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Name",
+        "NoType"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/no-name.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/no-name.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/no-exec.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/no-exec.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "NoExec",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "NoExec"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/nobin.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/nobin.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "nobin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "NoBin",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "NoBin"
+       ],
+       [
+        "Exec",
+        "nobin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/nonascii-exec.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/nonascii-exec.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin \u00fc",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "NonAscii",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "NonAscii"
+       ],
+       [
+        "Exec",
+        "okbin \u00fc"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/badquote.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/badquote.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin a|b",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "BadQuote",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "BadQuote"
+       ],
+       [
+        "Exec",
+        "okbin a|b"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/unreadable.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": []
+   }
+  },
+  {
+   "file": "corpus/broken.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/broken.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/dir.desktop",
+   "langs": [],
+   "result": {
+    "error": "ParsingError in file '$ROOT/corpus/dir.desktop', File not found"
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Generic",
+     "hidden": false,
+     "icon": "loc",
+     "name": "Localized",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "de_DE",
+    "de",
+    "en_US",
+    "en"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Allgemein",
+     "hidden": false,
+     "icon": "loc-de",
+     "name": "Lokal DE",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "pt_BR",
+    "pt"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Generic",
+     "hidden": false,
+     "icon": "loc",
+     "name": "Localizado",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "C"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Generic",
+     "hidden": false,
+     "icon": "loc",
+     "name": "Localized",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "sr_RS@latin",
+    "sr_RS",
+    "sr@latin",
+    "sr"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Generic",
+     "hidden": false,
+     "icon": "loc",
+     "name": "Lokalno",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "de_DE",
+    "de",
+    "",
+    "en_US",
+    "en"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Allgemein",
+     "hidden": false,
+     "icon": "loc-de",
+     "name": "Lokal DE",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/localized.desktop",
+   "langs": [
+    "de_DE",
+    "de"
+   ],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/localized.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "Allgemein",
+     "hidden": false,
+     "icon": "loc-de",
+     "name": "Lokal DE",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Localized"
+       ],
+       [
+        "Name[de]",
+        "Lokal"
+       ],
+       [
+        "Name[de_DE]",
+        "Lokal DE"
+       ],
+       [
+        "Name[sr@latin]",
+        "Lokalno"
+       ],
+       [
+        "Name[pt_BR]",
+        "Localizado"
+       ],
+       [
+        "Name[zh-TW]",
+        "Zh"
+       ],
+       [
+        "GenericName",
+        "Generic"
+       ],
+       [
+        "GenericName[de]",
+        "Allgemein"
+       ],
+       [
+        "Comment[de]",
+        "Kommentar"
+       ],
+       [
+        "Icon",
+        "loc"
+       ],
+       [
+        "Icon[de]",
+        "loc-de"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "split_list": [
+  [
+   "",
+   []
+  ],
+  [
+   ";",
+   [
+    ""
+   ]
+  ],
+  [
+   "a;",
+   [
+    "a"
+   ]
+  ],
+  [
+   "a;;",
+   [
+    "a",
+    ""
+   ]
+  ],
+  [
+   "a;b",
+   [
+    "a",
+    "b"
+   ]
+  ],
+  [
+   "a\\;b;c",
+   [
+    "a\\;b",
+    "c"
+   ]
+  ],
+  [
+   "a|b",
+   [
+    "a",
+    "b"
+   ]
+  ],
+  [
+   "a,b",
+   [
+    "a",
+    "b"
+   ]
+  ],
+  [
+   "a\\,b",
+   [
+    "a\\,b"
+   ]
+  ],
+  [
+   "a;b|c,d",
+   [
+    "a",
+    "b|c,d"
+   ]
+  ],
+  [
+   "a|b,c",
+   [
+    "a",
+    "b,c"
+   ]
+  ],
+  [
+   "\\;",
+   [
+    "\\;"
    ]
   ]
  ]

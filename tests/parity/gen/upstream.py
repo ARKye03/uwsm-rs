@@ -56,6 +56,26 @@ def set_env(env):
     xdg.Locale.update()
 
 
+def build_tree(root, tree):
+    """Materialize a tree spec: dirs, files (content/bytes, mode, mtime) and symlinks ($ROOT in targets)."""
+    root = Path(root)
+    modes = []
+    for e in tree:
+        p = root / e["path"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if e["kind"] == "dir":
+            p.mkdir(exist_ok=True)
+        elif e["kind"] == "symlink":
+            p.symlink_to(e["target"].replace("$ROOT", str(root)))
+        else:
+            p.write_bytes(bytes(e["bytes"]) if "bytes" in e else e.get("content", "").encode())
+            mtime = e.get("mtime", 1700000000.0)
+            os.utime(p, (mtime, mtime))
+            modes.append((p, e.get("mode", 0o644)))
+    for p, mode in modes:
+        p.chmod(mode)
+
+
 @contextlib.contextmanager
 def upstream_main(upstream):
     with tempfile.TemporaryDirectory() as tmp:
