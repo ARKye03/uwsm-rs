@@ -440,6 +440,24 @@ fn extract_terminal_opts(args: &mut Vec<OsString>) -> (bool, Vec<String>, Vec<St
     (true, opts, print_opts)
 }
 
+/// argparse behavior clap lacks by default: a repeated option takes its last value, and
+/// positionals accept values like `-1` (no option looks like a negative number).
+fn argparse_like(cmd: clap::Command) -> clap::Command {
+    let positionals: Vec<_> = cmd.get_positionals().map(|a| a.get_id().clone()).collect();
+    let subcommands: Vec<_> = cmd
+        .get_subcommands()
+        .map(|s| s.get_name().to_string())
+        .collect();
+    let mut cmd = cmd.args_override_self(true);
+    for id in positionals {
+        cmd = cmd.mut_arg(id, |a| a.allow_negative_numbers(true));
+    }
+    for name in subcommands {
+        cmd = cmd.mut_subcommand(name, argparse_like);
+    }
+    cmd
+}
+
 struct EnvDefaults {
     unit_rung: UnitRung,
     tweaks: bool,
@@ -496,7 +514,7 @@ pub fn parse_args(
     let defaults = env_defaults(&env, &mut warnings);
     let (terminal_requested, terminal_opts, terminal_print_opts) = extract_terminal_opts(&mut args);
 
-    let mut cmd = Cli::command().arg(
+    let mut cmd = argparse_like(Cli::command()).arg(
         Arg::new("version")
             .short('v')
             .long("version")
@@ -711,6 +729,21 @@ mod tests {
             failures.len(),
             cases.len(),
             failures.join("\n")
+        );
+    }
+
+    #[test]
+    fn interleaved_positionals_are_accepted_d002() {
+        let argv: Vec<String> = ["app", "firefox", "-a", "x", "url"]
+            .map(String::from)
+            .into();
+        let parsed = parse(&argv, &HashMap::new()).unwrap();
+        let Command::App(a) = parsed.cli.command else {
+            panic!("not app")
+        };
+        assert_eq!(
+            (os(&a.cmdline), a.app_name.as_str()),
+            (vec!["firefox".to_string(), "url".to_string()], "x")
         );
     }
 

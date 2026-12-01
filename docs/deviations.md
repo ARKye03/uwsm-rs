@@ -8,3 +8,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** each argument is one variable name.
 - **Why:** waiting for the named variables is the documented purpose of the arguments.
 - **Test:** `cli::tests::argv_fixtures_match` (cases marked `"deviation": "D-001"` in `tests/parity/fixtures/argv.json`).
+
+## D-002: positional arguments may continue after options
+
+- **Python:** argparse takes the positional command line as one block. `uwsm app firefox -a x url` fails with "unrecognized arguments: url" (exit 2).
+- **Rust:** clap collects positional values on both sides of options, so this launches `firefox url` with app name `x`.
+- **Why:** it only accepts command lines Python rejected, so nothing that works today changes. Matching argparse exactly would need its own argument scanner.
+- **Test:** `cli::tests::interleaved_positionals_are_accepted_d002`.

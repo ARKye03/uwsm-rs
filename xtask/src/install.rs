@@ -426,16 +426,30 @@ fn build_man_pages(opts: &InstallOpts) -> Result<()> {
     Ok(())
 }
 
+/// Release build with paths baked in. `--target-dir` pins where the binary lands, so a
+/// cargo config `build.target-dir` can't leave a stale binary at the path `plan` installs.
+pub fn release_build(vars: &BTreeMap<&str, String>) -> Command {
+    let mut cmd = Command::new(env!("CARGO"));
+    cmd.args([
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "uwsm",
+        "--target-dir",
+    ])
+    .arg(target_dir())
+    .env("UWSM_BIN_PATH", &vars["BIN_PATH"])
+    .env("UWSM_SH_BIN", &vars["SH_BIN"])
+    .env("UWSM_WAITPID_BIN", &vars["WAITPID_BIN"])
+    .env("UWSM_WHIPTAIL_BIN", &vars["WHIPTAIL_BIN"])
+    .env("UWSM_PKG_LIBEXEC_DIR", &vars["PKG_LIBEXEC_DIR"]);
+    cmd
+}
+
 pub fn install(opts: &InstallOpts) -> Result<()> {
     let vars = template_vars(opts)?;
-    let status = Command::new(env!("CARGO"))
-        .args(["build", "--release", "--locked", "-p", "uwsm"])
-        .env("UWSM_BIN_PATH", &vars["BIN_PATH"])
-        .env("UWSM_SH_BIN", &vars["SH_BIN"])
-        .env("UWSM_WAITPID_BIN", &vars["WAITPID_BIN"])
-        .env("UWSM_WHIPTAIL_BIN", &vars["WHIPTAIL_BIN"])
-        .env("UWSM_PKG_LIBEXEC_DIR", &vars["PKG_LIBEXEC_DIR"])
-        .status()?;
+    let status = release_build(&vars).status()?;
     if !status.success() {
         bail!("cargo build failed: {status}");
     }
@@ -525,6 +539,18 @@ mod tests {
             canonicalize_bin("waitpid", false, OsStr::new("/nonexistent")).unwrap(),
             "waitpid"
         );
+    }
+
+    #[test]
+    fn release_build_targets_the_dir_install_reads_from() {
+        let o = opts(&[]);
+        let cmd = release_build(&template_vars(&o).unwrap());
+        let args: Vec<_> = cmd.get_args().collect();
+        let at = args
+            .iter()
+            .position(|a| *a == "--target-dir")
+            .expect("--target-dir passed");
+        assert_eq!(args[at + 1], target_dir().as_os_str());
     }
 
     #[test]

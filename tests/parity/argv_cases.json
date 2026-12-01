@@ -535,5 +535,192 @@
   "env": {
    "UWSM_TWEAKS": "0"
   }
+ },
+ {
+  "argv": [
+   "app",
+   "-s",
+   "a",
+   "-s",
+   "b",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-D",
+   "a",
+   "-D",
+   "b",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-F",
+   "-F",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-U",
+   "run",
+   "-U",
+   "home",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-t",
+   "scope",
+   "-t",
+   "service",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-S",
+   "out",
+   "-S",
+   "err",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "-g",
+   "1",
+   "-g",
+   "2",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "-q",
+   "-q"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop",
+   "-r",
+   "-r"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "stop",
+   "-r",
+   "a",
+   "-r"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "-T",
+   "-T",
+   "x"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "kill",
+   "-9",
+   "123"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "x",
+   "-1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "x",
+   "-1.5"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "start",
+   "sway",
+   "-1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "-1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "waitpid",
+   "-5"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "aux",
+   "exec",
+   "sway",
+   "--",
+   "sway",
+   "-1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "finalize",
+   "-1"
+  ],
+  "env": {}
+ },
+ {
+  "argv": [
+   "app",
+   "hyprctl",
+   "dispatch",
+   "workspace",
+   "-1"
+  ],
+  "env": {}
  }
 ]
