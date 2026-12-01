@@ -15,3 +15,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** clap collects positional values on both sides of options, so this launches `firefox url` with app name `x`.
 - **Why:** it only accepts command lines Python rejected, so nothing that works today changes. Matching argparse exactly would need its own argument scanner.
 - **Test:** `cli::tests::interleaved_positionals_are_accepted_d002`.
+
+## D-003: debug output header
+
+- **Python:** `DEBUG <py file>:<line> <function>` and repr-formatted values.
+- **Rust:** `DEBUG <rust file>:<line>` and `Debug`-formatted values.
+- **Why:** debug output describes the implementation and can't match.
+- **Test:** `output::tests::debug_text_wraps_with_location_and_markers`.

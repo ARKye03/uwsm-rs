@@ -1,0 +1,6038 @@
+[
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "hello",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "a\nb",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_end",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    14,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "normal_stderr",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>hello\n",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[32mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[32mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[32mhello\n\u001b[0m",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[32mhello\n\u001b[0m",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>a\n<5>b\n",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[32ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[32ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[32ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[32ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    13,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>hello\n",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33mhello\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "a\nb\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-warning",
+    "summary": "Warning",
+    "urgency": 1
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<4>a\n<4>b\n",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\u001b[33ma\nb\n\u001b[0m",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "warning_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "",
+  "syslog": [
+   [
+    12,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "hello",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>hello\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "hello",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31mhello\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "hello"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "a\nb\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [
+   {
+    "body": "a\nb",
+    "icon": "dialog-error",
+    "summary": "Error",
+    "urgency": 2
+   }
+  ],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "<3>a\n<3>b\n",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": false,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": false,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "error_notify",
+  "log": true,
+  "msg": "a\nb",
+  "nostdout": true,
+  "notify": [],
+  "nowarn": true,
+  "prefix": true,
+  "stderr": "\u001b[31ma\nb\n\u001b[0m",
+  "stdout": "",
+  "syslog": [
+   [
+    11,
+    "a\nb"
+   ]
+  ],
+  "tty": true
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "\n",
+  "syslog": [
+   [
+    14,
+    ""
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "tail\n",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "tail\n\n",
+  "syslog": [
+   [
+    14,
+    "tail"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "cr\rsplit",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "cr\rsplit\n",
+  "syslog": [
+   [
+    14,
+    "cr\rsplit"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": " pad ",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": " pad \n",
+  "syslog": [
+   [
+    14,
+    "pad"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "normal",
+  "log": true,
+  "msg": "x\u001cy",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "x\u001cy\n",
+  "syslog": [
+   [
+    14,
+    "x\u001cy"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>\n",
+  "syslog": [
+   [
+    13,
+    ""
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "tail\n",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>tail\n<5>\n",
+  "syslog": [
+   [
+    13,
+    "tail"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "cr\rsplit",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>cr\n<5>split\n",
+  "syslog": [
+   [
+    13,
+    "cr\rsplit"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": " pad ",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5> pad \n",
+  "syslog": [
+   [
+    13,
+    "pad"
+   ]
+  ],
+  "tty": false
+ },
+ {
+  "func": "ok",
+  "log": true,
+  "msg": "x\u001cy",
+  "nostdout": false,
+  "notify": [],
+  "nowarn": false,
+  "prefix": true,
+  "stderr": "",
+  "stdout": "<5>x\n<5>y\n",
+  "syslog": [
+   [
+    13,
+    "x\u001cy"
+   ]
+  ],
+  "tty": false
+ }
+]
