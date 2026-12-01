@@ -29,3 +29,17 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** the text is dropped and the command goes on.
 - **Why:** a closed log stream shouldn't change what a command does.
 - **Test:** `closed_output_streams_do_not_panic` (`tests/cli_smoke.rs`).
+
+## D-005: `OLDPWD` is dropped like `PWD`
+
+- **Python:** the drop list in `filter_varnames` has the typo `OLDWD`, so an env script that runs `cd` exports `OLDPWD` to the activation environment.
+- **Rust:** `OLDPWD` is dropped too.
+- **Why:** `OLDPWD` is shell state, like `PWD`.
+- **Test:** `env::tests::filter_fixtures_match` (case marked `"deviation": "D-005"` in `tests/parity/fixtures/env.json`).
+
+## D-006: non-UTF-8 env entries are skipped
+
+- **Python:** `save_env("env_login")` raises `UnicodeEncodeError` on a non-UTF-8 process env entry and `start` aborts.
+- **Rust:** warns `Skipping var "<name>" with non-UTF-8 name or value.` and skips the entry.
+- **Why:** one odd login variable shouldn't stop the session.
+- **Test:** `env::tests::env_from_os_skips_non_utf8_d006`.
