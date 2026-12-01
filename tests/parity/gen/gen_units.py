@@ -209,11 +209,176 @@ def gen_trees(m):
     return out
 
 
+class FakeBus:
+    "Scripted stand-in for DbusInteractions('session'); plan 5's gen_session.py subclasses it."
+
+    def __init__(self, script=None, calls=None):
+        script = script or {}
+        self.units = [list(u) for u in script.get("units", [[]])]
+        self.jobs = [list(j) for j in script.get("jobs", [[]])]
+        self.systemd_vars = dict(script.get("systemd_vars", {}))
+        self.dbus_unit_id = script.get("dbus_unit_id", "dbus-broker.service")
+        self.stop_job = script.get("stop_job", "")
+        self.calls = [] if calls is None else calls
+
+    @staticmethod
+    def _pop(q):
+        return q.pop(0) if len(q) > 1 else (q[0] if q else [])
+
+    def list_units_by_patterns(self, states, patterns):
+        self.calls.append(["list_units_by_patterns", list(states), list(patterns)])
+        return [(n, d, "", s, "", "", "", 0, "", "") for n, d, s in self._pop(self.units)]
+
+    def list_systemd_jobs(self):
+        self.calls.append(["list_systemd_jobs"])
+        return [(0, u, t, "", "", "") for u, t in self._pop(self.jobs)]
+
+    def reload_systemd(self):
+        self.calls.append(["reload_systemd"])
+        return None
+
+    def get_systemd_vars(self):
+        self.calls.append(["get_systemd_vars"])
+        return dict(self.systemd_vars)
+
+    def set_systemd_vars(self, vars_dict):
+        self.calls.append(["set_systemd_vars", dict(vars_dict)])
+
+    def unset_systemd_vars(self, vars_list):
+        self.calls.append(["unset_systemd_vars", sorted(vars_list)])
+
+    def set_dbus_vars(self, vars_dict):
+        self.calls.append(["set_dbus_vars", dict(vars_dict)])
+
+    def get_unit_property(self, unit_id, unit_property, skip_generic=False):
+        self.calls.append(["get_unit_property", unit_id, unit_property, skip_generic])
+        return self.dbus_unit_id
+
+    def stop_unit(self, unit, job_mode="fail"):
+        self.calls.append(["stop_unit", unit, job_mode])
+        return self.stop_job
+
+
+def u(name, state, desc=None):
+    return [name, desc if desc is not None else name.split(".")[0], state]
+
+
+ACT = u("wayland-wm@sway.service", "active")
+BUS_CASES = [
+    {"name": "reload_dry", "fn": "reload", "args": {}, "dry_run": True},
+    {"name": "reload", "fn": "reload", "args": {}},
+    {"name": "set_verbose", "fn": "set", "args": {"vars": {"A": "1", "B": "3", "C": "4"}, "dbus_only": False, "verbose": True},
+     "script": {"systemd_vars": {"A": "1", "B": "2"}}},
+    {"name": "set_quiet", "fn": "set", "args": {"vars": {"A": "1", "B": "3", "C": "4"}, "dbus_only": False, "verbose": False},
+     "script": {"systemd_vars": {"A": "1", "B": "2"}}},
+    {"name": "set_all_already", "fn": "set", "args": {"vars": {"A": "1"}, "dbus_only": False, "verbose": False},
+     "script": {"systemd_vars": {"A": "1", "B": "2"}}},
+    {"name": "set_empty", "fn": "set", "args": {"vars": {}, "dbus_only": False, "verbose": True}},
+    {"name": "set_dbus_daemon", "fn": "set", "args": {"vars": {"A": "1"}, "dbus_only": False, "verbose": True},
+     "script": {"dbus_unit_id": "dbus.service"}},
+    {"name": "set_dbus_only", "fn": "set", "args": {"vars": {"A": "1"}, "dbus_only": True, "verbose": True},
+     "script": {"dbus_unit_id": "dbus.service"}},
+    {"name": "unset_broker", "fn": "unset", "args": {"names": ["A", "B"]}},
+    {"name": "unset_dbus_daemon", "fn": "unset", "args": {"names": ["A", "B"]}, "script": {"dbus_unit_id": "dbus.service"}},
+    {"name": "wait_already_active", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 10,
+     "states": ["active"], "quiet": False}, "script": {"units": [[ACT]]}},
+    {"name": "wait_timeout_zero", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 0,
+     "states": ["active"], "quiet": False}},
+    {"name": "wait_queued_then_active", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 12,
+     "states": ["active"], "quiet": False},
+     "script": {"units": [[], [ACT]], "jobs": [[["wayland-wm@sway.service", "start"]]] * 4 + [[]]}},
+    {"name": "wait_countdown_timeout", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 16,
+     "states": ["active"], "quiet": False}, "script": {"units": [[]], "jobs": [[["wayland-wm@sway.service", "start"]]]}},
+    {"name": "wait_not_queued", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 10,
+     "states": ["active"], "quiet": False}},
+    {"name": "wait_quiet", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": 3,
+     "states": ["active"], "quiet": True}, "script": {"units": [[]], "jobs": [[["wayland-wm@sway.service", "start"]]]}},
+    {"name": "wait_negative_timeout", "fn": "wait", "args": {"unit": "wayland-wm@sway.service", "timeout": -1,
+     "states": ["active"], "quiet": False}, "script": {"jobs": [[["wayland-wm@sway.service", "start"]]]}},
+    {"name": "wait_bad_states", "fn": "wait", "args": {"unit": "x.service", "timeout": 1,
+     "states": ["active", "inactive"], "quiet": False}},
+    {"name": "wait_stop_job", "fn": "wait", "args": {"unit": "x.service", "timeout": 5, "states": ["inactive"],
+     "quiet": False}, "script": {"units": [[], [u("x.service", "inactive")]],
+                                  "jobs": [[["x.service", "start"], ["x.service", "stop"]], []]}},
+    {"name": "active_wm_none", "fn": "active_wm", "args": {"active": True, "activating": True}},
+    {"name": "active_wm_one", "fn": "active_wm", "args": {"active": True, "activating": True}, "script": {"units": [[ACT]]}},
+    {"name": "active_wm_two", "fn": "active_wm", "args": {"active": True, "activating": True},
+     "script": {"units": [[u("wayland-wm@a.service", "active"), u("wayland-wm@b.service", "active")]]}},
+    {"name": "activating_only", "fn": "active_wm", "args": {"active": False, "activating": True},
+     "script": {"units": [[u("wayland-wm@a.service", "activating")]]}},
+    {"name": "is_active_generic_quiet", "fn": "is_active", "args": {"check_wm_id": "", "verbose": False, "verbose_active": False},
+     "script": {"units": [[u("graphical-session.target", "active"), u("wayland-wm@sway.service", "inactive")]]}},
+    {"name": "is_active_generic_verbose", "fn": "is_active", "args": {"check_wm_id": "", "verbose": True, "verbose_active": False},
+     "script": {"units": [[u("graphical-session.target", "active"), u("wayland-wm@sway.service", "inactive")]]}},
+    {"name": "is_active_verbose_active", "fn": "is_active", "args": {"check_wm_id": "", "verbose": False, "verbose_active": True},
+     "script": {"units": [[u("graphical-session.target", "active"), u("wayland-wm@sway.service", "inactive")]]}},
+    {"name": "is_active_activating", "fn": "is_active", "args": {"check_wm_id": "", "verbose": True, "verbose_active": False},
+     "script": {"units": [[u("wayland-wm@sway.service", "activating")]]}},
+    {"name": "is_active_wm_id_listing", "fn": "is_active", "args": {"check_wm_id": "foo-bar", "verbose": True, "verbose_active": False},
+     "script": {"units": [[], [u("graphical-session-pre.target", "active"), u("wayland-wm@x.service", "inactive")]]}},
+    {"name": "is_active_compositor_only_none", "fn": "is_active",
+     "args": {"check_wm_id": "compositor-only", "verbose": True, "verbose_active": False}},
+]
+EXTRACT = ["", "wayland-wm@sway.service", "wayland-wm@foo\\x2dbar.service", "wayland-wm@\\xc3\\xa9.service",
+           "wayland-wm@a\\x20b.service", "wayland-wm@hyprland.desktop.service"]
+EXTRACT_DEV = ["", "sway", "foo-bar", "é", "a b", "hyprland.desktop"]
+
+
+def run_bus_case(m, case):
+    calls = []
+    fake = FakeBus(case.get("script"), calls)
+    orig = m.DbusInteractions, m.time.sleep
+    m.DbusInteractions = lambda level: fake
+    m.time.sleep = lambda s: calls.append(["sleep", float(s)])
+    if not hasattr(m.Args, "parsed") or m.Args.parsed is None:
+        m.Args.parsed = types.SimpleNamespace()
+    m.Args.parsed.dry_run = case.get("dry_run", False)
+    m.UnitsState.changed = True
+    a = case["args"]
+    result = error = None
+    try:
+        with capture(False) as (o, _):
+            try:
+                if case["fn"] == "reload":
+                    m.reload_systemd()
+                elif case["fn"] == "set":
+                    m.set_systemd_vars(dict(a["vars"]), dbus_only=a["dbus_only"], verbose=a["verbose"])
+                elif case["fn"] == "unset":
+                    m.unset_systemd_vars(list(a["names"]))
+                elif case["fn"] == "wait":
+                    result = m.wait_for_unit(a["unit"], fake, a["timeout"], states=list(a["states"]), quiet=a["quiet"])
+                elif case["fn"] == "active_wm":
+                    result = m.get_active_wm_unit(active=a["active"], activating=a["activating"])
+                else:
+                    result = m.is_active(check_wm_id=a["check_wm_id"], verbose=a["verbose"],
+                                         verbose_active=a["verbose_active"])
+            except Exception as e:
+                error = str(e)
+    finally:
+        m.DbusInteractions, m.time.sleep = orig
+    row = {"name": case["name"], "fn": case["fn"], "args": a, "script": case.get("script", {}),
+           "dry_run": case.get("dry_run", False), "result": result, "error": error, "stdout": o.getvalue(),
+           "calls": calls, "changed": m.UnitsState.changed}
+    if case["name"] == "active_wm_two":
+        row.update(error=None, result="wayland-wm@a.service", deviation="D-025",
+                   stdout="Got more than 1 active wayland-wm@*.service: wayland-wm@a.service, wayland-wm@b.service\n")
+    return row
+
+
+def gen_bus(m):
+    return [run_bus_case(m, c) for c in BUS_CASES]
+
+
+def gen_extract(m):
+    return [[s, d, "D-024"] for s, d, py in ((s, d, m.extract_wm_id(s)) for s, d in zip(EXTRACT, EXTRACT_DEV))]
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         data = {"shlex": [[s, shlex.quote(s)] for s in SHLEX], "comps": COMPS, "ops": gen_ops(m),
-                "waitenv_timeout": gen_waitenv(m), "trees": gen_trees(m)}
+                "waitenv_timeout": gen_waitenv(m), "trees": gen_trees(m), "bus": gen_bus(m),
+                "extract_wm_id": gen_extract(m)}
     write_fixture("units", data)
 
 

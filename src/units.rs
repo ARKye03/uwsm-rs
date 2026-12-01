@@ -2,15 +2,19 @@
 
 use std::fmt::Write as _;
 
+use std::collections::BTreeSet;
 use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use crate::cli::UnitRung;
 use crate::comp::Compositor;
 use crate::config::{BIN_NAME, BIN_PATH};
-use crate::dbus::DbusError;
+use crate::dbus::{DbusError, SystemdManager, UnitStatus};
+use crate::env::Env;
+use crate::escape::simple_systemd_escape;
 use crate::misc::shlex_join;
 use crate::misc::{py_normpath, py_strip};
 use crate::output;
@@ -480,6 +484,296 @@ fn walk_units(dir: &Path, out: &mut Vec<(PathBuf, Vec<OsString>)>) {
     }
 }
 
+const GENERIC_UNITS: [&str; 5] = [
+    "graphical-session-pre.target",
+    "wayland-session-pre@*.target",
+    "graphical-session.target",
+    "wayland-session@*.target",
+    "wayland-wm@*.service",
+];
+
+impl UnitsState {
+    /// Reloads the systemd user manager (or says it would) and resets `changed`.
+    ///
+    /// # Errors
+    /// D-Bus failures.
+    pub fn reload_systemd(&mut self, bus: &impl SystemdManager) -> Result<(), UnitError> {
+        if self.dry_run {
+            output::normal("Will reload systemd user manager.");
+        } else {
+            output::normal("Reloading systemd user manager.");
+            bus.reload_systemd()?;
+            let jobs = bus.list_systemd_jobs()?;
+            output::debug(format_args!("current systemd jobs {jobs:?}"));
+        }
+        self.changed = false;
+        Ok(())
+    }
+}
+
+fn dbus_is_broker(bus: &impl SystemdManager) -> Result<bool, UnitError> {
+    let id = bus.get_unit_property("dbus.service", "Id", false)?;
+    Ok(String::try_from(id).is_ok_and(|s| s == "dbus-broker.service"))
+}
+
+/// Exports `vars` to the systemd activation environment (and dbus-daemon's when needed).
+///
+/// # Errors
+/// D-Bus failures.
+pub fn set_systemd_vars(
+    bus: &impl SystemdManager,
+    vars: &Env,
+    dbus_only: bool,
+    verbose: bool,
+) -> Result<(), UnitError> {
+    let existing = bus.get_systemd_vars()?;
+    let mut list: Vec<String> = Vec::new();
+    for (k, v) in vars {
+        match existing.get(k) {
+            Some(e) if e == v => {
+                if verbose {
+                    list.push(format!("{k} (already set)"));
+                }
+            }
+            Some(_) => list.push(format!("{k} (updating)")),
+            None => list.push(k.clone()),
+        }
+    }
+    if list.is_empty() && !verbose {
+        list.push("(All already set)".to_owned());
+    }
+    output::normal(format_args!(
+        "Exporting variables to systemd user manager:\n  {}",
+        list.join("\n  ")
+    ));
+    if !dbus_only {
+        bus.set_systemd_vars(vars)?;
+    }
+    if !dbus_is_broker(bus)? {
+        output::normal(if dbus_only {
+            "Exporting vars to dbus environment (consider switching to dbus-broker)"
+        } else {
+            "Also exporting vars to dbus environment (consider switching to dbus-broker)"
+        });
+        bus.set_dbus_vars(vars)?;
+    }
+    Ok(())
+}
+
+/// Removes `names` from the systemd activation environment (emptying them for dbus-daemon).
+///
+/// # Errors
+/// D-Bus failures.
+pub fn unset_systemd_vars(
+    bus: &impl SystemdManager,
+    names: &BTreeSet<String>,
+) -> Result<(), UnitError> {
+    let list: Vec<&str> = names.iter().map(String::as_str).collect();
+    output::normal(format_args!(
+        "Removing variables from systemd user manager:\n  {}",
+        list.join("\n  ")
+    ));
+    if !dbus_is_broker(bus)? {
+        output::normal(
+            "Also writing empty values to dbus environment (consider switching to dbus-broker)",
+        );
+        let empty: Env = names.iter().map(|n| (n.clone(), String::new())).collect();
+        bus.set_dbus_vars(&empty)?;
+    }
+    bus.unset_systemd_vars(&list)?;
+    Ok(())
+}
+
+/// Waits up to `timeout` seconds while a start/stop job for `unit` is queued, then reports whether
+/// it is in `states`.
+///
+/// # Errors
+/// Unsupported state set, D-Bus failures.
+pub fn wait_for_unit(
+    bus: &impl SystemdManager,
+    unit: &str,
+    timeout: i64,
+    states: &[&str],
+    quiet: bool,
+) -> Result<bool, UnitError> {
+    let set: BTreeSet<&str> = states.iter().copied().collect();
+    let valid: [&[&str]; 6] = [
+        &["active", "activating"],
+        &["active"],
+        &["activating"],
+        &["deactivating", "inactive"],
+        &["inactive"],
+        &["deactivating"],
+    ];
+    if !valid.iter().any(|v| set == v.iter().copied().collect()) {
+        return Err(UnitError::BadStates);
+    }
+    if !bus.list_units_by_patterns(states, &[unit])?.is_empty() {
+        return Ok(true);
+    }
+    if timeout == 0 {
+        return Ok(false);
+    }
+    let job_type = if set.contains("active") || set.contains("activating") {
+        "start"
+    } else {
+        "stop"
+    };
+    let mut seen = false;
+    let mut spacer = "";
+    let mut attempt = timeout;
+    while attempt >= 0 {
+        let jobs = bus.list_systemd_jobs()?;
+        if !jobs
+            .iter()
+            .any(|j| j.unit == unit && j.job_type == job_type)
+        {
+            break;
+        }
+        seen = true;
+        if !quiet {
+            if attempt == timeout {
+                output::normal(format_args!(
+                    "{unit} is queued for start, waiting for {timeout}s..."
+                ));
+            } else if attempt % 10 == 0 || attempt == 15 || attempt < 10 {
+                output::normal_end(format_args!("{spacer}{attempt}"), "");
+                spacer = " ";
+            }
+        }
+        if attempt != 0 {
+            bus.sleep(Duration::from_secs(1));
+        }
+        attempt -= 1;
+    }
+    if !quiet && seen {
+        output::normal("");
+    }
+    if bus.list_units_by_patterns(states, &[unit])?.is_empty() {
+        if !quiet && seen {
+            output::warning("Timed out.");
+        }
+        return Ok(false);
+    }
+    Ok(true)
+}
+
+/// Name of the running compositor unit, `""` if none. Several warn and give the first (D-025).
+///
+/// # Errors
+/// D-Bus failures.
+pub fn get_active_wm_unit(
+    bus: &impl SystemdManager,
+    active: bool,
+    activating: bool,
+) -> Result<String, UnitError> {
+    let mut states = Vec::new();
+    if active {
+        states.push("active");
+    }
+    if activating {
+        states.push("activating");
+    }
+    let units = bus.list_units_by_patterns(&states, &["wayland-wm@*.service"])?;
+    if units.len() > 1 {
+        let names: Vec<&str> = units.iter().map(|u| u.name.as_str()).collect();
+        output::warning(format_args!(
+            "Got more than 1 active wayland-wm@*.service: {}",
+            names.join(", ")
+        ));
+    }
+    Ok(units.into_iter().next().map(|u| u.name).unwrap_or_default())
+}
+
+/// Compositor ID from a `wayland-wm@ID.service` unit name, systemd-unescaped (D-024).
+#[must_use]
+pub fn extract_wm_id(unit_id: &str) -> String {
+    let spec = unit_id.split_once('@').map_or(unit_id, |(_, s)| s);
+    let spec = spec.strip_suffix(".service").unwrap_or(spec).as_bytes();
+    let mut out = Vec::with_capacity(spec.len());
+    let mut i = 0;
+    while i < spec.len() {
+        if spec[i] == b'\\'
+            && spec.get(i + 1) == Some(&b'x')
+            && let Some(Ok(b)) = spec
+                .get(i + 2..i + 4)
+                .map(|h| u8::from_str_radix(&String::from_utf8_lossy(h), 16))
+        {
+            out.push(b);
+            i += 4;
+        } else {
+            out.push(spec[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn print_units(units: &[&UnitStatus], indent: &str) {
+    for u in units {
+        output::normal(format_args!("{indent}{} ({})", u.name, u.description));
+    }
+}
+
+/// Whether the session (or a given compositor) is active.
+///
+/// # Errors
+/// D-Bus failures.
+pub fn is_active(
+    bus: &impl SystemdManager,
+    check_wm_id: &str,
+    verbose: bool,
+    verbose_active: bool,
+) -> Result<bool, UnitError> {
+    let escaped;
+    let patterns: Vec<&str> = match check_wm_id {
+        "compositor-only" => vec!["wayland-wm@*.service"],
+        "" => GENERIC_UNITS.to_vec(),
+        id => {
+            escaped = format!("wayland-wm@{}.service", simple_systemd_escape(id, false));
+            vec![escaped.as_str()]
+        }
+    };
+    let split = |units: &[UnitStatus]| -> (Vec<UnitStatus>, Vec<UnitStatus>) {
+        units
+            .iter()
+            .cloned()
+            .partition(|u| matches!(u.active_state.as_str(), "active" | "activating"))
+    };
+    let units = bus.list_units_by_patterns(&[], &patterns)?;
+    let (active, inactive) = split(&units);
+    if !active.is_empty() {
+        if verbose || verbose_active {
+            output::normal(format_args!(
+                "Matched {} units, {} active:",
+                units.len(),
+                active.len()
+            ));
+            print_units(&active.iter().collect::<Vec<_>>(), "  ");
+        }
+        if verbose && !inactive.is_empty() {
+            output::normal(format_args!("{} inactive:", inactive.len()));
+            print_units(&inactive.iter().collect::<Vec<_>>(), "  ");
+        }
+        return Ok(true);
+    }
+    if !verbose {
+        return Ok(false);
+    }
+    let units = bus.list_units_by_patterns(&[], &GENERIC_UNITS)?;
+    let (active, inactive) = split(&units);
+    output::normal("No units matched. Listing other relevant units:");
+    if !active.is_empty() {
+        output::normal(format_args!("  {} active:", active.len()));
+        print_units(&active.iter().collect::<Vec<_>>(), "    ");
+    }
+    if !inactive.is_empty() {
+        output::normal(format_args!("  {} inactive:", inactive.len()));
+        print_units(&inactive.iter().collect::<Vec<_>>(), "    ");
+    }
+    Ok(false)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -730,5 +1024,146 @@ mod tests {
             e.to_string(),
             "Trying to update unit with unsupported extension timer: x.timer"
         );
+    }
+
+    fn fake_from(script: &Value) -> crate::dbus::fake::FakeBus {
+        use crate::dbus::fake::{FakeBus, job, unit};
+        let q = |k: &str| -> Vec<Value> {
+            script
+                .get(k)
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_else(|| vec![json!([])])
+        };
+        let s = |v: &Value| v.as_str().unwrap().to_owned();
+        FakeBus {
+            units: q("units")
+                .iter()
+                .map(|r| {
+                    r.as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|x| unit(&s(&x[0]), &s(&x[1]), &s(&x[2])))
+                        .collect()
+                })
+                .collect::<std::collections::VecDeque<_>>()
+                .into(),
+            jobs: q("jobs")
+                .iter()
+                .map(|r| {
+                    r.as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|x| job(&s(&x[0]), &s(&x[1])))
+                        .collect()
+                })
+                .collect::<std::collections::VecDeque<_>>()
+                .into(),
+            systemd_vars: script
+                .get("systemd_vars")
+                .map(|m| {
+                    m.as_object()
+                        .unwrap()
+                        .iter()
+                        .map(|(k, v)| (k.clone(), s(v)))
+                        .collect()
+                })
+                .unwrap_or_default(),
+            dbus_unit_id: script
+                .get("dbus_unit_id")
+                .map_or_else(|| "dbus-broker.service".to_owned(), s),
+            ..FakeBus::default()
+        }
+    }
+
+    #[test]
+    fn bus_fixtures_match() {
+        let f = fixture();
+        let mut bad = Vec::new();
+        for case in f["bus"].as_array().unwrap() {
+            let bus = fake_from(&case["script"]);
+            let a = &case["args"];
+            let mut st =
+                UnitsState::with_dirs(case["dry_run"].as_bool().unwrap(), None, PathBuf::new());
+            st.changed = true;
+            let ((result, error), c) = capture(|| {
+                let env = |v: &Value| -> Env {
+                    v.as_object()
+                        .unwrap()
+                        .iter()
+                        .map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()))
+                        .collect()
+                };
+                let strs = |v: &Value| -> Vec<String> {
+                    v.as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|x| x.as_str().unwrap().to_owned())
+                        .collect()
+                };
+                let r: Result<Value, UnitError> = match case["fn"].as_str().unwrap() {
+                    "reload" => st.reload_systemd(&bus).map(|()| Value::Null),
+                    "set" => set_systemd_vars(
+                        &bus,
+                        &env(&a["vars"]),
+                        a["dbus_only"].as_bool().unwrap(),
+                        a["verbose"].as_bool().unwrap(),
+                    )
+                    .map(|()| Value::Null),
+                    "unset" => unset_systemd_vars(&bus, &strs(&a["names"]).into_iter().collect())
+                        .map(|()| Value::Null),
+                    "wait" => {
+                        let states = strs(&a["states"]);
+                        let states: Vec<&str> = states.iter().map(String::as_str).collect();
+                        wait_for_unit(
+                            &bus,
+                            a["unit"].as_str().unwrap(),
+                            a["timeout"].as_i64().unwrap(),
+                            &states,
+                            a["quiet"].as_bool().unwrap(),
+                        )
+                        .map(Value::from)
+                    }
+                    "active_wm" => get_active_wm_unit(
+                        &bus,
+                        a["active"].as_bool().unwrap(),
+                        a["activating"].as_bool().unwrap(),
+                    )
+                    .map(Value::from),
+                    _ => is_active(
+                        &bus,
+                        a["check_wm_id"].as_str().unwrap(),
+                        a["verbose"].as_bool().unwrap(),
+                        a["verbose_active"].as_bool().unwrap(),
+                    )
+                    .map(Value::from),
+                };
+                match r {
+                    Ok(v) => (v, Value::Null),
+                    Err(e) => (Value::Null, Value::from(e.to_string())),
+                }
+            });
+            let got = json!({"result": result, "error": error, "stdout": c.stdout, "calls": *bus.calls.borrow(), "changed": st.changed});
+            for k in ["result", "error", "stdout", "calls", "changed"] {
+                if got[k] != case[k] {
+                    bad.push(format!(
+                        "{} {k}: got {} want {}",
+                        case["name"], got[k], case[k]
+                    ));
+                }
+            }
+        }
+        assert!(bad.is_empty(), "mismatches:\n{}", bad.join("\n"));
+    }
+
+    #[test]
+    fn extract_wm_id_fixtures_match() {
+        for row in fixture()["extract_wm_id"].as_array().unwrap() {
+            assert_eq!(
+                extract_wm_id(row[0].as_str().unwrap()),
+                row[1].as_str().unwrap(),
+                "{row}"
+            );
+        }
     }
 }

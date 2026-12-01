@@ -1,5 +1,4 @@
 //! Scripted `SystemdManager` for tests (plan 5 reuses it).
-#![expect(dead_code, reason = "first used by units tests in the next task")]
 
 use std::cell::RefCell;
 use std::collections::VecDeque;

@@ -162,3 +162,17 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** creates the missing parents. The message stays `Created dir "…/systemd/user/"`.
 - **Why:** a fresh account should be able to use `-U home`.
 - **Test:** `units::tests::tree_fixtures_match` (case `home_without_systemd_dir`, tagged `D-023`).
+
+## D-024: `extract_wm_id` returns the compositor ID
+
+- **Python:** overwrites the extracted specifier with the unescaped full unit name, so finalize says "Declaring unit for wayland-wm@sway.service ready…", and decodes `\xNN` as Latin-1 code points.
+- **Rust:** returns the unescaped specifier (`sway`, `foo-bar`, `é`). The conflict check compares two values built the same way, so its outcome is unchanged.
+- **Why:** the function is meant to return the ID.
+- **Test:** `units::tests::extract_wm_id_fixtures_match` (rows tagged `D-024`).
+
+## D-025: several active compositor units warn instead of crashing
+
+- **Python:** the warning joins D-Bus structs and raises `TypeError`, so `finalize` exits with "sequence item 0: expected str instance, Struct found".
+- **Rust:** prints the intended warning with the unit names and goes on with the first unit.
+- **Why:** the warning was the intent.
+- **Test:** `units::tests::bus_fixtures_match` (case `active_wm_two`, tagged `D-025`).

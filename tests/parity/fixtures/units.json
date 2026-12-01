@@ -1,4 +1,1327 @@
 {
+ "bus": [
+  {
+   "args": {},
+   "calls": [],
+   "changed": false,
+   "dry_run": true,
+   "error": null,
+   "fn": "reload",
+   "name": "reload_dry",
+   "result": null,
+   "script": {},
+   "stdout": "Will reload systemd user manager.\n"
+  },
+  {
+   "args": {},
+   "calls": [
+    [
+     "reload_systemd"
+    ],
+    [
+     "list_systemd_jobs"
+    ]
+   ],
+   "changed": false,
+   "dry_run": false,
+   "error": null,
+   "fn": "reload",
+   "name": "reload",
+   "result": null,
+   "script": {},
+   "stdout": "Reloading systemd user manager.\n"
+  },
+  {
+   "args": {
+    "dbus_only": false,
+    "vars": {
+     "A": "1",
+     "B": "3",
+     "C": "4"
+    },
+    "verbose": true
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "set_systemd_vars",
+     {
+      "A": "1",
+      "B": "3",
+      "C": "4"
+     }
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_verbose",
+   "result": null,
+   "script": {
+    "systemd_vars": {
+     "A": "1",
+     "B": "2"
+    }
+   },
+   "stdout": "Exporting variables to systemd user manager:\n  A (already set)\n  B (updating)\n  C\n"
+  },
+  {
+   "args": {
+    "dbus_only": false,
+    "vars": {
+     "A": "1",
+     "B": "3",
+     "C": "4"
+    },
+    "verbose": false
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "set_systemd_vars",
+     {
+      "A": "1",
+      "B": "3",
+      "C": "4"
+     }
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_quiet",
+   "result": null,
+   "script": {
+    "systemd_vars": {
+     "A": "1",
+     "B": "2"
+    }
+   },
+   "stdout": "Exporting variables to systemd user manager:\n  B (updating)\n  C\n"
+  },
+  {
+   "args": {
+    "dbus_only": false,
+    "vars": {
+     "A": "1"
+    },
+    "verbose": false
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "set_systemd_vars",
+     {
+      "A": "1"
+     }
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_all_already",
+   "result": null,
+   "script": {
+    "systemd_vars": {
+     "A": "1",
+     "B": "2"
+    }
+   },
+   "stdout": "Exporting variables to systemd user manager:\n  (All already set)\n"
+  },
+  {
+   "args": {
+    "dbus_only": false,
+    "vars": {},
+    "verbose": true
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "set_systemd_vars",
+     {}
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_empty",
+   "result": null,
+   "script": {},
+   "stdout": "Exporting variables to systemd user manager:\n  \n"
+  },
+  {
+   "args": {
+    "dbus_only": false,
+    "vars": {
+     "A": "1"
+    },
+    "verbose": true
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "set_systemd_vars",
+     {
+      "A": "1"
+     }
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ],
+    [
+     "set_dbus_vars",
+     {
+      "A": "1"
+     }
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_dbus_daemon",
+   "result": null,
+   "script": {
+    "dbus_unit_id": "dbus.service"
+   },
+   "stdout": "Exporting variables to systemd user manager:\n  A\nAlso exporting vars to dbus environment (consider switching to dbus-broker)\n"
+  },
+  {
+   "args": {
+    "dbus_only": true,
+    "vars": {
+     "A": "1"
+    },
+    "verbose": true
+   },
+   "calls": [
+    [
+     "get_systemd_vars"
+    ],
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ],
+    [
+     "set_dbus_vars",
+     {
+      "A": "1"
+     }
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "set",
+   "name": "set_dbus_only",
+   "result": null,
+   "script": {
+    "dbus_unit_id": "dbus.service"
+   },
+   "stdout": "Exporting variables to systemd user manager:\n  A\nExporting vars to dbus environment (consider switching to dbus-broker)\n"
+  },
+  {
+   "args": {
+    "names": [
+     "A",
+     "B"
+    ]
+   },
+   "calls": [
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ],
+    [
+     "unset_systemd_vars",
+     [
+      "A",
+      "B"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "unset",
+   "name": "unset_broker",
+   "result": null,
+   "script": {},
+   "stdout": "Removing variables from systemd user manager:\n  A\n  B\n"
+  },
+  {
+   "args": {
+    "names": [
+     "A",
+     "B"
+    ]
+   },
+   "calls": [
+    [
+     "get_unit_property",
+     "dbus.service",
+     "Id",
+     false
+    ],
+    [
+     "set_dbus_vars",
+     {
+      "A": "",
+      "B": ""
+     }
+    ],
+    [
+     "unset_systemd_vars",
+     [
+      "A",
+      "B"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "unset",
+   "name": "unset_dbus_daemon",
+   "result": null,
+   "script": {
+    "dbus_unit_id": "dbus.service"
+   },
+   "stdout": "Removing variables from systemd user manager:\n  A\n  B\nAlso writing empty values to dbus environment (consider switching to dbus-broker)\n"
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": 10,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_already_active",
+   "result": true,
+   "script": {
+    "units": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "active"
+      ]
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": 0,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_timeout_zero",
+   "result": false,
+   "script": {},
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": 12,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_queued_then_active",
+   "result": true,
+   "script": {
+    "jobs": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ],
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ],
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ],
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ],
+     []
+    ],
+    "units": [
+     [],
+     [
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "active"
+      ]
+     ]
+    ]
+   },
+   "stdout": "wayland-wm@sway.service is queued for start, waiting for 12s...\n10 9\n"
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": 16,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_countdown_timeout",
+   "result": false,
+   "script": {
+    "jobs": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ]
+    ],
+    "units": [
+     []
+    ]
+   },
+   "stdout": "wayland-wm@sway.service is queued for start, waiting for 16s...\n15 10 9 8 7 6 5 4 3 2 1 0\nTimed out.\n"
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": 10,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_not_queued",
+   "result": false,
+   "script": {},
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": true,
+    "states": [
+     "active"
+    ],
+    "timeout": 3,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_quiet",
+   "result": false,
+   "script": {
+    "jobs": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ]
+    ],
+    "units": [
+     []
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active"
+    ],
+    "timeout": -1,
+    "unit": "wayland-wm@sway.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "active"
+     ],
+     [
+      "wayland-wm@sway.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_negative_timeout",
+   "result": false,
+   "script": {
+    "jobs": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "start"
+      ]
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "active",
+     "inactive"
+    ],
+    "timeout": 1,
+    "unit": "x.service"
+   },
+   "calls": [],
+   "changed": true,
+   "dry_run": false,
+   "error": "Can only query for states: active, activating or inactive, deactivating",
+   "fn": "wait",
+   "name": "wait_bad_states",
+   "result": null,
+   "script": {},
+   "stdout": ""
+  },
+  {
+   "args": {
+    "quiet": false,
+    "states": [
+     "inactive"
+    ],
+    "timeout": 5,
+    "unit": "x.service"
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "inactive"
+     ],
+     [
+      "x.service"
+     ]
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "sleep",
+     1.0
+    ],
+    [
+     "list_systemd_jobs"
+    ],
+    [
+     "list_units_by_patterns",
+     [
+      "inactive"
+     ],
+     [
+      "x.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "wait",
+   "name": "wait_stop_job",
+   "result": true,
+   "script": {
+    "jobs": [
+     [
+      [
+       "x.service",
+       "start"
+      ],
+      [
+       "x.service",
+       "stop"
+      ]
+     ],
+     []
+    ],
+    "units": [
+     [],
+     [
+      [
+       "x.service",
+       "x",
+       "inactive"
+      ]
+     ]
+    ]
+   },
+   "stdout": "x.service is queued for start, waiting for 5s...\n\n"
+  },
+  {
+   "args": {
+    "activating": true,
+    "active": true
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active",
+      "activating"
+     ],
+     [
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "active_wm",
+   "name": "active_wm_none",
+   "result": "",
+   "script": {},
+   "stdout": ""
+  },
+  {
+   "args": {
+    "activating": true,
+    "active": true
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active",
+      "activating"
+     ],
+     [
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "active_wm",
+   "name": "active_wm_one",
+   "result": "wayland-wm@sway.service",
+   "script": {
+    "units": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "active"
+      ]
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "activating": true,
+    "active": true
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "active",
+      "activating"
+     ],
+     [
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "deviation": "D-025",
+   "dry_run": false,
+   "error": null,
+   "fn": "active_wm",
+   "name": "active_wm_two",
+   "result": "wayland-wm@a.service",
+   "script": {
+    "units": [
+     [
+      [
+       "wayland-wm@a.service",
+       "wayland-wm@a",
+       "active"
+      ],
+      [
+       "wayland-wm@b.service",
+       "wayland-wm@b",
+       "active"
+      ]
+     ]
+    ]
+   },
+   "stdout": "Got more than 1 active wayland-wm@*.service: wayland-wm@a.service, wayland-wm@b.service\n"
+  },
+  {
+   "args": {
+    "activating": true,
+    "active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [
+      "activating"
+     ],
+     [
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "active_wm",
+   "name": "activating_only",
+   "result": "wayland-wm@a.service",
+   "script": {
+    "units": [
+     [
+      [
+       "wayland-wm@a.service",
+       "wayland-wm@a",
+       "activating"
+      ]
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "check_wm_id": "",
+    "verbose": false,
+    "verbose_active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_generic_quiet",
+   "result": true,
+   "script": {
+    "units": [
+     [
+      [
+       "graphical-session.target",
+       "graphical-session",
+       "active"
+      ],
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "inactive"
+      ]
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "args": {
+    "check_wm_id": "",
+    "verbose": true,
+    "verbose_active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_generic_verbose",
+   "result": true,
+   "script": {
+    "units": [
+     [
+      [
+       "graphical-session.target",
+       "graphical-session",
+       "active"
+      ],
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "inactive"
+      ]
+     ]
+    ]
+   },
+   "stdout": "Matched 2 units, 1 active:\n  graphical-session.target (graphical-session)\n1 inactive:\n  wayland-wm@sway.service (wayland-wm@sway)\n"
+  },
+  {
+   "args": {
+    "check_wm_id": "",
+    "verbose": false,
+    "verbose_active": true
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_verbose_active",
+   "result": true,
+   "script": {
+    "units": [
+     [
+      [
+       "graphical-session.target",
+       "graphical-session",
+       "active"
+      ],
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "inactive"
+      ]
+     ]
+    ]
+   },
+   "stdout": "Matched 2 units, 1 active:\n  graphical-session.target (graphical-session)\n"
+  },
+  {
+   "args": {
+    "check_wm_id": "",
+    "verbose": true,
+    "verbose_active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_activating",
+   "result": true,
+   "script": {
+    "units": [
+     [
+      [
+       "wayland-wm@sway.service",
+       "wayland-wm@sway",
+       "activating"
+      ]
+     ]
+    ]
+   },
+   "stdout": "Matched 1 units, 1 active:\n  wayland-wm@sway.service (wayland-wm@sway)\n"
+  },
+  {
+   "args": {
+    "check_wm_id": "foo-bar",
+    "verbose": true,
+    "verbose_active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "wayland-wm@foo\\x2dbar.service"
+     ]
+    ],
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_wm_id_listing",
+   "result": false,
+   "script": {
+    "units": [
+     [],
+     [
+      [
+       "graphical-session-pre.target",
+       "graphical-session-pre",
+       "active"
+      ],
+      [
+       "wayland-wm@x.service",
+       "wayland-wm@x",
+       "inactive"
+      ]
+     ]
+    ]
+   },
+   "stdout": "No units matched. Listing other relevant units:\n  1 active:\n    graphical-session-pre.target (graphical-session-pre)\n  1 inactive:\n    wayland-wm@x.service (wayland-wm@x)\n"
+  },
+  {
+   "args": {
+    "check_wm_id": "compositor-only",
+    "verbose": true,
+    "verbose_active": false
+   },
+   "calls": [
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "wayland-wm@*.service"
+     ]
+    ],
+    [
+     "list_units_by_patterns",
+     [],
+     [
+      "graphical-session-pre.target",
+      "wayland-session-pre@*.target",
+      "graphical-session.target",
+      "wayland-session@*.target",
+      "wayland-wm@*.service"
+     ]
+    ]
+   ],
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "fn": "is_active",
+   "name": "is_active_compositor_only_none",
+   "result": false,
+   "script": {},
+   "stdout": "No units matched. Listing other relevant units:\n"
+  }
+ ],
  "comps": {
   "abs_no_args": {
    "bin_id": "sway",
@@ -218,6 +1541,38 @@
    "name": null
   }
  },
+ "extract_wm_id": [
+  [
+   "",
+   "",
+   "D-024"
+  ],
+  [
+   "wayland-wm@sway.service",
+   "sway",
+   "D-024"
+  ],
+  [
+   "wayland-wm@foo\\x2dbar.service",
+   "foo-bar",
+   "D-024"
+  ],
+  [
+   "wayland-wm@\\xc3\\xa9.service",
+   "\u00e9",
+   "D-024"
+  ],
+  [
+   "wayland-wm@a\\x20b.service",
+   "a b",
+   "D-024"
+  ],
+  [
+   "wayland-wm@hyprland.desktop.service",
+   "hyprland.desktop",
+   "D-024"
+  ]
+ ],
  "ops": [
   {
    "comp": "plain",
