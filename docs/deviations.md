@@ -148,3 +148,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** a directory that is already being walked higher up (same device and inode) is skipped.
 - **Why:** a stray `-> .` or `-> ..` link in `applications` must not hang `select`, `app` or the terminal search.
 - **Tests:** `entry::find::tests::find_fixtures_match` (case `loop`, tagged `D-021`), `branching_symlink_loops_end_d021`.
+
+## D-022: drop-ins with multi-line compositor arguments
+
+- **Python:** `generate_dropins` dedents the `[Service]` block after inserting the shlex-joined command line, so an argument containing a newline stops the dedent and leaves 16-space indents in the drop-in.
+- **Rust:** the block is written unindented.
+- **Why:** both units carry the newline inside a quoted argument; the Rust one at least keeps `[Service]` parseable.
+- **Test:** `units::tests::ops_fixtures_match` (comp `newline_arg`, tagged `D-022`).

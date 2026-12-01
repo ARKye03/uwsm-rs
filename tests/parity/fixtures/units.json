@@ -1,4 +1,758 @@
 {
+ "comps": {
+  "abs_no_args": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "/opt/sway"
+   ],
+   "description": null,
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": null
+  },
+  "description_only": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "sway"
+   ],
+   "description": "tiling",
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": ""
+  },
+  "entry": {
+   "bin_id": "Hyprland",
+   "bin_name": "Hyprland",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "Hyprland"
+   ],
+   "description": "An intelligent dynamic tiling Wayland compositor",
+   "desktop_names": [
+    "Hyprland"
+   ],
+   "id": "hyprland.desktop",
+   "id_unit_string": "hyprland.desktop",
+   "name": "Hyprland"
+  },
+  "escaped_id": {
+   "bin_id": "my_wm",
+   "bin_name": "my-wm",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "my-wm"
+   ],
+   "description": null,
+   "desktop_names": [
+    "my-wm"
+   ],
+   "id": "my-wm",
+   "id_unit_string": "my\\x2dwm",
+   "name": null
+  },
+  "exclusive": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [
+    "a",
+    "b"
+   ],
+   "cli_desktop_names_exclusive": true,
+   "cli_name": null,
+   "cmdline": [
+    "sway"
+   ],
+   "description": null,
+   "desktop_names": [
+    "a",
+    "b"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": null
+  },
+  "full": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [
+    "-d"
+   ],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "/usr/bin/sway",
+    "-d"
+   ],
+   "description": "tiling",
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": "Sway"
+  },
+  "names_differ": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [
+    "--unsupported-gpu"
+   ],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "sway",
+    "--unsupported-gpu"
+   ],
+   "description": null,
+   "desktop_names": [
+    "sway",
+    "wlroots"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": "Sway"
+  },
+  "newline_arg": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [
+    "a\nb"
+   ],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "/usr/bin/sway",
+    "a\nb"
+   ],
+   "description": null,
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": null
+  },
+  "plain": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "sway"
+   ],
+   "description": null,
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": null
+  },
+  "quoting": {
+   "bin_id": "sway",
+   "bin_name": "sway",
+   "cli_args": [
+    "x y",
+    "it's",
+    "",
+    "$HOME",
+    "%h",
+    "a\\b"
+   ],
+   "cli_description": null,
+   "cli_desktop_names": [],
+   "cli_desktop_names_exclusive": false,
+   "cli_name": null,
+   "cmdline": [
+    "sway",
+    "x y",
+    "it's",
+    "",
+    "$HOME",
+    "%h",
+    "a\\b"
+   ],
+   "description": null,
+   "desktop_names": [
+    "sway"
+   ],
+   "id": "sway",
+   "id_unit_string": "sway",
+   "name": null
+  }
+ },
+ "ops": [
+  {
+   "comp": "plain",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@sway.service.d/50_custom.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm@sway.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "plain",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@sway.service.d/50_custom.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm@sway.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "full",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "full",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "exclusive",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -eD a:b -- %I\n"
+    ],
+    [
+     "remove",
+     "wayland-wm@sway.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "exclusive",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -eD a:b -- %I\n"
+    ],
+    [
+     "remove",
+     "wayland-wm@sway.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "names_differ",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -D sway:wlroots -- %I\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' --unsupported-gpu\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "names_differ",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -D sway:wlroots -- %I\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' --unsupported-gpu\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "description_only",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for sway, tiling\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for sway, tiling\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "description_only",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for sway, tiling\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for sway, tiling\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "quoting",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@sway.service.d/50_custom.conf"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' 'x y' 'it'\"'\"'s' '' '$HOME' %h 'a\\b'\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "quoting",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@sway.service.d/50_custom.conf"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' 'x y' 'it'\"'\"'s' '' '$HOME' %h 'a\\b'\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "entry",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@hyprland.desktop.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hyprland.desktop\nDescription=Environment preloader for Hyprland, An intelligent dynamic tiling Wayland compositor\n"
+    ],
+    [
+     "update",
+     "wayland-wm@hyprland.desktop.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hyprland.desktop\nDescription=Main service for Hyprland, An intelligent dynamic tiling Wayland compositor\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "entry",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@hyprland.desktop.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hyprland.desktop\nDescription=Environment preloader for Hyprland, An intelligent dynamic tiling Wayland compositor\n"
+    ],
+    [
+     "update",
+     "wayland-wm@hyprland.desktop.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=hyprland.desktop\nDescription=Main service for Hyprland, An intelligent dynamic tiling Wayland compositor\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "escaped_id",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@my\\x2dwm.service.d/50_custom.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm@my\\x2dwm.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "escaped_id",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "remove",
+     "wayland-wm-env@my\\x2dwm.service.d/50_custom.conf"
+    ],
+    [
+     "remove",
+     "wayland-wm@my\\x2dwm.service.d/50_custom.conf"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "abs_no_args",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /opt/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /opt/sway\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "abs_no_args",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /opt/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /opt/sway\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": "newline_arg",
+   "deviation": "D-022",
+   "ops": [
+    [
+     "remove",
+     "wayland-wm@.service.d/50_timeout.conf"
+    ],
+    [
+     "remove",
+     "wayland-session-waitenv.service.d/50_timeout.conf"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway 'a\nb'\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null
+  },
+  {
+   "comp": "newline_arg",
+   "deviation": "D-022",
+   "ops": [
+    [
+     "update",
+     "wayland-wm@.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-session-waitenv.service.d/50_timeout.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n"
+    ],
+    [
+     "update",
+     "wayland-wm-env@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n"
+    ],
+    [
+     "update",
+     "wayland-wm@sway.service.d/50_custom.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway 'a\nb'\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": "45"
+  },
+  {
+   "comp": null,
+   "ops": [
+    [
+     "update",
+     "app-@autostart.service.d/slice-tweak.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n"
+    ],
+    [
+     "update",
+     "app-flatpak-.scope.d/order-tweak.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n"
+    ],
+    [
+     "update",
+     "plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf",
+     "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+    ]
+   ],
+   "stdout": "",
+   "timeout_env": null,
+   "tweaks": true
+  }
+ ],
  "shlex": [
   [
    "",
@@ -64,5 +818,62 @@
    "'",
    "''\"'\"''"
   ]
+ ],
+ "waitenv_timeout": [
+  {
+   "result": 30,
+   "stdout": "",
+   "value": null
+  },
+  {
+   "result": 30,
+   "stdout": "",
+   "value": "30"
+  },
+  {
+   "result": 45,
+   "stdout": "",
+   "value": "45"
+  },
+  {
+   "result": 7,
+   "stdout": "",
+   "value": "007"
+  },
+  {
+   "result": 30,
+   "stdout": "Expected positive value from UWSM_WAIT_VARNAMES_TIMEOUT var, got: 0\n",
+   "value": "0"
+  },
+  {
+   "result": 30,
+   "stdout": "Expected positive value from UWSM_WAIT_VARNAMES_TIMEOUT var, got: 0\n",
+   "value": "000"
+  },
+  {
+   "result": 30,
+   "stdout": "Expected integer value from UWSM_WAIT_VARNAMES_TIMEOUT var, got: -1\n",
+   "value": "-1"
+  },
+  {
+   "result": 30,
+   "stdout": "Expected integer value from UWSM_WAIT_VARNAMES_TIMEOUT var, got: abc\n",
+   "value": "abc"
+  },
+  {
+   "result": 30,
+   "stdout": "Expected integer value from UWSM_WAIT_VARNAMES_TIMEOUT var, got: \n",
+   "value": ""
+  },
+  {
+   "result": 30,
+   "stdout": "Expected integer value from UWSM_WAIT_VARNAMES_TIMEOUT var, got:  5\n",
+   "value": " 5"
+  },
+  {
+   "result": 18446744073709551615,
+   "stdout": "",
+   "value": "99999999999999999999"
+  }
  ]
 }
