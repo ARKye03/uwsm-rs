@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 use rustix::fs::{CWD, Mode, OFlags};
 
-use super::app::{AppHost, Launch, build};
+use super::app::{AppHost, Launch, ProcessHost, build};
 use crate::cli::{Command, parse_args};
 use crate::entry::Context;
 use crate::misc::shlex_quote;
@@ -207,6 +207,25 @@ pub fn serve(runtime_dir: &Path, mut handle: impl FnMut(&[u8]) -> Reply) -> anyh
             return Ok(0);
         }
     }
+}
+
+/// Runs the daemon in `$XDG_RUNTIME_DIR` until `stop` or SIGINT/SIGTERM/SIGHUP.
+///
+/// # Errors
+/// No runtime dir, signal registration, or `serve` failures.
+pub fn run() -> anyhow::Result<u8> {
+    use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
+    let dir = crate::xdg::runtime_dir()?;
+    let mut signals = signal_hook::iterator::Signals::new([SIGINT, SIGTERM, SIGHUP])?;
+    std::thread::spawn(move || {
+        if let Some(n) = signals.forever().next() {
+            output::normal(format_args!("Received signal {n}, stopping app daemon..."));
+            std::process::exit(0);
+        }
+    });
+    serve(&dir, |r| {
+        handle_request(r, &Context::current(), &mut ProcessHost)
+    })
 }
 
 #[cfg(test)]

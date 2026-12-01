@@ -3,33 +3,6 @@ use std::process::ExitCode;
 use uwsm::cli::{AuxCommand, CheckCommand, Command, parse_args};
 use uwsm::{cmd, output};
 
-fn name(command: &Command) -> &'static str {
-    match command {
-        Command::Select => "select",
-        Command::Start(_) => "start",
-        Command::Stop(_) => "stop",
-        Command::Finalize { .. } => "finalize",
-        Command::App(_) => "app",
-        Command::Check(CheckCommand::IsActive { .. }) => "check is-active",
-        Command::Check(CheckCommand::MayStart(_)) => "check may-start",
-        Command::Aux(AuxCommand::PrepareEnv { .. }) => "aux prepare-env",
-        Command::Aux(AuxCommand::CleanupEnv) => "aux cleanup-env",
-        Command::Aux(AuxCommand::Exec { .. }) => "aux exec",
-        Command::Aux(AuxCommand::Waitpid { .. }) => "aux waitpid",
-        Command::Aux(AuxCommand::Waitenv { .. }) => "aux waitenv",
-        Command::Aux(AuxCommand::AppDaemon) => "aux app-daemon",
-    }
-}
-
-#[expect(
-    clippy::unnecessary_wraps,
-    reason = "same shape as the ported arms until every command is ported"
-)]
-fn not_ported(command: &Command) -> anyhow::Result<u8> {
-    output::error(format_args!("uwsm: {} is not yet ported", name(command)));
-    Ok(1)
-}
-
 fn dispatch(command: &Command) -> anyhow::Result<u8> {
     let env = |k: &str| std::env::var(k).ok();
     match command {
@@ -58,7 +31,16 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
                 } => cmd::prepare_env::run(wm_id, wm_cmdline, meta),
                 AuxCommand::CleanupEnv => cmd::cleanup_env::run(),
                 AuxCommand::Exec { wm_id, wm_cmdline } => cmd::exec::run(wm_id, wm_cmdline),
-                AuxCommand::AppDaemon => not_ported(command),
+                AuxCommand::AppDaemon => {
+                    output::normal_stderr("Launching app daemon");
+                    match cmd::app_daemon::run() {
+                        Ok(c) => Ok(c),
+                        Err(e) => {
+                            output::error(&e);
+                            Ok(1)
+                        }
+                    }
+                }
             }
         }
         Command::App(a) => match cmd::app::run(a) {
