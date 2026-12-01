@@ -155,3 +155,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** the block is written unindented.
 - **Why:** both units carry the newline inside a quoted argument; the Rust one at least keeps `[Service]` parseable.
 - **Test:** `units::tests::ops_fixtures_match` (comp `newline_arg`, tagged `D-022`).
+
+## D-023: missing parents of the unit dir are created
+
+- **Python:** creates `<rung>/systemd/user` with a single `mkdir`, so `uwsm start -U home` fails with `FileNotFoundError` on an account that has no `~/.config/systemd`.
+- **Rust:** creates the missing parents. The message stays `Created dir "…/systemd/user/"`.
+- **Why:** a fresh account should be able to use `-U home`.
+- **Test:** `units::tests::tree_fixtures_match` (case `home_without_systemd_dir`, tagged `D-023`).

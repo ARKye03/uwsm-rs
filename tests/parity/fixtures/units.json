@@ -819,6 +819,643 @@
    "''\"'\"''"
   ]
  ],
+ "trees": [
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null
+   },
+   "name": "start_plain",
+   "runtime_empty": false,
+   "stdout": "Created dir \"$ROOT/run/systemd/user/\"\nCreated unit subdir \"app-@autostart.service.d/\" (run).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (run).\nCreated unit subdir \"app-flatpak-.scope.d/\" (run).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\n",
+   "steps": [
+    {
+     "comp": "plain",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": null
+    },
+    {
+     "fn": "tweaks",
+     "rung": "run"
+    },
+    {
+     "fn": "remove_units",
+     "only": null,
+     "rung": "home"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   }
+  },
+  {
+   "changed": false,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   },
+   "name": "rerun_unchanged",
+   "runtime_empty": false,
+   "stdout": "",
+   "steps": [
+    {
+     "comp": "plain",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": null
+    },
+    {
+     "fn": "tweaks",
+     "rung": "run"
+    },
+    {
+     "fn": "remove_units",
+     "only": null,
+     "rung": "home"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   },
+   "name": "start_full_home",
+   "runtime_empty": false,
+   "stdout": "Created dir \"$ROOT/home/.config/systemd/user/\"\nCreated unit subdir \"wayland-wm@.service.d/\" (home).\nCreated \"wayland-wm@.service.d/50_timeout.conf\" (home).\nCreated unit subdir \"wayland-session-waitenv.service.d/\" (home).\nCreated \"wayland-session-waitenv.service.d/50_timeout.conf\" (home).\nCreated unit subdir \"wayland-wm-env@sway.service.d/\" (home).\nCreated \"wayland-wm-env@sway.service.d/50_custom.conf\" (home).\nCreated unit subdir \"wayland-wm@sway.service.d/\" (home).\nCreated \"wayland-wm@sway.service.d/50_custom.conf\" (home).\nCreated unit subdir \"app-@autostart.service.d/\" (home).\nCreated \"app-@autostart.service.d/slice-tweak.conf\" (home).\nCreated unit subdir \"app-flatpak-.scope.d/\" (home).\nCreated \"app-flatpak-.scope.d/order-tweak.conf\" (home).\nCreated unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (home).\nCreated \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (home).\nRemoved \"app-@autostart.service.d/slice-tweak.conf\" (run).\nRemoved unit subdir \"app-@autostart.service.d\" (run).\nRemoved \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nRemoved unit subdir \"app-flatpak-.scope.d\" (run).\nRemoved \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nRemoved unit subdir \"plasma-xdg-desktop-portal-kde.service.d\" (run).\n",
+   "steps": [
+    {
+     "comp": "full",
+     "fn": "dropins",
+     "rung": "home",
+     "timeout_env": "45"
+    },
+    {
+     "fn": "tweaks",
+     "rung": "home"
+    },
+    {
+     "fn": "remove_units",
+     "only": null,
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "home/.config/systemd/user": null,
+    "home/.config/systemd/user/app-@autostart.service.d": null,
+    "home/.config/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "home/.config/systemd/user/app-flatpak-.scope.d": null,
+    "home/.config/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "home/.config/systemd/user/wayland-session-waitenv.service.d": null,
+    "home/.config/systemd/user/wayland-session-waitenv.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "home/.config/systemd/user/wayland-wm@.service.d": null,
+    "home/.config/systemd/user/wayland-wm@.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n",
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "old\n"
+   },
+   "name": "update_changed_content",
+   "runtime_empty": false,
+   "stdout": "Created unit subdir \"wayland-wm-env@sway.service.d/\" (run).\nCreated \"wayland-wm-env@sway.service.d/50_custom.conf\" (run).\nUpdated \"wayland-wm@sway.service.d/50_custom.conf\" (run).\n",
+   "steps": [
+    {
+     "comp": "names_differ",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": null
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -D sway:wlroots -- %I\n",
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I '' --unsupported-gpu\n"
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": true,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null
+   },
+   "name": "dry_run_empty",
+   "runtime_empty": false,
+   "stdout": "Will create dir \"$ROOT/run/systemd/user/\"\nWill create unit subdir \"wayland-wm@.service.d/\" (run).\nWill create \"wayland-wm@.service.d/50_timeout.conf\" (run).\nWill create unit subdir \"wayland-session-waitenv.service.d/\" (run).\nWill create \"wayland-session-waitenv.service.d/50_timeout.conf\" (run).\nWill create unit subdir \"wayland-wm-env@sway.service.d/\" (run).\nWill create \"wayland-wm-env@sway.service.d/50_custom.conf\" (run).\nWill create unit subdir \"wayland-wm@sway.service.d/\" (run).\nWill create \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nWill create unit subdir \"app-@autostart.service.d/\" (run).\nWill create \"app-@autostart.service.d/slice-tweak.conf\" (run).\nWill create unit subdir \"app-flatpak-.scope.d/\" (run).\nWill create \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nWill create unit subdir \"plasma-xdg-desktop-portal-kde.service.d/\" (run).\nWill create \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\n",
+   "steps": [
+    {
+     "comp": "full",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": "45"
+    },
+    {
+     "fn": "tweaks",
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": true,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "home/.config/systemd/user": null,
+    "home/.config/systemd/user/app-@autostart.service.d": null,
+    "home/.config/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "home/.config/systemd/user/app-flatpak-.scope.d": null,
+    "home/.config/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "home/.config/systemd/user/wayland-session-waitenv.service.d": null,
+    "home/.config/systemd/user/wayland-session-waitenv.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "home/.config/systemd/user/wayland-wm@.service.d": null,
+    "home/.config/systemd/user/wayland-wm@.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n",
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null
+   },
+   "name": "dry_run_existing",
+   "runtime_empty": false,
+   "stdout": "Will remove \"wayland-wm@.service.d/50_timeout.conf\" (home).\nWill remove unit subdir \"wayland-wm@.service.d\" (home).\nWill remove \"wayland-session-waitenv.service.d/50_timeout.conf\" (home).\nWill remove unit subdir \"wayland-session-waitenv.service.d\" (home).\nWill remove \"wayland-wm-env@sway.service.d/50_custom.conf\" (home).\nWill remove unit subdir \"wayland-wm-env@sway.service.d\" (home).\nWill remove \"wayland-wm@sway.service.d/50_custom.conf\" (home).\nWill remove unit subdir \"wayland-wm@sway.service.d\" (home).\nWill remove \"app-@autostart.service.d/slice-tweak.conf\" (home).\nWill remove unit subdir \"app-@autostart.service.d\" (home).\nWill remove \"app-flatpak-.scope.d/order-tweak.conf\" (home).\nWill remove unit subdir \"app-flatpak-.scope.d\" (home).\nWill remove \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (home).\nWill remove unit subdir \"plasma-xdg-desktop-portal-kde.service.d\" (home).\n",
+   "steps": [
+    {
+     "comp": "plain",
+     "fn": "dropins",
+     "rung": "home",
+     "timeout_env": null
+    },
+    {
+     "fn": "remove_units",
+     "only": [
+      "tweaks"
+     ],
+     "rung": "home"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "home/.config/systemd/user": null,
+    "home/.config/systemd/user/app-@autostart.service.d": null,
+    "home/.config/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "home/.config/systemd/user/app-flatpak-.scope.d": null,
+    "home/.config/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "home/.config/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "home/.config/systemd/user/wayland-session-waitenv.service.d": null,
+    "home/.config/systemd/user/wayland-session-waitenv.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "home/.config/systemd/user/wayland-wm@.service.d": null,
+    "home/.config/systemd/user/wayland-wm@.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "home/.config/systemd/user/wayland-wm@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n",
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null,
+    "run/systemd/user/wayland-session-waitenv.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "run/systemd/user/wayland-wm@.service.d/50_timeout.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=generic\n[Service]\nTimeoutStartSec=45\n",
+    "run/systemd/user/wayland-wm@.service.d/override.conf": "[Service]\n"
+   },
+   "name": "timeout_back_to_default_keeps_user_file",
+   "runtime_empty": false,
+   "stdout": "Removed \"wayland-wm@.service.d/50_timeout.conf\" (run).\nUnit subdir \"wayland-wm@.service.d\" is not empty (run).\nRemoved \"wayland-session-waitenv.service.d/50_timeout.conf\" (run).\nRemoved unit subdir \"wayland-session-waitenv.service.d\" (run).\n",
+   "steps": [
+    {
+     "comp": "plain",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": null
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/wayland-wm@.service.d": null,
+    "run/systemd/user/wayland-wm@.service.d/override.conf": "[Service]\n"
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n"
+   },
+   "name": "tweaks_disabled",
+   "runtime_empty": false,
+   "stdout": "Removed \"app-@autostart.service.d/slice-tweak.conf\" (run).\nRemoved unit subdir \"app-@autostart.service.d\" (run).\nRemoved \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nRemoved unit subdir \"app-flatpak-.scope.d\" (run).\nRemoved \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nRemoved unit subdir \"plasma-xdg-desktop-portal-kde.service.d\" (run).\n",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": [
+      "tweaks"
+     ],
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n",
+    "run/systemd/user/crlf.service": "[Unit]\r\nX-UWSMMark=x\r\n",
+    "run/systemd/user/foo.service": "[Unit]\n  X-UWSMMark=custom  \n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.service.d": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+   },
+   "name": "stop_remove_all",
+   "runtime_empty": false,
+   "stdout": "Removed \"crlf.service\" (run).\nRemoved \"foo.service\" (run).\nRemoved \"app-@autostart.service.d/slice-tweak.conf\" (run).\nRemoved unit subdir \"app-@autostart.service.d\" (run).\nRemoved \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nRemoved unit subdir \"app-flatpak-.scope.d\" (run).\nRemoved \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nRemoved unit subdir \"plasma-xdg-desktop-portal-kde.service.d\" (run).\nRemoved \"wayland-wm-env@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm-env@sway.service.d\" (run).\nRemoved \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm@sway.service.d\" (run).\n",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": null,
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n"
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n",
+    "run/systemd/user/crlf.service": "[Unit]\r\nX-UWSMMark=x\r\n",
+    "run/systemd/user/foo.service": "[Unit]\n  X-UWSMMark=custom  \n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.service.d": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+   },
+   "name": "stop_remove_marks",
+   "runtime_empty": false,
+   "stdout": "Removed \"app-@autostart.service.d/slice-tweak.conf\" (run).\nRemoved unit subdir \"app-@autostart.service.d\" (run).\nRemoved \"app-flatpak-.scope.d/order-tweak.conf\" (run).\nRemoved unit subdir \"app-flatpak-.scope.d\" (run).\nRemoved \"plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf\" (run).\nRemoved unit subdir \"plasma-xdg-desktop-portal-kde.service.d\" (run).\nRemoved \"wayland-wm-env@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm-env@sway.service.d\" (run).\nRemoved \"wayland-wm@sway.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm@sway.service.d\" (run).\n",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": [
+      " tweaks ",
+      "sway"
+     ],
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n",
+    "run/systemd/user/crlf.service": "[Unit]\r\nX-UWSMMark=x\r\n",
+    "run/systemd/user/foo.service": "[Unit]\n  X-UWSMMark=custom  \n"
+   }
+  },
+  {
+   "changed": false,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n",
+    "run/systemd/user/crlf.service": "[Unit]\r\nX-UWSMMark=x\r\n",
+    "run/systemd/user/foo.service": "[Unit]\n  X-UWSMMark=custom  \n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.service.d": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+   },
+   "name": "stop_remove_empty_mark",
+   "runtime_empty": false,
+   "stdout": "",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": [
+      ""
+     ],
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/app-@autostart.service.d": null,
+    "run/systemd/user/app-@autostart.service.d/slice-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# make autostart apps stoppable/restartable by target\nPartOf=xdg-desktop-autostart.target\nAfter=xdg-desktop-autostart.target\n[Service]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\nEnvironmentFile=-%t/uwsm/env_session.conf\n",
+    "run/systemd/user/app-flatpak-.scope.d": null,
+    "run/systemd/user/app-flatpak-.scope.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\n# terminate with session properly\nPartOf=graphical-session.target\nAfter=graphical-session.target\n[Scope]\n# also put them in special graphical app slice\nSlice=app-graphical.slice\n",
+    "run/systemd/user/bar.service": "[Unit]\nDescription=no mark\n",
+    "run/systemd/user/crlf.service": "[Unit]\r\nX-UWSMMark=x\r\n",
+    "run/systemd/user/foo.service": "[Unit]\n  X-UWSMMark=custom  \n",
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d": null,
+    "run/systemd/user/plasma-xdg-desktop-portal-kde.service.d/order-tweak.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=tweaks\nAfter=graphical-session.target\n",
+    "run/systemd/user/wayland-wm-env@sway.service.d": null,
+    "run/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n"
+   }
+  },
+  {
+   "changed": false,
+   "dry_run": false,
+   "error": "Trying to remove unit with unsupported extension conf~",
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf~": "[Unit]\nX-UWSMMark=sway\n"
+   },
+   "name": "backup_file_aborts",
+   "runtime_empty": false,
+   "stdout": "",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": null,
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null,
+    "run/systemd/user/wayland-wm@sway.service.d": null,
+    "run/systemd/user/wayland-wm@sway.service.d/50_custom.conf~": "[Unit]\nX-UWSMMark=sway\n"
+   }
+  },
+  {
+   "changed": false,
+   "dry_run": false,
+   "error": "Fatal: empty or undefined XDG_RUNTIME_DIR!",
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null
+   },
+   "name": "empty_runtime_dir",
+   "runtime_empty": true,
+   "stdout": "",
+   "steps": [
+    {
+     "comp": "full",
+     "fn": "dropins",
+     "rung": "run",
+     "timeout_env": null
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null
+   }
+  },
+  {
+   "changed": true,
+   "deviation": "D-023",
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config": null,
+    "run/systemd": null
+   },
+   "name": "home_without_systemd_dir",
+   "runtime_empty": false,
+   "stdout": "Created dir \"$ROOT/home/.config/systemd/user/\"\nCreated unit subdir \"wayland-wm-env@sway.service.d/\" (home).\nCreated \"wayland-wm-env@sway.service.d/50_custom.conf\" (home).\nCreated unit subdir \"wayland-wm@sway.service.d/\" (home).\nCreated \"wayland-wm@sway.service.d/50_custom.conf\" (home).\n",
+   "steps": [
+    {
+     "comp": "full",
+     "fn": "dropins",
+     "rung": "home",
+     "timeout_env": null
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "home/.config/systemd/user": null,
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm-env@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Environment preloader for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux prepare-env -- %I /usr/bin/sway\n",
+    "home/.config/systemd/user/wayland-wm@sway.service.d": null,
+    "home/.config/systemd/user/wayland-wm@sway.service.d/50_custom.conf": "# injected by uwsm, do not edit\n[Unit]\nX-UWSMMark=sway\nDescription=Main service for Sway, tiling\n[Service]\nExecStart=\nExecStart=/usr/bin/uwsm aux exec -- %I /usr/bin/sway -d\n",
+    "run": null,
+    "run/systemd": null
+   }
+  },
+  {
+   "changed": true,
+   "dry_run": false,
+   "error": null,
+   "initial": {
+    "home/.config/systemd": null,
+    "run/systemd": null,
+    "run/systemd/user/wayland-wm@my\\x2dwm.service.d/50_custom.conf": "[Unit]\nX-UWSMMark=my-wm\n"
+   },
+   "name": "escaped_id_unit",
+   "runtime_empty": false,
+   "stdout": "Removed \"wayland-wm@my\\x2dwm.service.d/50_custom.conf\" (run).\nRemoved unit subdir \"wayland-wm@my\\x2dwm.service.d\" (run).\n",
+   "steps": [
+    {
+     "fn": "remove_units",
+     "only": [
+      "my-wm"
+     ],
+     "rung": "run"
+    }
+   ],
+   "tree": {
+    "home": null,
+    "home/.config": null,
+    "home/.config/systemd": null,
+    "run": null,
+    "run/systemd": null,
+    "run/systemd/user": null
+   }
+  }
+ ],
  "waitenv_timeout": [
   {
    "result": 30,
