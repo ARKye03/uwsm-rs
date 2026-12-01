@@ -1,3 +1,5 @@
+mod render;
+
 use std::process::Command;
 
 use anyhow::{Result, bail};
