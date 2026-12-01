@@ -302,3 +302,45 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** `-S` silences each instance scope too.
 - **Why:** the flag means the same for one launch or many.
 - **Test:** `tests/app_cli.rs::instances_scopes_are_silenced_d043`.
+
+## D-044: daemon parse errors reply at once
+
+- **Python:** exits on most argparse errors (systemd restarts it and the new process replies from a flag file), replies with argparse's own text for unrecognized options, and dies without a restart on `-h`.
+- **Rust:** replies `error 'Invalid arguments: <request>' 2` for every parse error, the text Python sends after a restart, and keeps no flag file.
+- **Why:** one reply per request, without a crash and restart.
+- **Test:** `cmd::app_daemon::tests::daemon_fixtures_match` (row tagged `D-044`).
+
+## D-045: the daemon honors `-S` for services
+
+- **Python:** drops `-S` in daemon requests.
+- **Rust:** passes it to the service properties. Scopes can't be silenced through a reply the client execs.
+- **Why:** `uwsm-app -S` should mean what `uwsm app -S` means.
+- **Test:** `cmd::app_daemon::tests::daemon_fixtures_match` (row tagged `D-045`).
+
+## D-046: a client that closed the reply FIFO gets a warning
+
+- **Python:** its buffered write fails at close, outside its `except BrokenPipeError`, and the daemon crashes.
+- **Rust:** warns `Client closed <fifo> before reply was written` and serves the next request.
+- **Why:** one impatient client shouldn't restart the daemon.
+- **Test:** `cmd::app_daemon::tests::closed_client_warns_and_continues_d046`.
+
+## D-047: carriage returns in arguments are kept
+
+- **Python:** reads the FIFO in text mode, turning `\r\n` and `\r` into `\n`.
+- **Rust:** reads bytes; arguments arrive unchanged.
+- **Why:** arguments are data.
+- **Test:** `cmd::app_daemon::tests::daemon_fixtures_match` (row tagged `D-047`).
+
+## D-048: `/execarg_default` is re-read per request
+
+- **Python:** keeps the first value per terminal ID for the daemon's lifetime.
+- **Rust:** every request reads `xdg-terminals.list` afresh.
+- **Why:** edits to the list apply without restarting the daemon.
+- **Test:** `cmd::app_daemon::tests::execarg_default_is_reread_per_request_d048`.
+
+## D-049: the daemon log shows the request as received
+
+- **Python:** logs the args after its `-T` pre-filter removed terminal options.
+- **Rust:** logs the request as the client sent it.
+- **Why:** the log is for debugging what clients send.
+- **Test:** `cmd::app_daemon::tests::received_log_shows_raw_request_d049`.

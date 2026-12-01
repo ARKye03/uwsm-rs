@@ -4,6 +4,7 @@
 import os
 import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -173,13 +174,125 @@ def gen_group(m, group, cases):
         out.append(row)
     return out
 
+DAEMON_REQS = [b"", b"\0ping", b"ping\0extra", b"\0bogus\0x", b"\0app\0okbin\0a b", b"\0app\0okbin\0it's\0$HOME\0\0*",
+               b"\0app\0url.desktop\0/a\0/b", b"\0app\0nobin", b"\0app\0--bogus\0okbin", b"\0app\0-t\0bogus\0okbin",
+               b"\0app\0-T\0--hold\0--title=x\0--\0okbin", b"\0app\0-t\0service\0-S\0out\0okbin",
+               b"\0app\0okbin\0a\rb\r\nc", b"\0app\0okbin\0caf\xe9", b"\0stop"]
+
+
+def reset_terminal(m):
+    for k in ("entry", "entry_id", "entry_action_id"):
+        setattr(m.Terminal, k, None)
+
+
+def exec_reply(m, argv):
+    """Reply the daemon sends for a parsed app request, built in this process."""
+    import shlex
+
+    reset_terminal(m)
+    p = m.Args(["app", *argv], exit_on_error=False).parsed
+    with capture(False):
+        r = m.app(cmdline=p.cmdline, terminal=p.terminal, slice_name=p.slice_name, app_unit_type=p.app_unit_type,
+                  app_name=p.app_name, unit_name=p.unit_name, unit_description=p.unit_description,
+                  unit_properties=p.unit_properties, return_cmdline=True, silent=p.silent)
+    return ("exec " + shlex.join(r) + "\n").encode("utf-8", "surrogateescape")
+
+
+def gen_daemon(m):
+    import threading
+    import time
+
+    with tempfile.TemporaryDirectory() as root:
+        build_tree(root, TREE + tl("term-x.desktop\n") + [{"path": "run", "kind": "dir"}])
+        os.chmod(os.path.join(root, "run"), 0o700)
+        set_env({k: v.replace("$ROOT", root) for k, v in dict(BASE_ENV, XDG_RUNTIME_DIR="$ROOT/run").items()})
+        os.chdir(os.path.join(root, "cwd"))
+        reset_terminal(m)
+        m.Terminal.default_execargs = {}
+        m.Terminal.neg_cache = {}
+        orig = m.random_hex, m.DbusInteractions
+        m.random_hex = lambda length=16: "deadbeef"[:length]
+        m.DbusInteractions = lambda level: FakeDbus(["journal", "inherit"])
+        log = open(os.path.join(root, "daemon.log"), "wb")
+        fin, fout = os.path.join(root, "run", "uwsm-app-daemon-in"), os.path.join(root, "run", "uwsm-app-daemon-out")
+
+        def spawn():
+            sys.stdout.flush()
+            sys.stderr.flush()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", DeprecationWarning)
+                pid = os.fork()
+            if pid == 0:
+                os.dup2(log.fileno(), 1)
+                os.dup2(log.fileno(), 2)
+                try:
+                    m.app_daemon()
+                except SystemExit as ex:
+                    os._exit(ex.code or 0)
+                except BaseException:
+                    os._exit(1)
+                os._exit(0)
+            return pid
+
+        rows = []
+        try:
+            pid = spawn()
+            for req in DAEMON_REQS:
+                while not (os.path.exists(fin) and os.path.exists(fout)):
+                    time.sleep(0.01)
+                with open(fin, "wb") as f:
+                    f.write(req)
+                box = {}
+
+                def rd():
+                    with open(fout, "rb") as f:
+                        box["data"] = f.read()
+
+                t = threading.Thread(target=rd)
+                t.start()
+                row = {"request": req.decode("latin-1")}
+                deadline = None
+                while t.is_alive():
+                    t.join(0.05)
+                    if deadline is None:
+                        wpid, status = os.waitpid(pid, os.WNOHANG)
+                        if wpid and os.waitstatus_to_exitcode(status) != 0:
+                            row["restarted"] = True
+                            pid = spawn()
+                            deadline = time.monotonic() + 3
+                    elif t.is_alive() and time.monotonic() > deadline:
+                        os.close(os.open(fout, os.O_WRONLY | os.O_NONBLOCK))
+                        t.join()
+                        box["data"] = None
+                data = box["data"]
+                row["reply"] = None if data is None else data.decode("latin-1").replace(root, "$ROOT")
+                if req == b"\0stop":
+                    row["exit"] = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+                rows.append(row)
+            deviations = {b"\0app\0--bogus\0okbin": ("D-044", b"error 'Invalid arguments: app --bogus okbin' 2\n"),
+                          b"\0app\0-t\0service\0-S\0out\0okbin": ("D-045", ["-t", "service", "-S", "out", "okbin"]),
+                          b"\0app\0okbin\0a\rb\r\nc": ("D-047", ["okbin", "a\rb\r\nc"]),
+                          b"\0app\0okbin\0caf\xe9": ("D-040", ["okbin", os.fsdecode(b"caf\xe9")])}
+            for row in rows:
+                dev = deviations.get(row["request"].encode("latin-1"))
+                if dev:
+                    reply = dev[1] if isinstance(dev[1], bytes) else exec_reply(m, dev[1])
+                    row["raw_reply"], row["deviation"] = row["reply"], dev[0]
+                    row["reply"] = reply.decode("latin-1").replace(root, "$ROOT")
+        finally:
+            m.random_hex, m.DbusInteractions = orig
+            os.chdir(REPO)
+            log.close()
+        return rows
+
 
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         cases = gen_group(m, "basic", BASIC) + gen_group(m, "entry", ENTRY) + gen_group(m, "terminal", TERMINAL)
+        daemon = gen_daemon(m)
         set_env({})
-    write_fixture("app", {"tree": TREE, "base_env": BASE_ENV, "cases": cases})
+    write_fixture("app", {"tree": TREE, "base_env": BASE_ENV, "cases": cases, "daemon": daemon})
 
 
 if __name__ == "__main__":

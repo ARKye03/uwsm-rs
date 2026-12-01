@@ -1842,6 +1842,79 @@
    "stdout": ""
   }
  ],
+ "daemon": [
+  {
+   "reply": "error 'No args given!' 2\n",
+   "request": ""
+  },
+  {
+   "reply": "pong\n",
+   "request": "\u0000ping"
+  },
+  {
+   "reply": "pong\n",
+   "request": "ping\u0000extra"
+  },
+  {
+   "reply": "error 'Invalid arguments: bogus x' 2\n",
+   "request": "\u0000bogus\u0000x"
+  },
+  {
+   "reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- okbin 'a b'\n",
+   "request": "\u0000app\u0000okbin\u0000a b"
+  },
+  {
+   "reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- okbin 'it'\"'\"'s' '$HOME' '' '*'\n",
+   "request": "\u0000app\u0000okbin\u0000it's\u0000$HOME\u0000\u0000*"
+  },
+  {
+   "reply": "systemd-run --user --scope --property=SourcePath=$ROOT/home/.local/share/applications/url.desktop --slice=app-graphical.slice --unit=app-uwsm-url-deadbeef.scope --description=U --quiet --collect --same-dir -- okbin file:///a & systemd-run --user --scope --property=SourcePath=$ROOT/home/.local/share/applications/url.desktop --slice=app-graphical.slice --unit=app-uwsm-url-deadbeef.scope --description=U --quiet --collect --same-dir -- okbin file:///b & wait\n",
+   "request": "\u0000app\u0000url.desktop\u0000/a\u0000/b"
+  },
+  {
+   "reply": "error 'Error: Command not found: \"nobin\"' 1\n",
+   "request": "\u0000app\u0000nobin"
+  },
+  {
+   "deviation": "D-044",
+   "raw_reply": "error 'Invalid arguments: unrecognized arguments: --bogus' 2\n",
+   "reply": "error 'Invalid arguments: app --bogus okbin' 2\n",
+   "request": "\u0000app\u0000--bogus\u0000okbin"
+  },
+  {
+   "reply": "error 'Invalid arguments: app -t bogus okbin' 2\n",
+   "request": "\u0000app\u0000-t\u0000bogus\u0000okbin",
+   "restarted": true
+  },
+  {
+   "reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- term -H -T=x -x okbin\n",
+   "request": "\u0000app\u0000-T\u0000--hold\u0000--title=x\u0000--\u0000okbin"
+  },
+  {
+   "deviation": "D-045",
+   "raw_reply": "exec systemd-run --user --property=Type=exec --property=ExitType=cgroup --slice=app-graphical.slice --unit=app-uwsm-okbin@deadbeef.service --description=okbin --quiet --collect --same-dir -- okbin\n",
+   "reply": "exec systemd-run --user --property=Type=exec --property=ExitType=cgroup --property=StandardOutput=null --property=StandardError=journal --slice=app-graphical.slice --unit=app-uwsm-okbin@deadbeef.service --description=okbin --quiet --collect --same-dir -- okbin\n",
+   "request": "\u0000app\u0000-t\u0000service\u0000-S\u0000out\u0000okbin"
+  },
+  {
+   "deviation": "D-047",
+   "raw_reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- okbin 'a\nb\nc'\n",
+   "reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- okbin 'a\rb\r\nc'\n",
+   "request": "\u0000app\u0000okbin\u0000a\rb\r\nc"
+  },
+  {
+   "deviation": "D-040",
+   "raw_reply": null,
+   "reply": "exec systemd-run --user --scope --slice=app-graphical.slice --unit=app-uwsm-okbin-deadbeef.scope --description=okbin --quiet --collect --same-dir -- okbin 'caf\u00e9'\n",
+   "request": "\u0000app\u0000okbin\u0000caf\u00e9",
+   "restarted": true
+  },
+  {
+   "exit": 0,
+   "reply": "message 'Stopping app daemon.'\n",
+   "request": "\u0000stop"
+  }
+ ],
  "tree": [
   {
    "content": "#!/bin/sh\n",
