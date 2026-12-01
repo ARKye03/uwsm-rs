@@ -455,7 +455,10 @@ pub fn build(
     )?))
 }
 
-/// python `os.path.splitext(s)[0]`
+fn exec_error(e: &std::io::Error, program: &OsStr) -> anyhow::Error {
+    anyhow::anyhow!("{e}: \"{}\"", program.to_string_lossy())
+}
+
 fn command(argv: &[OsString], scope_silent: Option<Silent>) -> std::process::Command {
     use std::process::Stdio;
     let mut cmd = std::process::Command::new(&argv[0]);
@@ -487,11 +490,15 @@ pub fn run(args: &AppArgs) -> anyhow::Result<u8> {
         .silent
         .filter(|_| args.app_unit_type == AppUnitType::Scope);
     match build(args, args.silent, &Context::current(), &mut ProcessHost)? {
-        Launch::Single(line) => Err(command(&line, scope_silent).exec().into()),
+        Launch::Single(line) => Err(exec_error(&command(&line, scope_silent).exec(), &line[0])),
         Launch::PerInstance(launches) => {
             let mut children = Vec::new();
             for line in &launches {
-                children.push(Some(command(line, scope_silent).spawn()?));
+                children.push(Some(
+                    command(line, scope_silent)
+                        .spawn()
+                        .map_err(|e| exec_error(&e, &line[0]))?,
+                ));
             }
             let mut failed = false;
             while children.iter().any(Option::is_some) {
@@ -528,6 +535,7 @@ pub fn run(args: &AppArgs) -> anyhow::Result<u8> {
     }
 }
 
+/// python `os.path.splitext(s)[0]`
 fn stem(s: &str) -> &str {
     match s.rsplit_once('.') {
         Some((head, _)) if !head.trim_start_matches('.').is_empty() => head,

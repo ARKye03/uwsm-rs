@@ -167,5 +167,8 @@ fn missing_systemd_run_exits_1() {
     let dir = setup(false);
     let out = uwsm(dir.path(), &["app", "okbin"], &[]);
     assert_eq!(out.status.code(), Some(1), "{out:?}");
-    assert!(text(&out.stderr).starts_with("<3>"), "{out:?}");
+    assert_eq!(
+        text(&out.stderr),
+        "<3>No such file or directory (os error 2): \"systemd-run\"\n"
+    );
 }
