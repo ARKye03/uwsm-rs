@@ -40,6 +40,7 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
         Command::Check(CheckCommand::IsActive { wm, verbose }) => {
             cmd::is_active::run(wm.as_deref(), *verbose)
         }
+        Command::Check(CheckCommand::MayStart(args)) => cmd::may_start::run(args),
         Command::Aux(aux) => {
             output::set_prefix(true);
             let ppid =

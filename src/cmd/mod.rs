@@ -5,6 +5,7 @@ pub mod exec;
 pub mod finalize;
 pub mod is_active;
 pub mod login;
+pub mod may_start;
 pub mod prepare_env;
 pub mod select;
 pub mod start;

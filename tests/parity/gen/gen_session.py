@@ -852,6 +852,97 @@ IS_ACTIVE_CASES = [
 ]
 
 
+
+MAY_DEFAULT = {"euid": 1000, "dbus": True, "session_id": "3", "parent": "-bash", "active": False, "fg_vt": 1,
+               "vtnr": 1, "remote": False, "gst": True}
+BOOM = "boom"
+MAY_CASES = [
+    ("root", [], {"euid": 0}), ("no_dbus", [], {"dbus": False}), ("not_login_shell", [], {"parent": "bash"}),
+    ("not_login_shell_verbose", ["-v"], {"parent": "bash", "fg_vt": 2}), ("nologin", ["-i"], {"parent": "bash"}),
+    ("all_pass", [], {}), ("all_pass_verbose", ["-v"], {}), ("active", [], {"active": True}),
+    ("active_quiet", ["-q"], {"active": True}), ("fg_vt_none", [], {"fg_vt": None}), ("fg_vt_mismatch", [], {"fg_vt": 2}),
+    ("allowed_list", ["1", "2"], {"fg_vt": 2, "vtnr": 2}),
+    ("vt_checks_off", ["0"], {"fg_vt": None, "session_id": ""}), ("zero_plus_one", ["0", "1"], {}),
+    ("session_vt_zero", [], {"vtnr": 0}), ("session_vt_mismatch", [], {"vtnr": 4}),
+    ("no_session_id", ["-v"], {"session_id": ""}), ("remote", [], {"remote": True}), ("remote_allowed", ["-r"], {"remote": True}),
+    ("gst_disabled", ["-g", "0"], {}), ("gst_not_reached", [], {"gst": False}), ("gst_quiet", ["-q", "-g", "5"], {"gst": False}),
+    ("parent_error", [], {"parent": BOOM}), ("is_active_error", [], {"active": BOOM}), ("vtnr_error", [], {"vtnr": BOOM}),
+    ("remote_error", [], {"remote": BOOM}), ("gst_error", [], {"gst": BOOM}),
+]
+ERROR_HEADERS = {"parent_error": "Could not determine parent process command!",
+                 "is_active_error": "Could not check for active compositor!", "vtnr_error": "Could not get session VTNr!",
+                 "remote_error": "Could not get session Remote attr!",
+                 "gst_error": "Could not check if graphical.target is reached!"}
+
+
+def run_may(m, name, args, overrides):
+    facts = dict(MAY_DEFAULT, **overrides)
+    proc = []
+
+    def answer(v):
+        if v == BOOM:
+            raise RuntimeError(BOOM)
+        return v
+
+    real_open = open
+
+    def fake_open(path, *a, **k):
+        if str(path) == "/proc/4243/cmdline":
+            return io.StringIO(answer(facts["parent"]))
+        return real_open(path, *a, **k)
+
+    class SysBus(Bus):
+        def get_session_property(self, session_id, prop):
+            return answer(facts["vtnr"] if prop == "VTNr" else facts["remote"])
+
+    def fake_wait(unit, bus, timeout, states=None, quiet=False):
+        proc.append(["graphical_target", timeout, quiet, states])
+        return answer(facts["gst"])
+
+    env = {"XDG_SESSION_ID": facts["session_id"]}
+    if facts["dbus"]:
+        env["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=/x"
+    patches = {"geteuid": (m.os, lambda: facts["euid"]), "open": (m, fake_open),
+               "is_active": (m, lambda *a, **k: answer(facts["active"])), "get_fg_vt": (m, lambda: facts["fg_vt"]),
+               "wait_for_unit": (m, fake_wait), "DbusInteractions": (m, lambda level: SysBus())}
+    saved = {k: getattr(o, k, None) for k, (o, _) in patches.items()}
+    old_env = dict(os.environ)
+    for k, (o, v) in patches.items():
+        setattr(o, k, v)
+    m.os.getppid = lambda: 4243
+    os.environ.update(env)
+    if not facts["dbus"]:
+        os.environ.pop("DBUS_SESSION_BUS_ADDRESS", None)
+    sys.argv = ["uwsm", "check", "may-start", *args]
+    rec = {"name": name, "argv": ["check", "may-start", *args], "facts": facts, "exit": 0, "raises": None}
+    try:
+        with capture(False) as (out, err):
+            try:
+                m.main()
+            except SystemExit as ex:
+                rec["exit"] = ex.code or 0
+            except Exception as ex:
+                rec["exit"] = 1
+                rec["raises"] = f"{type(ex).__name__}: {ex}"
+    finally:
+        for k, (o, _) in patches.items():
+            if k == "open":
+                del m.open
+            else:
+                setattr(o, k, saved[k])
+        os.environ.clear()
+        os.environ.update(old_env)
+    rec.update(stdout=sorted(out.getvalue().splitlines()), stderr=sorted(err.getvalue().splitlines()), proc=proc)
+    if name in ERROR_HEADERS:
+        rec.update(exit=1, raises=None, stdout=[], deviation="D-037",
+                   stderr=sorted(["Got errors while checking if may start compositor:", ERROR_HEADERS[name], BOOM]))
+    return rec
+
+
+def gen_may_start(m):
+    return [run_may(m, *c) for c in MAY_CASES]
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
@@ -861,7 +952,8 @@ def main():
                 "exec": gen_exec(m),
                 "shorten": gen_shorten(), "select": gen_select(m),
                 "start": gen_start(m), "stop": [run_main(m, c) for c in STOP_CASES],
-                "finalize": gen_finalize(m), "is_active": [run_main(m, c) for c in IS_ACTIVE_CASES]}
+                "finalize": gen_finalize(m), "is_active": [run_main(m, c) for c in IS_ACTIVE_CASES],
+                "may_start": gen_may_start(m)}
     write_fixture("session", data)
 
 

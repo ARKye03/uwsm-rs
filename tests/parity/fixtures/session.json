@@ -2154,6 +2154,791 @@
    "tree": []
   }
  ],
+ "may_start": [
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 0,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "root",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": false,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "no_dbus",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "not_login_shell",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-v"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 2,
+    "gst": true,
+    "parent": "bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "not_login_shell_verbose",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": [
+    "  Foreground VT (2) is not among allowed VTs (1)",
+    "  Not in login shell",
+    "May not start compositor:"
+   ]
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-i"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "nologin",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "all_pass",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-v"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "all_pass_verbose",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": [
+    "May start compositor."
+   ]
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": true,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "active",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": [
+    "A compositor and/or graphical-session* targets are already active"
+   ]
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-q"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": true,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "active_quiet",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": null,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "fg_vt_none",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 2,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "fg_vt_mismatch",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "1",
+    "2"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 2,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 2
+   },
+   "name": "allowed_list",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "0"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": null,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "",
+    "vtnr": 1
+   },
+   "name": "vt_checks_off",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "0",
+    "1"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "zero_plus_one",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 0
+   },
+   "name": "session_vt_zero",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 4
+   },
+   "name": "session_vt_mismatch",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-v"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "",
+    "vtnr": 1
+   },
+   "name": "no_session_id",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": [
+    "  XDG_SESSION_ID is not available",
+    "May not start compositor:"
+   ]
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": true,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "remote",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-r"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": true,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "remote_allowed",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-g",
+    "0"
+   ],
+   "exit": 0,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "gst_disabled",
+   "proc": [],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": false,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "gst_not_reached",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start",
+    "-q",
+    "-g",
+    "5"
+   ],
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": false,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "gst_quiet",
+   "proc": [
+    [
+     "graphical_target",
+     5,
+     true,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "deviation": "D-037",
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "boom",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "parent_error",
+   "proc": [],
+   "raises": null,
+   "stderr": [
+    "Could not determine parent process command!",
+    "Got errors while checking if may start compositor:",
+    "boom"
+   ],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "deviation": "D-037",
+   "exit": 1,
+   "facts": {
+    "active": "boom",
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "is_active_error",
+   "proc": [],
+   "raises": null,
+   "stderr": [
+    "Could not check for active compositor!",
+    "Got errors while checking if may start compositor:",
+    "boom"
+   ],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "deviation": "D-037",
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": "boom"
+   },
+   "name": "vtnr_error",
+   "proc": [],
+   "raises": null,
+   "stderr": [
+    "Could not get session VTNr!",
+    "Got errors while checking if may start compositor:",
+    "boom"
+   ],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "deviation": "D-037",
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": true,
+    "parent": "-bash",
+    "remote": "boom",
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "remote_error",
+   "proc": [],
+   "raises": null,
+   "stderr": [
+    "Could not get session Remote attr!",
+    "Got errors while checking if may start compositor:",
+    "boom"
+   ],
+   "stdout": []
+  },
+  {
+   "argv": [
+    "check",
+    "may-start"
+   ],
+   "deviation": "D-037",
+   "exit": 1,
+   "facts": {
+    "active": false,
+    "dbus": true,
+    "euid": 1000,
+    "fg_vt": 1,
+    "gst": "boom",
+    "parent": "-bash",
+    "remote": false,
+    "session_id": "3",
+    "vtnr": 1
+   },
+   "name": "gst_error",
+   "proc": [
+    [
+     "graphical_target",
+     60,
+     false,
+     [
+      "active",
+      "activating"
+     ]
+    ]
+   ],
+   "raises": null,
+   "stderr": [
+    "Could not check if graphical.target is reached!",
+    "Got errors while checking if may start compositor:",
+    "boom"
+   ],
+   "stdout": []
+  }
+ ],
  "prepare": [
   {
    "argv": [

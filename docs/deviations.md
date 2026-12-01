@@ -253,3 +253,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** `std::process` resets it to default before exec.
 - **Why:** keeping it ignored needs `unsafe`. Default `SIGPIPE` is what programs normally start with.
 - **Test:** `cmd::tests::children_start_with_default_sigpipe_d036` (plan 7's checklist also checks the live compositor).
+
+## D-037: `check may-start` reports failed checks
+
+- **Python:** every error branch of `check_may_start` calls `set.update(str, exception)`, which raises `TypeError`, so `may-start` dies with a traceback instead of printing `Got errors while checking if may start compositor:`.
+- **Rust:** prints that header, the failed check and the error. Exit code 1 either way.
+- **Why:** the report was the intent.
+- **Test:** `cmd::may_start::tests::failed_check_reports_error_d037`.
