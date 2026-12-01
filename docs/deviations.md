@@ -281,3 +281,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** builds the unit name and description from lossy text, passes the raw bytes to the command, and the daemon quotes bytes. Field-code expansion of such args is D-015.
 - **Why:** file names need not be UTF-8.
 - **Tests:** `cmd::app::tests::non_utf8_command_gets_lossy_unit_name_d040`, `cmd::app_daemon::tests::non_utf8_request_gets_reply_d040`.
+
+## D-041: app instances don't re-read `DESKTOP_ENTRY_*`
+
+- **Python:** re-enters `app()` per instance and appends `SourcePath=$DESKTOP_ENTRY_PATH` to a shared list, so instance n carries n extra `SourcePath=` properties.
+- **Rust:** every instance gets the entry's own properties once.
+- **Why:** the repeated properties are a side effect of recursion, not intent.
+- **Test:** `cmd::app::tests::app_entry_fixtures_match` (case `multi_entry_env`, tagged `D-041`).

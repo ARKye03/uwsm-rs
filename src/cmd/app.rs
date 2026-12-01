@@ -5,10 +5,14 @@ use std::os::unix::ffi::OsStrExt;
 
 use crate::cli::{AppArgs, Silent};
 use crate::dbus::{DbusError, DbusInteractions, Level};
-use crate::entry::{Context, EntryError, MainArg};
+use crate::entry::{
+    Context, DesktopEntry, EntryArgs, EntryError, MainArg, check_entry_basic, entry_expand_str,
+    entry_parser_by_ids, find_entries, gen_entry_args,
+};
 use crate::env::SESSION_SPECIFIC;
 use crate::escape::simple_systemd_escape;
 use crate::misc::{py_normpath, random_hex, sane_split};
+use crate::output;
 use crate::xdg::which_in;
 
 pub const DESKTOP_ENTRY_VARS: [&str; 13] = [
@@ -79,6 +83,12 @@ pub enum AppError {
     UnitSuffix(&'static str),
     #[error("Unit name is too long ({len} > 255): {name}")]
     UnitNameTooLong { len: usize, name: String },
+    #[error("Failed to parse entry \"{id}\" from \"{path}\"!")]
+    EntryParse { id: String, path: String },
+    #[error("Desktop entry not found: \"{0}\"")]
+    EntryNotFound(String),
+    #[error("\"Path\" requested by entry \"{id}\" is not a directory: \"{path}\"")]
+    WorkdirNotDir { id: String, path: String },
     #[error(transparent)]
     Entry(#[from] EntryError),
     #[error(transparent)]
@@ -309,6 +319,9 @@ pub fn build(
         props,
         workdir: None,
     };
+    if main_arg.entry_id.is_some() {
+        return entry_launch(&main_arg, plan, args, silent, ctx, host);
+    }
     let var = |k: &str| host.var(k).filter(|v| !v.is_empty());
     if plan.app_name.is_empty()
         && let Some(id) = var("DESKTOP_ENTRY_ID")
@@ -333,6 +346,110 @@ pub fn build(
             .join(" - ");
     }
     Ok(Launch::Single(plain(plan, args, silent, ctx, host)?))
+}
+
+/// python `os.path.splitext(s)[0]`
+fn stem(s: &str) -> &str {
+    match s.rsplit_once('.') {
+        Some((head, _)) if !head.trim_start_matches('.').is_empty() => head,
+        _ => s,
+    }
+}
+
+/// The desktop entry branch; instances share everything but their arguments and skip the
+/// `DESKTOP_ENTRY_*` block (D-041).
+fn entry_launch(
+    main_arg: &MainArg,
+    mut plan: Plan,
+    args: &AppArgs,
+    silent: Option<Silent>,
+    ctx: &Context,
+    host: &mut impl AppHost,
+) -> Result<Launch, AppError> {
+    let id = main_arg.entry_id.clone().unwrap_or_default();
+    let action = main_arg.entry_action.as_deref();
+    let entry = if let Some(path) = &main_arg.path {
+        let e = DesktopEntry::load(path, &ctx.langs).map_err(|_| AppError::EntryParse {
+            id: id.clone(),
+            path: path.display().to_string(),
+        })?;
+        check_entry_basic(ctx, &e, action)?;
+        e
+    } else {
+        find_entries(ctx, "applications", None, &[], |eid, p| {
+            entry_parser_by_ids(ctx, eid, p, &id, action)
+        })?
+        .into_iter()
+        .next()
+        .ok_or_else(|| {
+            AppError::EntryNotFound(
+                args.cmdline
+                    .first()
+                    .map(|c| c.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
+            )
+        })?
+    };
+    let source = py_normpath(ctx.cwd.join(entry.filename()).as_os_str());
+    plan.props
+        .push(format!("SourcePath={}", source.to_string_lossy()));
+    let workdir = entry.path();
+    if !workdir.is_empty() {
+        if !ctx.cwd.join(workdir).is_dir() {
+            return Err(AppError::WorkdirNotDir {
+                id,
+                path: workdir.to_owned(),
+            });
+        }
+        plan.workdir = Some(workdir.to_owned());
+    }
+    if plan.app_name.is_empty() {
+        stem(&id).clone_into(&mut plan.app_name);
+    }
+    if plan.description.is_empty() {
+        let name = entry_expand_str(entry.name());
+        let generic = entry_expand_str(entry.generic_name());
+        plan.description = if !generic.is_empty() && generic != name {
+            format!("{name} - {generic}")
+        } else {
+            name
+        };
+    }
+    let (cmd, entry_args) = gen_entry_args(
+        &entry,
+        args.cmdline.get(1..).unwrap_or_default(),
+        action,
+        &ctx.cwd,
+    )?;
+    match entry_args {
+        EntryArgs::Single(rest) => {
+            plan.cmdline = std::iter::once(OsString::from(cmd)).chain(rest).collect();
+            Ok(Launch::Single(plain(plan, args, silent, ctx, host)?))
+        }
+        EntryArgs::PerInstance(instances) => {
+            if !plan.unit_name.is_empty() {
+                let base = entry
+                    .filename()
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                output::warning(format_args!(
+                    "Dropping unit name \"{}\" because entry \"{base}\" requires multiple instances for given arguments.",
+                    plan.unit_name
+                ));
+                plan.unit_name.clear();
+            }
+            let mut out = Vec::with_capacity(instances.len());
+            for inst in instances {
+                let mut p = plan.clone();
+                p.cmdline = std::iter::once(OsString::from(cmd.clone()))
+                    .chain(inst)
+                    .collect();
+                out.push(plain(p, args, silent, ctx, host)?);
+            }
+            Ok(Launch::PerInstance(out))
+        }
+    }
 }
 
 #[cfg(test)]
@@ -454,6 +571,11 @@ mod tests {
     #[test]
     fn app_basic_fixtures_match() {
         check_group("basic");
+    }
+
+    #[test]
+    fn app_entry_fixtures_match() {
+        check_group("entry");
     }
 
     #[test]
