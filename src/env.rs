@@ -2,8 +2,11 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 
-use crate::misc::py_split;
+use crate::config::BIN_NAME;
+use crate::misc::{py_split, py_strip, sane_split};
 use crate::output;
 use crate::validate::is_sh_varname;
 
@@ -197,6 +200,161 @@ fn env_from_os(vars: impl IntoIterator<Item = (OsString, OsString)>) -> Env {
     env
 }
 
+pub const CLEANUP_FILE: &str = "env_cleanup.list";
+
+#[derive(Debug, thiserror::Error)]
+pub enum EnvError {
+    #[error("\"{}\" does not exist!", .0.display())]
+    CleanupMissing(PathBuf),
+    #[error("\"{}\" is not a file!", .0.display())]
+    CleanupNotFile(PathBuf),
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+}
+
+/// Writes filtered `env` to `runtime_dir/uwsm/filename` as `k=v` joined by `separator`.
+/// An env that filters to nothing writes nothing.
+///
+/// # Errors
+/// I/O errors creating the dir or writing the file.
+pub fn save_env(
+    runtime_dir: &Path,
+    filename: &str,
+    env: &Env,
+    separator: char,
+) -> Result<(), EnvError> {
+    let mut env = env.clone();
+    filter_env(&mut env);
+    if env.is_empty() {
+        output::debug("nothing to write");
+        return Ok(());
+    }
+    let dir = runtime_dir.join(BIN_NAME);
+    let path = dir.join(filename);
+    std::fs::create_dir_all(&dir)?;
+    // key order, not process-env order (D-009)
+    let mut text = env
+        .iter()
+        .map(|(k, v)| format!("{k}={v}"))
+        .collect::<Vec<_>>()
+        .join(&separator.to_string());
+    if separator == '\n' {
+        text.push('\n');
+    }
+    std::fs::write(&path, text)?;
+    output::debug(format_args!("written {} {env:?}", path.display()));
+    Ok(())
+}
+
+/// Reads a `\0`-separated env file. A missing file gives an empty env; a parse error
+/// warns and gives the pairs read so far, unfiltered.
+///
+/// # Errors
+/// Deleting the file failed.
+pub fn load_env(runtime_dir: &Path, filename: &str, delete: bool) -> Result<Env, EnvError> {
+    let path = runtime_dir.join(BIN_NAME).join(filename);
+    let mut env = Env::new();
+    if !path.is_file() {
+        return Ok(env);
+    }
+    let parsed: Result<(), String> = (|| {
+        let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
+        let text = String::from_utf8(bytes).map_err(|e| e.to_string())?;
+        for item in sane_split(&text, '\0') {
+            let (k, v) = item
+                .split_once('=')
+                .ok_or("not enough values to unpack (expected 2, got 1)")?;
+            env.insert(k.to_owned(), v.to_owned());
+        }
+        Ok(())
+    })();
+    match parsed {
+        Ok(()) => {
+            filter_env(&mut env);
+            output::debug(format_args!("loaded env {env:?}"));
+        }
+        Err(err) => output::warning(format_args!(
+            "Could not read or parse \"{}\": {err}",
+            path.display()
+        )),
+    }
+    if delete {
+        std::fs::remove_file(&path)?;
+        output::debug(format_args!("removed {}", path.display()));
+    }
+    Ok(env)
+}
+
+/// Adds `names` to `runtime_dir/uwsm/env_cleanup.list`, minus never-cleanup names
+/// (and always-cleanup ones when `skip_always_cleanup`), and announces them.
+///
+/// # Errors
+/// `CleanupMissing` when the file is missing and `create` is false, `CleanupNotFile`, I/O errors.
+pub fn append_to_cleanup_file(
+    runtime_dir: &Path,
+    varnames: &mut Varnames,
+    env: impl Fn(&str) -> Option<String>,
+    names: impl IntoIterator<Item = impl AsRef<str>>,
+    skip_always_cleanup: bool,
+    create: bool,
+) -> Result<(), EnvError> {
+    let path = runtime_dir.join(BIN_NAME).join(CLEANUP_FILE);
+    update_varnames_sets(varnames, env);
+    let mut names: BTreeSet<String> = filter_varnames(names)
+        .into_iter()
+        .filter(|n| !varnames.never_cleanup.contains(n))
+        .collect();
+    if skip_always_cleanup {
+        names.retain(|n| !varnames.always_cleanup.contains(n));
+    }
+    if names.is_empty() {
+        output::debug("no varnames to write to cleanup file");
+        return Ok(());
+    }
+    let joined = |names: &BTreeSet<String>| {
+        names
+            .iter()
+            .map(String::as_str)
+            .collect::<Vec<_>>()
+            .join("\n")
+            + "\n"
+    };
+    if !path.exists() {
+        if !create {
+            return Err(EnvError::CleanupMissing(path));
+        }
+        std::fs::create_dir_all(runtime_dir.join(BIN_NAME))?;
+        std::fs::write(&path, joined(&names))?;
+    } else if !path.is_file() {
+        return Err(EnvError::CleanupNotFile(path));
+    } else {
+        let text = std::fs::read_to_string(&path)?;
+        let current: BTreeSet<&str> = text
+            .split(['\n', '\r'])
+            .map(py_strip)
+            .filter(|l| !l.is_empty())
+            .collect();
+        for n in filter_varnames(current) {
+            names.remove(&n);
+        }
+        if names.is_empty() {
+            output::debug("no new varnames to append to cleanup file");
+            return Ok(());
+        }
+        let mut f = std::fs::OpenOptions::new().append(true).open(&path)?;
+        f.write_all(joined(&names).as_bytes())?;
+    }
+    output::normal(format!(
+        "Marking variables for later cleanup from systemd user manager on stop:\n  {}",
+        names
+            .iter()
+            .map(String::as_str)
+            .collect::<Vec<_>>()
+            .join("\n  ")
+    ));
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -285,5 +443,130 @@ mod tests {
         let (env, c) = capture(|| env_from_os(vars));
         assert_eq!(env, Env::from([("A".to_owned(), "1".to_owned())]));
         assert_eq!(c.stdout.matches("Skipping var").count(), 2, "{}", c.stdout);
+    }
+
+    fn runtime() -> (tempfile::TempDir, String) {
+        let d = tempfile::tempdir().unwrap();
+        let s = d.path().to_str().unwrap().to_owned();
+        (d, s)
+    }
+
+    fn env_of(v: &Value) -> Env {
+        v.as_object()
+            .unwrap()
+            .iter()
+            .map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()))
+            .collect()
+    }
+
+    #[test]
+    fn save_fixtures_match() {
+        for case in fixture()["save"].as_array().unwrap() {
+            let (d, root) = runtime();
+            let file = d.path().join("uwsm/env_test");
+            if let Some(init) = case["initial"].as_str() {
+                std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+                std::fs::write(&file, init).unwrap();
+            }
+            let sep = case["separator"].as_str().unwrap().chars().next().unwrap();
+            let (r, c) = capture(|| save_env(d.path(), "env_test", &env_of(&case["env"]), sep));
+            r.unwrap();
+            let got = std::fs::read_to_string(&file).ok();
+            assert_eq!(got.as_deref(), case["file"].as_str(), "{case}");
+            assert_eq!(
+                c.stdout.replace(&root, "$RUNTIME"),
+                case["stdout"].as_str().unwrap(),
+                "{case}"
+            );
+        }
+    }
+
+    #[test]
+    fn load_fixtures_match() {
+        for case in fixture()["load"].as_array().unwrap() {
+            let (d, root) = runtime();
+            let file = d.path().join("uwsm/env_test");
+            if let Some(content) = case["content"].as_str() {
+                std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+                std::fs::write(&file, content).unwrap();
+            }
+            let delete = case["delete"].as_bool().unwrap();
+            let (r, c) = capture(|| load_env(d.path(), "env_test", delete));
+            assert_eq!(r.unwrap(), env_of(&case["env"]), "{case}");
+            assert_eq!(
+                c.stdout.replace(&root, "$RUNTIME"),
+                case["stdout"].as_str().unwrap(),
+                "{case}"
+            );
+            assert_eq!(
+                file.exists(),
+                case["exists_after"].as_bool().unwrap(),
+                "{case}"
+            );
+        }
+    }
+
+    #[test]
+    fn append_fixtures_match() {
+        for case in fixture()["append"].as_array().unwrap() {
+            let (d, root) = runtime();
+            let file = d.path().join("uwsm").join(CLEANUP_FILE);
+            match case["initial"].as_str() {
+                Some("<DIR>") => std::fs::create_dir_all(&file).unwrap(),
+                Some(init) => {
+                    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+                    std::fs::write(&file, init).unwrap();
+                }
+                None => {}
+            }
+            let env = env_of(&case["env"]);
+            let names = strs(&case["names"]);
+            let mut v = Varnames::default();
+            let (r, c) = capture(|| {
+                append_to_cleanup_file(
+                    d.path(),
+                    &mut v,
+                    |k| env.get(k).cloned(),
+                    &names,
+                    case["skip"].as_bool().unwrap(),
+                    case["create"].as_bool().unwrap(),
+                )
+            });
+            let err = r.err().map(|e| e.to_string().replace(&root, "$RUNTIME"));
+            assert_eq!(err.as_deref(), case["error"].as_str(), "{case}");
+            let final_ = if file.is_dir() {
+                Some("<DIR>".to_owned())
+            } else {
+                std::fs::read_to_string(&file).ok()
+            };
+            assert_eq!(final_.as_deref(), case["final"].as_str(), "{case}");
+            assert_eq!(
+                c.stdout.replace(&root, "$RUNTIME"),
+                case["stdout"].as_str().unwrap(),
+                "{case}"
+            );
+        }
+    }
+
+    #[test]
+    fn load_env_non_utf8_warns_and_returns_empty() {
+        let (d, _) = runtime();
+        std::fs::create_dir_all(d.path().join("uwsm")).unwrap();
+        std::fs::write(d.path().join("uwsm/env_test"), b"A=\xff").unwrap();
+        let (r, c) = capture(|| load_env(d.path(), "env_test", false));
+        assert!(r.unwrap().is_empty());
+        assert!(
+            c.stdout.starts_with(r#"Could not read or parse ""#),
+            "{}",
+            c.stdout
+        );
+    }
+
+    #[test]
+    fn missing_cleanup_file_is_cleanup_missing() {
+        let (d, _) = runtime();
+        let mut v = Varnames::default();
+        let r = append_to_cleanup_file(d.path(), &mut v, |_| None, ["A"], false, false);
+        assert!(matches!(r, Err(EnvError::CleanupMissing(_))));
     }
 }

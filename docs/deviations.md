@@ -43,3 +43,24 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** warns `Skipping var "<name>" with non-UTF-8 name or value.` and skips the entry.
 - **Why:** one odd login variable shouldn't stop the session.
 - **Test:** `env::tests::env_from_os_skips_non_utf8_d006`.
+
+## D-007: `load_env` keeps `\r`
+
+- **Python:** reads env files in text mode, which turns `\r` and `\r\n` inside values into `\n`.
+- **Rust:** values are read byte for byte, `\r` kept.
+- **Why:** the file was written by uwsm from the real values; translating newlines corrupts them.
+- **Test:** `env::tests::load_fixtures_match` (case marked `"deviation": "D-007"` in `tests/parity/fixtures/env.json`).
+
+## D-008: built-in error texts
+
+- **Python:** messages end with `str()` of Python built-in exceptions (`[Errno …]`, codec errors, `KeyError`).
+- **Rust:** messages uwsm writes itself are identical; the part that came from a Python built-in exception is Rust's own error text. Where Python would print a traceback, Rust prints the message through the error output and exits 1.
+- **Why:** those texts describe the Python runtime.
+- **Test:** `env::tests::load_env_non_utf8_warns_and_returns_empty`.
+
+## D-009: env files are written in key order
+
+- **Python:** writes `env_login` and prints per-variable messages in process-env (dict insertion) order.
+- **Rust:** sorted by name.
+- **Why:** env maps are `BTreeMap`s; no reader depends on the order.
+- **Test:** `env::tests::save_fixtures_match`.
