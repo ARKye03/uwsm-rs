@@ -283,8 +283,9 @@ class _TtyStream:
 
 class _SysProxy:
     def __init__(self, tty):
-        self.stdin = _TtyStream("stdin", tty)
-        self.stdout = _TtyStream("stdout", tty)
+        tin, tout = tty if isinstance(tty, list) else (tty, tty)
+        self.stdin = _TtyStream("stdin", tin)
+        self.stdout = _TtyStream("stdout", tout)
 
     def __getattr__(self, attr):
         return getattr(sys, attr)
@@ -369,7 +370,7 @@ def run_main(m, case):
                     raise subprocess.CalledProcessError(rc, argv)
                 return subprocess.CompletedProcess(argv, rc)
             if name == "whiptail":
-                proc.append(["capture", list(argv), {}])
+                proc.append(["whiptail", list(argv)])
                 rc, err = case.get("whiptail", [1, ""])
                 return subprocess.CompletedProcess(argv, rc, b"", err.encode() if k.get("text") is not True else err)
             proc.append(["capture", list(argv), dict(k.get("env") or {})])
@@ -628,13 +629,100 @@ def gen_exec(m):
     return out
 
 
+
+SHORTEN = [("", 10), ("short", 10), ("x", 4), ("", 3), ("abc", 0), ("abc", -3), ("An i3-compatible Wayland compositor", 20),
+           ("one two three four five", 12), ("supercalifragilistic word", 10), ("abc def", 5), ("a  b\tc", 20),
+           ("Hello wayland-compositor thing", 20), ("re-do it now", 9), ("a-b-c-d word", 9), ("ab cd", 6),
+           ("Ünïcödé wörds here", 12), ("foo--bar baz qux", 12)]
+
+
+def gen_shorten():
+    import textwrap
+
+    out = []
+    for text, width in SHORTEN:
+        try:
+            r = textwrap.shorten(text, width)
+        except ValueError as e:
+            r = {"error": str(e)}
+        row = [text, width, r]
+        if text == "foo--bar baz qux":
+            row = [text, width, "[...]", "D-032"]
+        out.append(row)
+    return out
+
+
+DROP = "\x00DROP\x00"
+
+
+def sel(name, **kw):
+    return dict({"name": name, "argv": ["select"], "tty": [True, True], "columns": 80}, **kw)
+
+
+def default_id(path, content):
+    return [{"path": path, "kind": "file", "content": content}]
+
+
+ZZ = "usr/share/wayland-sessions/zz.desktop"
+SELECT_CASES = [
+    sel("menu_save", whiptail=[0, "sway.desktop\n"]),
+    sel("unchanged", tree=default_id("home/.config/uwsm/default-id", "\n  sway.desktop \n"), whiptail=[0, "sway.desktop\n"]),
+    sel("system_default", tree=default_id("usr/share/uwsm/default-id", "hypr.desktop:debug\n"), whiptail=[0, "hypr.desktop:debug"]),
+    sel("cancel", whiptail=[1, ""]),
+    sel("default_missing", tree=default_id("home/.config/uwsm/default-id", "gone.desktop\n"), whiptail=[1, ""]),
+    sel("no_tty", tty=[False, True]),
+    sel("no_tty_both", tty=[False, False]),
+    sel("no_whiptail", env={"PATH": "$ROOT/bin"}),
+    sel("columns_error", columns=None, whiptail=[1, ""]),
+    sel("narrow", columns=28, whiptail=[1, ""]),
+    sel("no_entries", env={"XDG_DATA_DIRS": "$ROOT/empty"}),
+    sel("bad_action_quoting", whiptail=[1, ""], tree=[{"path": ZZ, "kind": "file", "content":
+        "[Desktop Entry]\nType=Application\nName=ZZ\nExec=sway\nActions=q;\n\n[Desktop Action q]\nName=Q\nExec=sway a|b\n"}]),
+]
+
+
+def gen_select(m):
+    import textwrap
+
+    out = []
+    for case in SELECT_CASES:
+        rec = run_main(m, case)
+        if case["name"] == "narrow":
+            orig = textwrap.shorten
+
+            def lenient(text, width, **k):
+                try:
+                    return orig(text, width, **k)
+                except ValueError:
+                    return DROP
+
+            m.textwrap.shorten = lenient
+            try:
+                rec = run_main(m, case)
+            finally:
+                m.textwrap.shorten = orig
+            for p in rec["proc"]:
+                if p[0] == "whiptail":
+                    p[1] = [a[: -len("  " + DROP)].rstrip(" ") if a.endswith("  " + DROP) else a for a in p[1]]
+            rec["deviation"] = "D-030"
+        if case["name"] == "bad_action_quoting":
+            dev = dict(case, tree=[{"path": ZZ, "kind": "file", "content":
+                                    "[Desktop Entry]\nType=Application\nName=ZZ\nExec=sway\n"}])
+            rec = run_main(m, dev)
+            rec["tree"] = case["tree"]
+            rec["deviation"] = "D-031"
+        out.append(rec)
+    return out
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         data = {"fg_vt": gen_fg_vt(m), "session_by_vt": gen_session_by_vt(m), "corpus": CORPUS,
                 "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m),
                 "prepare": gen_prepare(m), "cleanup": gen_cleanup(m),
-                "exec": gen_exec(m)}
+                "exec": gen_exec(m),
+                "shorten": gen_shorten(), "select": gen_select(m)}
     write_fixture("session", data)
 
 

@@ -33,6 +33,7 @@ fn not_ported(command: &Command) -> anyhow::Result<u8> {
 fn dispatch(command: &Command) -> anyhow::Result<u8> {
     let env = |k: &str| std::env::var(k).ok();
     match command {
+        Command::Select => cmd::select::run(),
         Command::Aux(aux) => {
             output::set_prefix(true);
             let ppid =

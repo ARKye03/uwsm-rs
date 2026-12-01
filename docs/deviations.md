@@ -204,3 +204,24 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** prints the VT number.
 - **Why:** the literal placeholder is a bug.
 - **Test:** `cmd::prepare_env::tests::prepare_no_session_prints_vt_number_d029`.
+
+## D-030: a narrow terminal drops entry comments from the menu
+
+- **Python:** `textwrap.shorten` raises when fewer than 5 columns are left for an entry's comment, and `select` fails.
+- **Rust:** that menu item shows the entry's name alone.
+- **Why:** a narrow terminal shouldn't make the menu unusable.
+- **Test:** `cmd::select::tests::narrow_terminal_drops_comments_d030`.
+
+## D-031: a session action with bad Exec quoting is left out of the menu
+
+- **Python:** the tokenizer error aborts the menu.
+- **Rust:** the action is skipped, like D-019 does for entries while scanning.
+- **Why:** one broken action shouldn't hide every session.
+- **Test:** `cmd::select::tests::bad_action_quoting_skips_action_d031`.
+
+## D-032: menu comments don't break at em-dashes
+
+- **Python:** `textwrap`'s word splitter also breaks around `--`.
+- **Rust:** only breaks after hyphens. Only where a long comment is cut changes.
+- **Why:** the em-dash rules are a large regex for a cosmetic difference.
+- **Test:** `cmd::select::tests::em_dash_is_not_a_break_point_d032`.

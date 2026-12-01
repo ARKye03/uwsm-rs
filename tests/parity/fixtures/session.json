@@ -4208,6 +4208,822 @@
    "stdout": ""
   }
  ],
+ "select": [
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "home/.config/uwsm/default-id": "sway.desktop\n"
+   },
+   "name": "menu_save",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Saved default compositor ID: sway.desktop.\n",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    0,
+    "sway.desktop\n"
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "home/.config/uwsm/default-id": "\n  sway.desktop \n"
+   },
+   "name": "unchanged",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--default-item",
+      "sway.desktop",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Default compositor ID unchanged: sway.desktop.\n",
+   "tree": [
+    {
+     "content": "\n  sway.desktop \n",
+     "kind": "file",
+     "path": "home/.config/uwsm/default-id"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    0,
+    "sway.desktop\n"
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "system_default",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--default-item",
+      "hypr.desktop:debug",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Default compositor ID unchanged: hypr.desktop:debug.\n",
+   "tree": [
+    {
+     "content": "hypr.desktop:debug\n",
+     "kind": "file",
+     "path": "usr/share/uwsm/default-id"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    0,
+    "hypr.desktop:debug"
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "cancel",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "No compositor was selected.\n",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "home/.config/uwsm/default-id": "gone.desktop\n"
+   },
+   "name": "default_missing",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Default \"gone.desktop\" was not found in wayland-sessions.\nNo compositor was selected.\n",
+   "tree": [
+    {
+     "content": "gone.desktop\n",
+     "kind": "file",
+     "path": "home/.config/uwsm/default-id"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_tty",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "stdin is not attached to interactive terminal! Cannot launch menu!\n",
+   "stdout": "",
+   "tree": [],
+   "tty": [
+    false,
+    true
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_tty_both",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "stdin, stdout are not attached to interactive terminal! Cannot launch menu!\n",
+   "stdout": "",
+   "tree": [],
+   "tty": [
+    false,
+    false
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {
+    "PATH": "$ROOT/bin"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_whiptail",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "\"whiptail\" is not in PATH, \"select\" feature is not supported!\n",
+   "stdout": "",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": null,
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "columns_error",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Could not get terminal width, assuming 128\nNo compositor was selected.\n",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 28,
+   "deviation": "D-030",
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "narrow",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "No compositor was selected.\n",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "env": {
+    "XDG_DATA_DIRS": "$ROOT/empty"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "no_entries",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "No choices found\n",
+   "stdout": "",
+   "tree": [],
+   "tty": [
+    true,
+    true
+   ]
+  },
+  {
+   "argv": [
+    "select"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "columns": 80,
+   "deviation": "D-031",
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "name": "bad_action_quoting",
+   "notify": [],
+   "proc": [
+    [
+     "whiptail",
+     [
+      "$ROOT/menu/whiptail",
+      "--clear",
+      "--backtitle",
+      "Universal Wayland Session Manager",
+      "--title",
+      "Choose compositor",
+      "--menu",
+      "",
+      "0",
+      "0",
+      "0",
+      "--notags",
+      "hypr.desktop",
+      "Hyprland Tiling  Dynamic tiling",
+      "hypr.desktop:debug",
+      " \u2514\u25b6 Debug",
+      "multiline.desktop",
+      "Multi            line break",
+      "nocomment.desktop",
+      "Plain",
+      "sway.desktop",
+      "Sway             An i3-compatible Wayland compositor",
+      "uwsm-alone.desktop",
+      "Alone",
+      "uwsm-bad-dn.desktop",
+      "BadDn",
+      "uwsm-badargs.desktop",
+      "BadArgs",
+      "uwsm-chain.desktop",
+      "Chain",
+      "uwsm-dry.desktop",
+      "Dry",
+      "uwsm-excl.desktop",
+      "Excl",
+      "uwsm-excl-empty.desktop",
+      "ExclEmpty",
+      "uwsm-hardcode.desktop",
+      "Hardcode",
+      "uwsm-notstart.desktop",
+      "NotStart",
+      "uwsm-only.desktop",
+      "Only",
+      "uwsm-self.desktop",
+      "Self",
+      "uwsm-wrap.desktop",
+      "Wrap",
+      "zz.desktop",
+      "ZZ"
+     ]
+    ]
+   ],
+   "raises": null,
+   "script": {},
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "No compositor was selected.\n",
+   "tree": [
+    {
+     "content": "[Desktop Entry]\nType=Application\nName=ZZ\nExec=sway\nActions=q;\n\n[Desktop Action q]\nName=Q\nExec=sway a|b\n",
+     "kind": "file",
+     "path": "usr/share/wayland-sessions/zz.desktop"
+    }
+   ],
+   "tty": [
+    true,
+    true
+   ],
+   "whiptail": [
+    1,
+    ""
+   ]
+  }
+ ],
  "session_by_vt": [
   {
    "login": "u",
@@ -4380,6 +5196,102 @@
    "stderr": "[Errno 6] No such device or address\nCould not determine login name\n",
    "vtnr": 1
   }
+ ],
+ "shorten": [
+  [
+   "",
+   10,
+   ""
+  ],
+  [
+   "short",
+   10,
+   "short"
+  ],
+  [
+   "x",
+   4,
+   {
+    "error": "placeholder too large for max width"
+   }
+  ],
+  [
+   "",
+   3,
+   {
+    "error": "placeholder too large for max width"
+   }
+  ],
+  [
+   "abc",
+   0,
+   {
+    "error": "invalid width 0 (must be > 0)"
+   }
+  ],
+  [
+   "abc",
+   -3,
+   {
+    "error": "invalid width -3 (must be > 0)"
+   }
+  ],
+  [
+   "An i3-compatible Wayland compositor",
+   20,
+   "An [...]"
+  ],
+  [
+   "one two three four five",
+   12,
+   "one [...]"
+  ],
+  [
+   "supercalifragilistic word",
+   10,
+   "[...]"
+  ],
+  [
+   "abc def",
+   5,
+   "[...]"
+  ],
+  [
+   "a  b\tc",
+   20,
+   "a b c"
+  ],
+  [
+   "Hello wayland-compositor thing",
+   20,
+   "Hello wayland- [...]"
+  ],
+  [
+   "re-do it now",
+   9,
+   "re- [...]"
+  ],
+  [
+   "a-b-c-d word",
+   9,
+   "[...]"
+  ],
+  [
+   "ab cd",
+   6,
+   "ab cd"
+  ],
+  [
+   "\u00dcn\u00efc\u00f6d\u00e9 w\u00f6rds here",
+   12,
+   "[...]"
+  ],
+  [
+   "foo--bar baz qux",
+   12,
+   "[...]",
+   "D-032"
+  ]
  ],
  "waitenv": [
   {

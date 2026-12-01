@@ -476,3 +476,53 @@ fn collect_files(
         }
     }
 }
+
+/// Scripted `select` terminal: columns, tty flags and the whiptail answer from a case.
+pub(crate) struct FakeMenu<'a> {
+    pub(crate) columns: Option<u16>,
+    pub(crate) tty: (bool, bool),
+    pub(crate) whiptail: (i32, String),
+    pub(crate) calls: &'a RefCell<Vec<Value>>,
+}
+
+impl<'a> FakeMenu<'a> {
+    pub(crate) fn from_case(case: &Value, calls: &'a RefCell<Vec<Value>>) -> Self {
+        let tty = match case.get("tty") {
+            Some(Value::Array(a)) => (a[0].as_bool().unwrap(), a[1].as_bool().unwrap()),
+            Some(Value::Bool(b)) => (*b, *b),
+            _ => (false, false),
+        };
+        let whiptail = case.get("whiptail").map_or((1, String::new()), |w| {
+            (
+                i32::try_from(w[0].as_i64().unwrap()).unwrap(),
+                w[1].as_str().unwrap().to_owned(),
+            )
+        });
+        Self {
+            columns: case
+                .get("columns")
+                .and_then(Value::as_u64)
+                .map(|c| u16::try_from(c).unwrap()),
+            tty,
+            whiptail,
+            calls,
+        }
+    }
+}
+
+impl crate::cmd::select::MenuHost for FakeMenu<'_> {
+    fn columns(&self) -> std::io::Result<u16> {
+        self.columns
+            .ok_or_else(|| std::io::Error::other("Inappropriate ioctl for device"))
+    }
+    fn stdin_is_tty(&self) -> bool {
+        self.tty.0
+    }
+    fn stdout_is_tty(&self) -> bool {
+        self.tty.1
+    }
+    fn run_whiptail(&self, argv: &[String]) -> std::io::Result<(i32, String)> {
+        self.calls.borrow_mut().push(json!(["whiptail", argv]));
+        Ok(self.whiptail.clone())
+    }
+}

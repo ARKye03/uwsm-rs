@@ -4,6 +4,7 @@ pub mod cleanup_env;
 pub mod exec;
 pub mod login;
 pub mod prepare_env;
+pub mod select;
 #[cfg(test)]
 pub(crate) mod testutil;
 pub mod waitenv;
