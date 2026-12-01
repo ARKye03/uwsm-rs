@@ -1006,5 +1006,147 @@
   ],
   "env": {},
   "exit": 2
+ },
+ {
+  "argv": [
+   "start",
+   "-g",
+   "-1",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": -1,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "start",
+   "-G",
+   "-3",
+   "x"
+  ],
+  "env": {},
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -3,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": true,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "check",
+   "may-start",
+   "-g",
+   "-5"
+  ],
+  "env": {},
+  "parsed": {
+   "allow_remote": false,
+   "checker": "may-start",
+   "gst_seconds": -5,
+   "mode": "check",
+   "nologin": false,
+   "quiet": false,
+   "verbose": false,
+   "vtnr": [
+    1
+   ]
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
+ },
+ {
+  "argv": [
+   "app",
+   "-s",
+   "b",
+   "-T",
+   "-x",
+   "--print-y",
+   "-a",
+   "n",
+   "--",
+   "sh"
+  ],
+  "env": {},
+  "parsed": {
+   "app_name": "n",
+   "app_unit_type": "scope",
+   "cmdline": [
+    "sh"
+   ],
+   "mode": "app",
+   "silent": null,
+   "slice_name": "b",
+   "terminal": true,
+   "unit_description": "",
+   "unit_name": "",
+   "unit_properties": null
+  },
+  "terminal_opts": [
+   "-x"
+  ],
+  "terminal_print_opts": [
+   "--print-y"
+  ]
+ },
+ {
+  "argv": [
+   "start",
+   "x"
+  ],
+  "env": {
+   "UWSM_TWEAKS": "0"
+  },
+  "parsed": {
+   "desktop_names": "",
+   "desktop_names_exclusive": false,
+   "dry_run": false,
+   "gst_abort_seconds": -1,
+   "gst_warn_seconds": 60,
+   "hardcode": false,
+   "mode": "start",
+   "only_generate": false,
+   "tweaks": false,
+   "unit_rung": "run",
+   "wm_cmdline": [
+    "x"
+   ],
+   "wm_comment": "",
+   "wm_name": ""
+  },
+  "terminal_opts": [],
+  "terminal_print_opts": []
  }
 ]
