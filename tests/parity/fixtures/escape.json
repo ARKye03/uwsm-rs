@@ -1,0 +1,122 @@
+[
+ {
+  "cesc": "",
+  "nostart": "",
+  "s": "",
+  "start": ""
+ },
+ {
+  "cesc": "\\x2e",
+  "nostart": ".",
+  "s": ".",
+  "start": "\\x2e"
+ },
+ {
+  "cesc": "\\x2e\\x68\\x69\\x64\\x64\\x65\\x6e",
+  "nostart": ".hidden",
+  "s": ".hidden",
+  "start": "\\x2ehidden"
+ },
+ {
+  "cesc": "\\x2e\\x2e\\x64\\x6f\\x75\\x62\\x6c\\x65",
+  "nostart": "..double",
+  "s": "..double",
+  "start": "\\x2e.double"
+ },
+ {
+  "cesc": "\\x61\\x2e\\x62",
+  "nostart": "a.b",
+  "s": "a.b",
+  "start": "a.b"
+ },
+ {
+  "cesc": "\\x73\\x77\\x61\\x79",
+  "nostart": "sway",
+  "s": "sway",
+  "start": "sway"
+ },
+ {
+  "cesc": "\\x48\\x79\\x70\\x72\\x6c\\x61\\x6e\\x64",
+  "nostart": "Hyprland",
+  "s": "Hyprland",
+  "start": "Hyprland"
+ },
+ {
+  "cesc": "\\x2f\\x75\\x73\\x72\\x2f\\x62\\x69\\x6e\\x2f\\x73\\x77\\x61\\x79",
+  "nostart": "-usr-bin-sway",
+  "s": "/usr/bin/sway",
+  "start": "-usr-bin-sway"
+ },
+ {
+  "cesc": "\\x66\\x6f\\x6f\\x2d\\x62\\x61\\x72",
+  "nostart": "foo\\x2dbar",
+  "s": "foo-bar",
+  "start": "foo\\x2dbar"
+ },
+ {
+  "cesc": "\\x2d\\x6c\\x65\\x61\\x64",
+  "nostart": "\\x2dlead",
+  "s": "-lead",
+  "start": "\\x2dlead"
+ },
+ {
+  "cesc": "\\x77\\x69\\x74\\x68\\x20\\x73\\x70\\x61\\x63\\x65",
+  "nostart": "with\\x20space",
+  "s": "with space",
+  "start": "with\\x20space"
+ },
+ {
+  "cesc": "\\x61\\x3a\\x62",
+  "nostart": "a:b",
+  "s": "a:b",
+  "start": "a:b"
+ },
+ {
+  "cesc": "\\x78\\x40\\x79",
+  "nostart": "x\\x40y",
+  "s": "x@y",
+  "start": "x\\x40y"
+ },
+ {
+  "cesc": "\\x25\\x69",
+  "nostart": "\\x25i",
+  "s": "%i",
+  "start": "\\x25i"
+ },
+ {
+  "cesc": "\\x09\\x0a",
+  "nostart": "\\x09\\x0a",
+  "s": "\t\n",
+  "start": "\\x09\\x0a"
+ },
+ {
+  "cesc": "\\x55\\x50\\x50\\x45\\x52\\x5f\\x6c\\x6f\\x77\\x65\\x72\\x5f\\x31\\x32\\x33",
+  "nostart": "UPPER_lower_123",
+  "s": "UPPER_lower_123",
+  "start": "UPPER_lower_123"
+ },
+ {
+  "cesc": "\\xc3\\xbc\\x6e\\xc3\\xaf\\x63\\xc3\\xb6\\x64\\xc3\\xa9",
+  "nostart": "\\xc3\\xbcn\\xc3\\xafc\\xc3\\xb6d\\xc3\\xa9",
+  "s": "\u00fcn\u00efc\u00f6d\u00e9",
+  "start": "\\xc3\\xbcn\\xc3\\xafc\\xc3\\xb6d\\xc3\\xa9"
+ },
+ {
+  "cesc": "\\xe6\\x97\\xa5\\xe6\\x9c\\xac",
+  "nostart": "\\xe6\\x97\\xa5\\xe6\\x9c\\xac",
+  "s": "\u65e5\u672c",
+  "start": "\\xe6\\x97\\xa5\\xe6\\x9c\\xac"
+ },
+ {
+  "cesc": "\\x65\\x6d\\x6f\\x6a\\x69\\x20\\xf0\\x9f\\x8e\\x89",
+  "nostart": "emoji\\x20\\xf0\\x9f\\x8e\\x89",
+  "s": "emoji \ud83c\udf89",
+  "start": "emoji\\x20\\xf0\\x9f\\x8e\\x89"
+ },
+ {
+  "cesc": "\\x61\\x5c\\x62",
+  "nostart": "a\\x5cb",
+  "s": "a\\b",
+  "start": "a\\x5cb"
+ }
+]
