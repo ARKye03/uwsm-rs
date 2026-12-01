@@ -113,3 +113,17 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** an argument with a scheme is passed on as is; one without becomes a `file://` URL (`//[x` gives `file:////%5Bx`).
 - **Why:** uwsm only needs the scheme; validating the URL is the app's job.
 - **Test:** `entry::exec::tests::path2url_fixtures_match` (cases tagged `D-016`).
+
+## D-017: entries with `Implements=` are accepted
+
+- **Python:** pyxdg 0.28 doesn't know the spec key `Implements` and uwsm's exemption list misses it, so such entries fail validation and are rejected.
+- **Rust:** `Invalid key: Implements` is exempt like `DBusActivatable`.
+- **Why:** `Implements` is a valid desktop entry key.
+- **Test:** `entry::check::tests::check_basic_fixtures_match` (cases tagged `D-017`).
+
+## D-018: validator warnings are not computed
+
+- **Python:** `check_entry_basic`'s debug text lists pyxdg's validation errors and warnings.
+- **Rust:** it lists errors only, and says `all clear` when there are none.
+- **Why:** the spec rules warnings out; they never affect acceptance.
+- **Test:** `entry::check::tests::basic_debug_text_lists_errors_only_d018`.

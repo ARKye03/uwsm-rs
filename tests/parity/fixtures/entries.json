@@ -111,6 +111,350 @@
    }
   }
  ],
+ "check_basic": [
+  {
+   "action": null,
+   "file": "corpus/basic.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/localized.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/escapes.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/tryexec-ok.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/tryexec-missing.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/tryexec-missing.desktop is discarded by TryExec"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/tryexec-empty.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/tryexec-empty.desktop is discarded by TryExec"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/onlyshowin.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/notshowin.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/both-showin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/both-showin.desktop failed validation:\n  err: Group may either have OnlyShowIn or NotShowIn, but not both"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/comma-showin.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/hidden.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/hidden.desktop is hidden"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/hidden-1.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/hidden-cap.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/hidden-cap.desktop failed validation:\n  err: 'True' is not a valid boolean"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/nodisplay.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/terminal.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/kde.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/dup.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/dup.desktop failed validation:\n  err: Invalid key: A"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/header.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/header.desktop failed validation:\n  err: Invalid key: A"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/crlf.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/latin1.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/latin1.desktop failed validation:\n  err: 'okbin \ufffd' is not a valid string"
+   }
+  },
+  {
+   "action": null,
+   "deviation": "D-011, D-017",
+   "file": "corpus/keys.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/keys.desktop failed validation:\n  err: 'abc' is not a valid numeric\n  err: Invalid key: Foo\n  err: Invalid key: X-\n  err: Key 'URL' only allowed in Type=URL"
+   }
+  },
+  {
+   "action": null,
+   "deviation": "D-017",
+   "file": "corpus/implements.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/bad-type.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/bad-type.desktop failed validation:\n  err: Key 'Exec' only allowed in Type=Application\n  err: Value of key 'Type' must be Application, Link or Directory, but is 'Foo'"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/no-type.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/no-type.desktop failed validation:\n  err: Key 'Exec' only allowed in Type=Application\n  err: Key 'Type' is missing"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/no-name.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/no-name.desktop failed validation:\n  err: Key 'Name' is missing"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/no-exec.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/no-exec.desktop does not have Exec"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/nobin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/nobin.desktop points to missing executable nobin"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/nonascii-exec.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/nonascii-exec.desktop failed validation:\n  err: 'okbin \u00fc' is not a valid string"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/badquote.desktop",
+   "result": {
+    "error": "Encountered unquoted '|' in Exec"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/unreadable.desktop",
+   "result": {
+    "error": "Entry  failed validation:\n  err: Key 'Name' is missing\n  err: Key 'Type' is missing"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/broken.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/broken.desktop failed validation:\n  err: Key 'Name' is missing"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/args-0.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-1.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-2.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-3.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-4.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-5.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-6.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-7.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-8.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-9.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-10.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-11.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-12.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-13.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-14.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-15.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-16.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-17.desktop",
+   "result": "ok"
+  },
+  {
+   "action": null,
+   "file": "corpus/args-18.desktop",
+   "result": "ok"
+  },
+  {
+   "action": "new-window",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": "private",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": "noexec",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": "missing",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": "bogus",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/actions.desktop failed validation:\n  err: Invalid Group name: Desktop Action bad_id"
+   }
+  },
+  {
+   "action": "x",
+   "file": "corpus/basic.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/basic.desktop has no action x"
+   }
+  },
+  {
+   "action": "x",
+   "file": "corpus/kde.desktop",
+   "result": "ok"
+  }
+ ],
  "corpus": [
   {
    "content": "#!/bin/sh\n",
@@ -378,6 +722,42 @@
    "path": "corpus/dir.desktop"
   },
   {
+   "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=okbin\n",
+   "kind": "file",
+   "path": "cwd/bad id.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=X\nExec=okbin\n",
+   "kind": "file",
+   "path": "cwd/x.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Foo\nExec=okbin\n",
+   "kind": "file",
+   "path": "usr/share/applications/sub/foo.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=okbin\n",
+   "kind": "file",
+   "path": "elsewhere/bad id.desktop"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "cwd/run.sh"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 420,
+   "path": "cwd/noexec.sh"
+  },
+  {
+   "kind": "dir",
+   "path": "home/.local/share/applications"
+  },
+  {
    "content": "[Desktop Entry]\nType=Application\nName=Args0\nExec=okbin %f\n",
    "kind": "file",
    "path": "corpus/args-0.desktop"
@@ -473,6 +853,12 @@
    "path": "corpus/args-18.desktop"
   }
  ],
+ "ctx_env": {
+  "HOME": "$ROOT/home",
+  "PATH": "$ROOT/bin",
+  "XDG_DATA_DIRS": "$ROOT/usr/share",
+  "XDG_DATA_HOME": "$ROOT/home/.local/share"
+ },
  "expand": [
   [
    "",
@@ -1568,6 +1954,288 @@
     "de_DE",
     "de"
    ]
+  }
+ ],
+ "mainarg": [
+  {
+   "arg": null,
+   "check_exec": "Argument is not an executable: MainArg()",
+   "check_path": "Argument is not a path: MainArg()",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": null,
+    "path": null,
+    "str": "MainArg()"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "foo.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=foo.desktop)",
+   "check_path": "Argument is not a path: MainArg(entry_id=foo.desktop)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": "foo.desktop",
+    "executable": null,
+    "path": null,
+    "str": "MainArg(entry_id=foo.desktop)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "foo.desktop:new-window",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=foo.desktop, entry_action=new-window)",
+   "check_path": "Argument is not a path: MainArg(entry_id=foo.desktop, entry_action=new-window)",
+   "notify": [],
+   "result": {
+    "entry_action": "new-window",
+    "entry_id": "foo.desktop",
+    "executable": null,
+    "path": null,
+    "str": "MainArg(entry_id=foo.desktop, entry_action=new-window)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "foo.desktop:",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=foo.desktop)",
+   "check_path": "Argument is not a path: MainArg(entry_id=foo.desktop)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": "foo.desktop",
+    "executable": null,
+    "path": null,
+    "str": "MainArg(entry_id=foo.desktop)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "foo.desktop:bad_action",
+   "notify": [],
+   "result": {
+    "error": "Invalid Desktop Entry Action \"bad_action\""
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "a.desktop:b.desktop:c",
+   "notify": [],
+   "result": {
+    "error": "Invalid Desktop Entry Action \"b.desktop:c\""
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "-bad.desktop",
+   "notify": [],
+   "result": {
+    "error": "Invalid Desktop Entry ID \"-bad.desktop\""
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "bad id.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=bad id.desktop, path=./bad id.desktop)",
+   "check_path": "ok",
+   "notify": [
+    "Invalid Desktop Entry ID \"bad id.desktop\""
+   ],
+   "result": {
+    "entry_action": null,
+    "entry_id": "bad id.desktop",
+    "executable": null,
+    "path": "./bad id.desktop",
+    "str": "MainArg(entry_id=bad id.desktop, path=./bad id.desktop)"
+   },
+   "stdout": "Invalid Desktop Entry ID \"bad id.desktop\"\n"
+  },
+  {
+   "arg": "$ROOT/usr/share/applications/sub/foo.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=sub-foo.desktop, path=$ROOT/usr/share/applications/sub/foo.desktop)",
+   "check_path": "ok",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": "sub-foo.desktop",
+    "executable": null,
+    "path": "$ROOT/usr/share/applications/sub/foo.desktop",
+    "str": "MainArg(entry_id=sub-foo.desktop, path=$ROOT/usr/share/applications/sub/foo.desktop)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "$ROOT/usr/share/applications/../applications/sub/foo.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=sub-foo.desktop, path=$ROOT/usr/share/applications/sub/foo.desktop)",
+   "check_path": "ok",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": "sub-foo.desktop",
+    "executable": null,
+    "path": "$ROOT/usr/share/applications/sub/foo.desktop",
+    "str": "MainArg(entry_id=sub-foo.desktop, path=$ROOT/usr/share/applications/sub/foo.desktop)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "$ROOT/elsewhere/bad id.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=bad id.desktop, path=$ROOT/elsewhere/bad id.desktop)",
+   "check_path": "ok",
+   "notify": [
+    "Invalid Desktop Entry ID \"bad id.desktop\""
+   ],
+   "result": {
+    "entry_action": null,
+    "entry_id": "bad id.desktop",
+    "executable": null,
+    "path": "$ROOT/elsewhere/bad id.desktop",
+    "str": "MainArg(entry_id=bad id.desktop, path=$ROOT/elsewhere/bad id.desktop)"
+   },
+   "stdout": "Invalid Desktop Entry ID \"bad id.desktop\"\n"
+  },
+  {
+   "arg": "~/x.desktop",
+   "check_exec": "Argument is not an executable: MainArg(entry_id=x.desktop, path=$ROOT/home/x.desktop)",
+   "check_path": "Path \"$ROOT/home/x.desktop\" does not exist!",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": "x.desktop",
+    "executable": null,
+    "path": "$ROOT/home/x.desktop",
+    "str": "MainArg(entry_id=x.desktop, path=$ROOT/home/x.desktop)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "sway",
+   "check_exec": "\"sway\" not found or is not executable!",
+   "check_path": "Argument is not a path: MainArg(executable=sway)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "sway",
+    "path": null,
+    "str": "MainArg(executable=sway)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "okbin",
+   "check_exec": "ok",
+   "check_path": "Argument is not a path: MainArg(executable=okbin)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "okbin",
+    "path": null,
+    "str": "MainArg(executable=okbin)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "nobin",
+   "check_exec": "\"nobin\" not found or is not executable!",
+   "check_path": "Argument is not a path: MainArg(executable=nobin)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "nobin",
+    "path": null,
+    "str": "MainArg(executable=nobin)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "$ROOT/bin/../bin/okbin",
+   "check_exec": "ok",
+   "check_path": "ok",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "$ROOT/bin/../bin/okbin",
+    "path": "$ROOT/bin/okbin",
+    "str": "MainArg(executable=$ROOT/bin/../bin/okbin, path=$ROOT/bin/okbin)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "./run.sh",
+   "check_exec": "ok",
+   "check_path": "ok",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "./run.sh",
+    "path": "run.sh",
+    "str": "MainArg(executable=./run.sh, path=run.sh)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "./noexec.sh",
+   "check_exec": "\"./noexec.sh\" not found or is not executable!",
+   "check_path": "Path \"noexec.sh\" is not executable!",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "./noexec.sh",
+    "path": "noexec.sh",
+    "str": "MainArg(executable=./noexec.sh, path=noexec.sh)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "./missing.sh",
+   "check_exec": "\"./missing.sh\" not found or is not executable!",
+   "check_path": "Path \"missing.sh\" does not exist!",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "./missing.sh",
+    "path": "missing.sh",
+    "str": "MainArg(executable=./missing.sh, path=missing.sh)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "x.desktop.bak",
+   "check_exec": "\"x.desktop.bak\" not found or is not executable!",
+   "check_path": "Argument is not a path: MainArg(executable=x.desktop.bak)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "x.desktop.bak",
+    "path": null,
+    "str": "MainArg(executable=x.desktop.bak)"
+   },
+   "stdout": ""
+  },
+  {
+   "arg": "foo.Desktop",
+   "check_exec": "\"foo.Desktop\" not found or is not executable!",
+   "check_path": "Argument is not a path: MainArg(executable=foo.Desktop)",
+   "notify": [],
+   "result": {
+    "entry_action": null,
+    "entry_id": null,
+    "executable": "foo.Desktop",
+    "path": null,
+    "str": "MainArg(executable=foo.Desktop)"
+   },
+   "stdout": ""
   }
  ],
  "normalize": [
@@ -4915,6 +5583,168 @@
    "file:////%5Bx",
    "D-016"
   ]
+ ],
+ "showin": [
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/onlyshowin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": ""
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": "ok",
+   "xcd": "GNOME"
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": "ok",
+   "xcd": "sway:GNOME"
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": "ok",
+   "xcd": "X-Foo"
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/onlyshowin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "Hyprland"
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/onlyshowin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "a::b"
+  },
+  {
+   "file": "corpus/onlyshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/onlyshowin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "sway"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": "ok",
+   "xcd": ""
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": "ok",
+   "xcd": "GNOME"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/notshowin.desktop discarded by NotShowIn"
+   },
+   "xcd": "sway:GNOME"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": "ok",
+   "xcd": "X-Foo"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": "ok",
+   "xcd": "Hyprland"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": "ok",
+   "xcd": "a::b"
+  },
+  {
+   "file": "corpus/notshowin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/notshowin.desktop discarded by NotShowIn"
+   },
+   "xcd": "sway"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/comma-showin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": ""
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/comma-showin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "GNOME"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": "ok",
+   "xcd": "sway:GNOME"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/comma-showin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "X-Foo"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": "ok",
+   "xcd": "Hyprland"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": {
+    "error": "Entry $ROOT/corpus/comma-showin.desktop discarded by OnlyShowIn"
+   },
+   "xcd": "a::b"
+  },
+  {
+   "file": "corpus/comma-showin.desktop",
+   "result": "ok",
+   "xcd": "sway"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": ""
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "GNOME"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "sway:GNOME"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "X-Foo"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "Hyprland"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "a::b"
+  },
+  {
+   "file": "corpus/basic.desktop",
+   "result": "ok",
+   "xcd": "sway"
+  }
  ],
  "split_list": [
   [

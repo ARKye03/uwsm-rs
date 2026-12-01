@@ -10,4 +10,22 @@ pub enum EntryError {
     NoAction { file: String, action: String },
     #[error("{0}")]
     Args(String),
+    #[error("{0}")]
+    Check(String),
+    #[error("Invalid Desktop Entry Action \"{0}\"")]
+    InvalidAction(String),
+    #[error("Invalid Desktop Entry ID \"{0}\"")]
+    InvalidEntryId(String),
+    #[error("Argument is not an executable: {0}")]
+    NotExecutable(String),
+    #[error("\"{0}\" not found or is not executable!")]
+    ExecNotFound(String),
+    #[error("Argument is not a path: {0}")]
+    NotAPath(String),
+    #[error("Path \"{0}\" does not exist!")]
+    PathMissing(String),
+    #[error("Path \"{0}\" is not readable!")]
+    PathNotReadable(String),
+    #[error("Path \"{0}\" is not executable!")]
+    PathNotExecutable(String),
 }

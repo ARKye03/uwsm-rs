@@ -263,5 +263,41 @@
  {
   "path": "corpus/dir.desktop",
   "kind": "dir"
+ },
+ {
+  "path": "cwd/bad id.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=okbin\n"
+ },
+ {
+  "path": "cwd/x.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=X\nExec=okbin\n"
+ },
+ {
+  "path": "usr/share/applications/sub/foo.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Foo\nExec=okbin\n"
+ },
+ {
+  "path": "elsewhere/bad id.desktop",
+  "kind": "file",
+  "content": "[Desktop Entry]\nType=Application\nName=Bad\nExec=okbin\n"
+ },
+ {
+  "path": "cwd/run.sh",
+  "kind": "file",
+  "content": "#!/bin/sh\n",
+  "mode": 493
+ },
+ {
+  "path": "cwd/noexec.sh",
+  "kind": "file",
+  "content": "#!/bin/sh\n",
+  "mode": 420
+ },
+ {
+  "path": "home/.local/share/applications",
+  "kind": "dir"
  }
 ]

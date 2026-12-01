@@ -191,6 +191,104 @@ def gen_gen_args(m, root):
     return out
 
 
+CTX_ENV = {"PATH": "$ROOT/bin", "HOME": "$ROOT/home", "XDG_DATA_HOME": "$ROOT/home/.local/share",
+           "XDG_DATA_DIRS": "$ROOT/usr/share"}
+MAINARGS = [None, "foo.desktop", "foo.desktop:new-window", "foo.desktop:", "foo.desktop:bad_action",
+            "a.desktop:b.desktop:c", "-bad.desktop", "bad id.desktop", "$ROOT/usr/share/applications/sub/foo.desktop",
+            "$ROOT/usr/share/applications/../applications/sub/foo.desktop", "$ROOT/elsewhere/bad id.desktop",
+            "~/x.desktop", "sway", "okbin", "nobin", "$ROOT/bin/../bin/okbin", "./run.sh", "./noexec.sh",
+            "./missing.sh", "x.desktop.bak", "foo.Desktop"]
+ACTION_CHECKS = [("actions", a) for a in ("new-window", "private", "noexec", "missing", "bogus")] + [
+    ("basic", "x"), ("kde", "x")]
+SHOWIN_FILES = ["onlyshowin", "notshowin", "comma-showin", "basic"]
+XCDS = ["", "GNOME", "sway:GNOME", "X-Foo", "Hyprland", "a::b", "sway"]
+
+
+def ctx_env(root, extra=None):
+    env = {k: v.replace("$ROOT", root) for k, v in CTX_ENV.items()}
+    env.update(extra or {})
+    set_env(env)
+    os.chdir(os.path.join(root, "cwd"))
+
+
+def sort_err_lines(msg):
+    lines = msg.split("\n")
+    head = [l for l in lines if not l.startswith("  err: ")]
+    errs = sorted(l for l in lines if l.startswith("  err: "))
+    return "\n".join(head + errs)
+
+
+def gen_mainarg(m, root):
+    ctx_env(root)
+    rel = lambda s: s.replace(root, "$ROOT") if isinstance(s, str) else s
+    out = []
+    for arg in MAINARGS:
+        a = arg.replace("$ROOT", root) if arg else arg
+        case = {"arg": arg}
+        with notify_recorder() as notes, capture(False) as (o, _):
+            try:
+                ma = m.MainArg(a)
+                case["result"] = {k: rel(getattr(ma, k)) for k in ("entry_id", "entry_action", "executable", "path")}
+                case["result"]["str"] = rel(str(ma))
+                for check in ("check_path", "check_exec"):
+                    try:
+                        getattr(ma, check)()
+                        case[check] = "ok"
+                    except (ValueError, OSError) as e:
+                        case[check] = rel(str(e))
+            except ValueError as e:
+                case["result"] = {"error": rel(str(e))}
+        case["stdout"] = rel(o.getvalue())
+        case["notify"] = [rel(n["body"]) for n in notes]
+        out.append(case)
+    return out
+
+
+def check_one(m, root, f, action):
+    from xdg.DesktopEntry import DesktopEntry
+
+    try:
+        m.check_entry_basic(DesktopEntry(os.path.join(root, f)), action)
+        return "ok"
+    except (RuntimeError, ValueError) as e:
+        return {"error": sort_err_lines(str(e).replace(root, "$ROOT"))}
+
+
+def gen_check_basic(m, root, parsed):
+    ctx_env(root)
+    out = []
+    for f in parsed:
+        case = {"file": f, "action": None, "result": check_one(m, root, f, None)}
+        if f == "corpus/implements.desktop":
+            case["result"], case["deviation"] = "ok", "D-017"
+        if f == "corpus/keys.desktop":
+            for line in ("\n  err: '[' is not a valid regex", "\n  err: Invalid key: Implements"):
+                case["result"]["error"] = case["result"]["error"].replace(line, "")
+            case["deviation"] = "D-011, D-017"
+        out.append(case)
+    for name, action in ACTION_CHECKS:
+        f = f"corpus/{name}.desktop"
+        out.append({"file": f, "action": action, "result": check_one(m, root, f, action)})
+    return out
+
+
+def gen_showin(m, root):
+    from xdg.DesktopEntry import DesktopEntry
+
+    out = []
+    for name in SHOWIN_FILES:
+        for xcd in XCDS:
+            ctx_env(root, {"XDG_CURRENT_DESKTOP": xcd})
+            f = f"corpus/{name}.desktop"
+            try:
+                m.check_entry_showin(DesktopEntry(os.path.join(root, f)))
+                result = "ok"
+            except RuntimeError as e:
+                result = {"error": str(e).replace(root, "$ROOT")}
+            out.append({"file": f, "xcd": xcd, "result": result})
+    return out
+
+
 def corpus_files():
     return [e["path"] for e in CORPUS if e["path"].startswith("corpus/") and e["path"].endswith(".desktop")]
 
@@ -278,6 +376,12 @@ def main():
             data["path2url"] = gen_path2url(m)
             data["action_keys"] = gen_action_keys(m, root)
             data["gen_args"] = gen_gen_args(m, root)
+            data["ctx_env"] = CTX_ENV
+            data["mainarg"] = gen_mainarg(m, root)
+            data["check_basic"] = gen_check_basic(m, root, [c["file"] for c in data["validate"]])
+            data["showin"] = gen_showin(m, root)
+            os.chdir(REPO)
+            set_env({})
             import xdg.Locale
 
             xdg.Locale.update()
