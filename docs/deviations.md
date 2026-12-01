@@ -243,9 +243,9 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 ## D-035: file descriptors 3 and 4 are set up by a shell
 
 - **Python:** `dup2`s stdout and stderr to fds 3 and 4, then execs `systemd-cat`.
-- **Rust:** execs `sh -c 'exec 3>&1 4>&2; exec "$@"'` in front of the same `systemd-cat` command. Same PID, same fds; one extra exec.
+- **Rust:** execs `sh -c 'exec "$@" 3>&1 4>&2'` in front of the same `systemd-cat` command. Same PID, same fds; one extra exec. The redirects sit on the exec'd command, so every POSIX shell (ksh included) passes them on.
 - **Why:** safe Rust can't target fd numbers (`unsafe_code = "forbid"`).
-- **Test:** `cmd::start::tests::start_execs_through_fd_wrapper_d035`.
+- **Tests:** `cmd::start::tests::start_execs_through_fd_wrapper_d035`, `fd_wrapper_hands_fds_3_and_4_to_the_command_d035`.
 
 ## D-036: programs exec'd by uwsm start with default `SIGPIPE`
 
@@ -260,3 +260,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** prints that header, the failed check and the error. Exit code 1 either way.
 - **Why:** the report was the intent.
 - **Test:** `cmd::may_start::tests::failed_check_reports_error_d037`.
+
+## D-038: carriage returns in the env preloader's output are kept
+
+- **Python:** runs the shell with `text=True`, which turns `\r\n` and `\r` in its output into `\n`, so a variable value containing a CR is exported changed.
+- **Rust:** reads the output as bytes and exports values unchanged.
+- **Why:** same as D-007: translating newlines corrupts values.
+- **Test:** `cmd::prepare_env::tests::dump_keeps_carriage_returns_d038`.

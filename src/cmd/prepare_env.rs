@@ -411,6 +411,13 @@ mod tests {
     }
 
     #[test]
+    fn dump_keeps_carriage_returns_d038() {
+        let (env, _) = capture(|| parse_env_dump("A=x\ry\0B=1\r\n2"));
+        assert_eq!(env["A"], "x\ry");
+        assert_eq!(env["B"], "1\r\n2");
+    }
+
+    #[test]
     fn parse_env_dump_reports_python_repr() {
         let (env, c) = capture(|| parse_env_dump("A=1\0garbage\0it's\0_=/x\0"));
         assert_eq!(env, Env::from([("A".to_owned(), "1".to_owned())]));

@@ -758,7 +758,7 @@ START_CASES = [
     st("multiline_comment", ["multiline.desktop"]),
     st("bindpid_fails", ["sway"], systemctl_rc=1, builtin_error=True),
 ]
-WRAPPER = 'exec 3>&1 4>&2; exec "$@"'
+WRAPPER = 'exec "$@" 3>&1 4>&2'
 
 
 def gen_start(m):

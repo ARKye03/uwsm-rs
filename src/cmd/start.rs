@@ -19,6 +19,9 @@ use crate::output;
 use crate::units::{UnitsState, get_waitenv_timeout, is_active, wait_for_unit};
 use crate::xdg::which_in;
 
+/// Hands fds 3 and 4 (copies of stdout/stderr) to the exec'd command (D-035).
+pub const WRAPPER: &str = "exec \"$@\" 3>&1 4>&2";
+
 pub const GST_WARNING: &str = "System has not reached graphical.target.\nIt might be a good idea to check default system target or screen for this\nwith a condition, i.e. via \"uwsm check may-start\".\nWill continue in 5 seconds...\n";
 
 /// `UWSM_SILENT_START` level.
@@ -210,7 +213,7 @@ pub fn run_with<B: SystemdManager + Logind, H: Host>(
         let wrapper: Vec<OsString> = vec![
             sh.clone(),
             "-c".into(),
-            "exec 3>&1 4>&2; exec \"$@\"".into(),
+            WRAPPER.into(),
             sh.clone(),
             "systemd-cat".into(),
             "--identifier=uwsm".into(),
@@ -335,9 +338,25 @@ mod tests {
         assert!(bad.is_empty(), "{bad:?}");
         let argv = argv.unwrap();
         assert_eq!(argv[1], "-c");
-        assert_eq!(argv[2], "exec 3>&1 4>&2; exec \"$@\"");
+        assert_eq!(argv[2], "exec \"$@\" 3>&1 4>&2");
         assert_eq!(argv[3], argv[0]);
         assert_eq!(argv[4], "systemd-cat");
+    }
+
+    #[test]
+    fn fd_wrapper_hands_fds_3_and_4_to_the_command_d035() {
+        let out = std::process::Command::new("sh")
+            .args([
+                "-c",
+                WRAPPER,
+                "sh",
+                "sh",
+                "-c",
+                "test -e /proc/self/fd/3 && test -e /proc/self/fd/4",
+            ])
+            .status()
+            .unwrap();
+        assert!(out.success());
     }
 
     #[test]

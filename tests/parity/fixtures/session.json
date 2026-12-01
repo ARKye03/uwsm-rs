@@ -6802,7 +6802,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -7307,7 +7307,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -7444,7 +7444,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -7562,7 +7562,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -7677,7 +7677,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -7799,7 +7799,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8097,7 +8097,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8214,7 +8214,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8327,7 +8327,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8441,7 +8441,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8555,7 +8555,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8670,7 +8670,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
@@ -8785,7 +8785,7 @@
     "argv": [
      "$ROOT/bin/sh",
      "-c",
-     "exec 3>&1 4>&2; exec \"$@\"",
+     "exec \"$@\" 3>&1 4>&2",
      "$ROOT/bin/sh",
      "systemd-cat",
      "--identifier=uwsm",
