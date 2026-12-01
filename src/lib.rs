@@ -6,3 +6,4 @@ pub mod escape;
 pub mod misc;
 pub mod output;
 pub mod validate;
+pub mod xdg;

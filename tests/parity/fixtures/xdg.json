@@ -1,0 +1,320 @@
+{
+ "base_dirs": [
+  {
+   "cache_home": "/home/u/.cache",
+   "config_dirs": [
+    "/home/u/.config",
+    "/etc/xdg"
+   ],
+   "config_home": "/home/u/.config",
+   "data_dirs": [
+    "/home/u/.local/share",
+    "/usr/local/share",
+    "/usr/share"
+   ],
+   "data_home": "/home/u/.local/share",
+   "env": {
+    "HOME": "/home/u"
+   }
+  },
+  {
+   "cache_home": "/home/u/.cache",
+   "config_dirs": [
+    "/home/u/.config",
+    "/etc/xdg"
+   ],
+   "config_home": "/home/u/.config",
+   "data_dirs": [
+    "/home/u/.local/share",
+    "/usr/local/share",
+    "/usr/share"
+   ],
+   "data_home": "/home/u/.local/share",
+   "env": {
+    "HOME": "/home/u//"
+   }
+  },
+  {
+   "cache_home": "/.cache",
+   "config_dirs": [
+    "/.config",
+    "/etc/xdg"
+   ],
+   "config_home": "/.config",
+   "data_dirs": [
+    "/.local/share",
+    "/usr/local/share",
+    "/usr/share"
+   ],
+   "data_home": "/.local/share",
+   "env": {
+    "HOME": ""
+   }
+  },
+  {
+   "cache_home": "/home/u/.cache",
+   "config_dirs": [
+    "/home/u/.config",
+    "/etc/xdg"
+   ],
+   "config_home": "/home/u/.config",
+   "data_dirs": [
+    "/home/u/.local/share",
+    "/usr/local/share",
+    "/usr/share"
+   ],
+   "data_home": "/home/u/.local/share",
+   "env": {
+    "HOME": "/home/u",
+    "XDG_CONFIG_HOME": "",
+    "XDG_DATA_HOME": ""
+   }
+  },
+  {
+   "cache_home": "/home/u/.cache",
+   "config_dirs": [
+    "/home/u/.config"
+   ],
+   "config_home": "/home/u/.config",
+   "data_dirs": [
+    "/home/u/.local/share",
+    "/a",
+    "/b/"
+   ],
+   "data_home": "/home/u/.local/share",
+   "env": {
+    "HOME": "/home/u",
+    "XDG_CONFIG_DIRS": ":",
+    "XDG_DATA_DIRS": "::/a::/b/"
+   }
+  },
+  {
+   "cache_home": "rel/cache",
+   "config_dirs": [
+    "/home/u/.config",
+    "/etc/xdg"
+   ],
+   "config_home": "/home/u/.config",
+   "data_dirs": [
+    "/home/u/.local/share",
+    "/usr/local/share",
+    "/usr/share"
+   ],
+   "data_home": "/home/u/.local/share",
+   "env": {
+    "HOME": "/home/u",
+    "XDG_CACHE_HOME": "rel/cache"
+   }
+  },
+  {
+   "cache_home": "/k",
+   "config_dirs": [
+    "/c",
+    "/cd"
+   ],
+   "config_home": "/c",
+   "data_dirs": [
+    "/d",
+    "/dd1",
+    "/dd2"
+   ],
+   "data_home": "/d",
+   "env": {
+    "HOME": "/home/u",
+    "XDG_CACHE_HOME": "/k",
+    "XDG_CONFIG_DIRS": "/cd",
+    "XDG_CONFIG_HOME": "/c",
+    "XDG_DATA_DIRS": "/dd1:/dd2",
+    "XDG_DATA_HOME": "/d"
+   }
+  }
+ ],
+ "load_paths": {
+  "cases": [
+   {
+    "config": [
+     "$ROOT/home/.config/uwsm",
+     "$ROOT/etc/xdg/uwsm"
+    ],
+    "data": [],
+    "resource": "uwsm"
+   },
+   {
+    "config": [
+     "$ROOT/etc/xdg/uwsm/default-id"
+    ],
+    "data": [],
+    "resource": "uwsm/default-id"
+   },
+   {
+    "config": [],
+    "data": [
+     "$ROOT/home/.local/share/applications",
+     "$ROOT/usr/share/applications"
+    ],
+    "resource": "applications"
+   },
+   {
+    "config": [],
+    "data": [
+     "$ROOT/usr/share/wayland-sessions"
+    ],
+    "resource": "wayland-sessions"
+   },
+   {
+    "config": [],
+    "data": [],
+    "resource": "broken"
+   },
+   {
+    "config": [],
+    "data": [],
+    "resource": "nope"
+   }
+  ],
+  "env": {
+   "HOME": "$ROOT/home",
+   "XDG_CONFIG_DIRS": "$ROOT/etc/xdg:$ROOT/missing",
+   "XDG_CONFIG_HOME": "$ROOT/home/.config",
+   "XDG_DATA_DIRS": "$ROOT/usr/share",
+   "XDG_DATA_HOME": "$ROOT/home/.local/share"
+  },
+  "tree": [
+   {
+    "kind": "dir",
+    "path": "home/.config/uwsm"
+   },
+   {
+    "kind": "dir",
+    "path": "etc/xdg/uwsm"
+   },
+   {
+    "kind": "dir",
+    "path": "home/.local/share/applications"
+   },
+   {
+    "kind": "dir",
+    "path": "usr/share/applications"
+   },
+   {
+    "kind": "dir",
+    "path": "usr/share/wayland-sessions"
+   },
+   {
+    "kind": "file",
+    "mode": 420,
+    "path": "etc/xdg/uwsm/default-id"
+   },
+   {
+    "kind": "symlink",
+    "path": "usr/share/broken",
+    "target": "nowhere"
+   }
+  ]
+ },
+ "which": {
+  "cases": [
+   {
+    "cmd": "exe",
+    "path": "$ROOT/bin1:$ROOT/bin2",
+    "result": "$ROOT/bin1/exe"
+   },
+   {
+    "cmd": "exe",
+    "path": "$ROOT/bin2:$ROOT/bin1",
+    "result": "$ROOT/bin2/exe"
+   },
+   {
+    "cmd": "exe",
+    "path": "$ROOT/bin1/",
+    "result": "$ROOT/bin1/exe"
+   },
+   {
+    "cmd": "exe",
+    "path": "$ROOT/none:$ROOT/bin1",
+    "result": "$ROOT/bin1/exe"
+   },
+   {
+    "cmd": "only2",
+    "path": "$ROOT/bin1:$ROOT/bin2",
+    "result": "$ROOT/bin2/only2"
+   },
+   {
+    "cmd": "noexec",
+    "path": "$ROOT/bin1:$ROOT/bin2",
+    "result": null
+   },
+   {
+    "cmd": "dir",
+    "path": "$ROOT/bin1:$ROOT/bin2",
+    "result": null
+   },
+   {
+    "cmd": "link",
+    "path": "$ROOT/bin1",
+    "result": "$ROOT/bin1/link"
+   },
+   {
+    "cmd": "broken",
+    "path": "$ROOT/bin1",
+    "result": null
+   },
+   {
+    "cmd": "missing",
+    "path": "$ROOT/bin1:$ROOT/bin2",
+    "result": null
+   },
+   {
+    "cmd": "$ROOT/bin1/exe",
+    "path": "$ROOT/bin2",
+    "result": "$ROOT/bin1/exe"
+   },
+   {
+    "cmd": "$ROOT/bin1/noexec",
+    "path": "$ROOT/bin2",
+    "result": null
+   },
+   {
+    "cmd": "exe",
+    "path": "",
+    "result": null
+   }
+  ],
+  "tree": [
+   {
+    "kind": "file",
+    "mode": 493,
+    "path": "bin1/exe"
+   },
+   {
+    "kind": "file",
+    "mode": 420,
+    "path": "bin1/noexec"
+   },
+   {
+    "kind": "dir",
+    "path": "bin1/dir"
+   },
+   {
+    "kind": "file",
+    "mode": 493,
+    "path": "bin2/exe"
+   },
+   {
+    "kind": "file",
+    "mode": 493,
+    "path": "bin2/only2"
+   },
+   {
+    "kind": "symlink",
+    "path": "bin1/link",
+    "target": "exe"
+   },
+   {
+    "kind": "symlink",
+    "path": "bin1/broken",
+    "target": "nowhere"
+   }
+  ]
+ }
+}
