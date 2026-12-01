@@ -1,0 +1,1968 @@
+{
+ "base_env": {
+  "HOME": "$ROOT/home",
+  "PATH": "$ROOT/bin",
+  "XDG_CACHE_HOME": "$ROOT/home/.cache",
+  "XDG_CONFIG_DIRS": "$ROOT/etc/xdg",
+  "XDG_CONFIG_HOME": "$ROOT/home/.config",
+  "XDG_DATA_DIRS": "$ROOT/usr/share",
+  "XDG_DATA_HOME": "$ROOT/home/.local/share"
+ },
+ "cases": [
+  {
+   "argv": [
+    "okbin",
+    "a b"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "plain",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin",
+     "a b"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "$ROOT/bin/okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "abs_path",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "$ROOT/bin/okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "$ROOT/bin/noexec"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "noexec_path",
+   "result": {
+    "error": "Path \"$ROOT/bin/noexec\" is not executable!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "nobin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "not_found",
+   "result": {
+    "error": "Command not found: \"nobin\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-s",
+    "b",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "slice_b",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=background-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-s",
+    "s",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "slice_s",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=session-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-s",
+    "my.slice",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "slice_custom",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=my.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-s",
+    "x",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "slice_bad",
+   "result": {
+    "error": "Invalid slice name: x!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-a",
+    "My App",
+    "-d",
+    "Desc",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "names",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-My\\x20App-deadbeef.scope",
+     "--description=Desc",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-u",
+    "my.scope",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "unit_scope",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=my.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-u",
+    "my.service",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "unit_wrong_suffix",
+   "result": {
+    "error": "Only \".scope\" is supported as unit suffix for scope unit type"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-u",
+    "my@x.service",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "unit_service",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--slice=app-graphical.slice",
+     "--unit=my@x.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-u",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.scope",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "unit_255",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-u",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.scope",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "unit_256",
+   "result": {
+    "error": "Unit name is too long (256 > 255): aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.scope"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-p",
+    "Restart=no",
+    "-p",
+    "A=b=c",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "props",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=Restart=no",
+     "--property=A=b=c",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-p",
+    "A=1",
+    "-p",
+    "B",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "prop_bad",
+   "result": {
+    "error": "Expected systemd unit property assignment, got: \"B\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "okbin"
+   ],
+   "env": {
+    "XDG_SEAT": "seat0",
+    "XDG_SESSION_ID": "",
+    "XDG_VTNR": "1"
+   },
+   "group": "basic",
+   "name": "service_env",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--setenv=XDG_SEAT=seat0",
+     "--setenv=XDG_VTNR=1",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-S",
+    "out",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "silent_out_inherit",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--property=StandardOutput=null",
+     "--property=StandardError=journal",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-S",
+    "out",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "silent_out_journal",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--property=StandardOutput=null",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "std_streams": [
+    "kmsg",
+    "journal"
+   ],
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-S",
+    "err",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "silent_err",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--property=StandardError=null",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-S",
+    "both",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "silent_both",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--property=StandardOutput=null",
+     "--property=StandardError=null",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-S",
+    "both",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "scope_silent_both",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "DESKTOP_ENTRY_GENERICNAME": "G",
+    "DESKTOP_ENTRY_ID": "foo.desktop",
+    "DESKTOP_ENTRY_NAME": "N",
+    "DESKTOP_ENTRY_NAME_L": "NL",
+    "DESKTOP_ENTRY_PATH": "rel/foo.desktop"
+   },
+   "group": "basic",
+   "name": "entry_env",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/cwd/rel/foo.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-foo-deadbeef.scope",
+     "--description=NL - G",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-a",
+    "x",
+    "-d",
+    "y",
+    "okbin"
+   ],
+   "env": {
+    "DESKTOP_ENTRY_GENERICNAME": "G",
+    "DESKTOP_ENTRY_ID": "foo.desktop",
+    "DESKTOP_ENTRY_NAME": "N",
+    "DESKTOP_ENTRY_NAME_L": "NL",
+    "DESKTOP_ENTRY_PATH": "rel/foo.desktop"
+   },
+   "group": "basic",
+   "name": "entry_env_overridden",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/cwd/rel/foo.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-x-deadbeef.scope",
+     "--description=y",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "DESKTOP_ENTRY_ID": ""
+   },
+   "group": "basic",
+   "name": "entry_env_empty_id",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "sway:GNOME"
+   },
+   "group": "basic",
+   "name": "xcd_multi",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-sway-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": ":sway"
+   },
+   "group": "basic",
+   "name": "xcd_leading_colon",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app--okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "my-de.x"
+   },
+   "group": "basic",
+   "name": "xcd_escape",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-my\\x2dde.x-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "deviation": "D-039",
+   "env": {
+    "XDG_CURRENT_DESKTOP": ""
+   },
+   "group": "basic",
+   "name": "xcd_empty",
+   "raw_error": "list index out of range",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-a",
+    "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc"
+   },
+   "group": "basic",
+   "name": "trim_unicode",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc-\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9-deadbeef.scope",
+     "--description=\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "-a",
+    "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc"
+   },
+   "group": "basic",
+   "name": "trim_service",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--slice=app-graphical.slice",
+     "--unit=app-\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc\\xc3\\xbc-\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9@deadbeef.service",
+     "--description=\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "group": "basic",
+   "name": "trim_desktop_plain",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "okbin"
+   ],
+   "env": {
+    "XDG_CURRENT_DESKTOP": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00e9"
+   },
+   "group": "basic",
+   "name": "trim_desktop_escape",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-a",
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "okbin"
+   ],
+   "env": {},
+   "group": "basic",
+   "name": "trim_cmd",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc-deadbeef.scope",
+     "--description=cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "plain.desktop",
+    "/f1",
+    "/f2"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_plain",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/plain.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-plain-deadbeef.scope",
+     "--description=Plain - Gen",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin",
+     "/f1",
+     "/f2"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "same.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_same_generic",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/same.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-same-deadbeef.scope",
+     "--description=Same",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "action.desktop:new"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_action",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/action.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-action-deadbeef.scope",
+     "--description=Act",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin",
+     "--new"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "action.desktop:nope"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_action_missing",
+   "result": {
+    "error": "Entry $ROOT/home/.local/share/applications/action.desktop has no action nope"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "sub-nested.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_nested",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/sub/nested.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-sub\\x2dnested-deadbeef.scope",
+     "--description=Nested",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "$ROOT/home/.local/share/applications/plain.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_by_path",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/plain.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-plain-deadbeef.scope",
+     "--description=Plain - Gen",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "$ROOT/elsewhere/out.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_outside",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/elsewhere/out.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-out-deadbeef.scope",
+     "--description=Out",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "$ROOT/elsewhere/noeq.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_parse_fail",
+   "result": {
+    "error": "Failed to parse entry \"noeq.desktop\" from \"$ROOT/elsewhere/noeq.desktop\"!"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "nope.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_missing",
+   "result": {
+    "error": "Desktop entry not found: \"nope.desktop\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "hidden.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_hidden",
+   "result": {
+    "error": "Entry $ROOT/home/.local/share/applications/hidden.desktop is hidden"
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "path.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_workdir",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/path.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-path-deadbeef.scope",
+     "--description=P",
+     "--quiet",
+     "--collect",
+     "--working-directory=$ROOT/cwd/work",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "badpath.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_workdir_missing",
+   "result": {
+    "error": "\"Path\" requested by entry \"badpath.desktop\" is not a directory: \"$ROOT/nowhere\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-a",
+    "x",
+    "-d",
+    "y",
+    "-u",
+    "u.scope",
+    "plain.desktop"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "entry_overrides",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/plain.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=u.scope",
+     "--description=y",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "url.desktop",
+    "http://h/p",
+    "/b"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "multi_url",
+   "result": {
+    "instances": [
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "http://h/p"
+     ],
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "file:///b"
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-u",
+    "x.scope",
+    "file.desktop",
+    "/a",
+    "/b"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "multi_drop_unit",
+   "result": {
+    "instances": [
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/file.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-file-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "/a"
+     ],
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/file.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-file-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "/b"
+     ]
+    ]
+   },
+   "stdout": "Dropping unit name \"x.scope\" because entry \"file.desktop\" requires multiple instances for given arguments.\n"
+  },
+  {
+   "argv": [
+    "-t",
+    "service",
+    "url.desktop",
+    "/a",
+    "/b"
+   ],
+   "env": {},
+   "group": "entry",
+   "name": "multi_service",
+   "result": {
+    "instances": [
+     [
+      "systemd-run",
+      "--user",
+      "--property=Type=exec",
+      "--property=ExitType=cgroup",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url@deadbeef.service",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "file:///a"
+     ],
+     [
+      "systemd-run",
+      "--user",
+      "--property=Type=exec",
+      "--property=ExitType=cgroup",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url@deadbeef.service",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "file:///b"
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "url.desktop",
+    "/a",
+    "/b"
+   ],
+   "deviation": "D-041",
+   "env": {
+    "DESKTOP_ENTRY_PATH": "/x/y.desktop"
+   },
+   "group": "entry",
+   "name": "multi_entry_env",
+   "result": {
+    "instances": [
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "file:///a"
+     ],
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/url.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-url-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "okbin",
+      "file:///b"
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_only",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-term\\x2dplain-deadbeef.scope",
+     "--description=Term - Terminal",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "okbin",
+    "x"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_cmd",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "-e",
+     "okbin",
+     "x"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "-e",
+    "okbin"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_discard_e",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "-e",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "-e"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_lone_e",
+   "result": {
+    "error": "Command not found: \"-e\""
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "--"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_double_dash",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-term\\x2dplain-deadbeef.scope",
+     "--description=Term - Terminal",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "-a",
+    "n",
+    "-d",
+    "d"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_names",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-n-deadbeef.scope",
+     "--description=d",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--app-id=foo",
+    "--title=T",
+    "--dir=/tmp",
+    "--hold",
+    "--print-x",
+    "--",
+    "okbin"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_opts_plain",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "-e",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--app-id=foo",
+    "--title=T",
+    "--dir=/tmp",
+    "--hold",
+    "--print-x",
+    "--",
+    "okbin"
+   ],
+   "deviation": "D-042",
+   "env": {},
+   "files": [
+    {
+     "content": "term-keys.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ],
+   "group": "terminal",
+   "name": "term_opts_keys",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "--class=foo",
+     "--title",
+     "T",
+     "--working-directory=/tmp",
+     "--hold",
+     "--",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--app-id=foo",
+    "--title=T",
+    "--dir=/tmp",
+    "--hold",
+    "--print-x",
+    "--",
+    "okbin"
+   ],
+   "env": {},
+   "files": [
+    {
+     "content": "term-x.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ],
+   "group": "terminal",
+   "name": "term_opts_x",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "--app-id",
+     "foo",
+     "-T=T",
+     "--cwd",
+     "/tmp",
+     "-H",
+     "-x",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "okbin"
+   ],
+   "env": {},
+   "files": [
+    {
+     "content": "term-noexecarg.desktop\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ],
+   "group": "terminal",
+   "name": "term_execarg_empty",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "--exec",
+    "okbin"
+   ],
+   "env": {},
+   "files": [
+    {
+     "content": "term-default.desktop\n/execarg_default:term-default.desktop:--exec\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ],
+   "group": "terminal",
+   "name": "term_execarg_default",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin-deadbeef.scope",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "--exec",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T"
+   ],
+   "env": {},
+   "files": [
+    {
+     "content": "term-action.desktop:new\n",
+     "kind": "file",
+     "path": "home/.config/xdg-terminals.list"
+    }
+   ],
+   "group": "terminal",
+   "name": "term_action",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-term\\x2daction-deadbeef.scope",
+     "--description=Term - Terminal",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "--new-window"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "term-app.desktop"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_entry_flag",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--scope",
+     "--property=SourcePath=$ROOT/home/.local/share/applications/term-app.desktop",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-term\\x2dapp-deadbeef.scope",
+     "--description=TApp",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "-e",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "-t",
+    "service",
+    "--",
+    "okbin"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_service",
+   "result": {
+    "args": [
+     "systemd-run",
+     "--user",
+     "--property=Type=exec",
+     "--property=ExitType=cgroup",
+     "--slice=app-graphical.slice",
+     "--unit=app-uwsm-okbin@deadbeef.service",
+     "--description=okbin",
+     "--quiet",
+     "--collect",
+     "--same-dir",
+     "--",
+     "term",
+     "-e",
+     "okbin"
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "file.desktop",
+    "/a",
+    "/b"
+   ],
+   "env": {},
+   "group": "terminal",
+   "name": "term_instances",
+   "result": {
+    "instances": [
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/file.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-file-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "term",
+      "-e",
+      "okbin",
+      "/a"
+     ],
+     [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--property=SourcePath=$ROOT/home/.local/share/applications/file.desktop",
+      "--slice=app-graphical.slice",
+      "--unit=app-uwsm-file-deadbeef.scope",
+      "--description=U",
+      "--quiet",
+      "--collect",
+      "--same-dir",
+      "--",
+      "term",
+      "-e",
+      "okbin",
+      "/b"
+     ]
+    ]
+   },
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "-T",
+    "--",
+    "okbin"
+   ],
+   "env": {
+    "XDG_DATA_DIRS": "$ROOT/empty",
+    "XDG_DATA_HOME": "$ROOT/empty"
+   },
+   "group": "terminal",
+   "name": "term_none",
+   "result": {
+    "error": "Could not find a Terminal Emulator application"
+   },
+   "stdout": ""
+  }
+ ],
+ "tree": [
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/okbin"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 493,
+   "path": "bin/term"
+  },
+  {
+   "content": "#!/bin/sh\n",
+   "kind": "file",
+   "mode": 420,
+   "path": "bin/noexec"
+  },
+  {
+   "kind": "dir",
+   "path": "cwd/work"
+  },
+  {
+   "kind": "dir",
+   "path": "empty"
+  },
+  {
+   "content": "term-plain.desktop\n",
+   "kind": "file",
+   "path": "home/.config/xdg-terminals.list"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Plain\nGenericName=Gen\nExec=okbin %F\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/plain.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Same\nGenericName=Same\nExec=okbin\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/same.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Act\nExec=okbin\nActions=new;\n\n[Desktop Action new]\nName=New\nExec=okbin --new\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/action.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Nested\nExec=okbin\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/sub/nested.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=H\nExec=okbin\nHidden=true\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/hidden.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=P\nExec=okbin\nPath=$ROOT/cwd/work\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/path.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=P\nExec=okbin\nPath=$ROOT/nowhere\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/badpath.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=U\nExec=okbin %u\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/url.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=U\nExec=okbin %f\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/file.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=TApp\nExec=okbin\nTerminal=true\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-app.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-plain.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\nTerminalArgExec=--\nTerminalArgAppId=--class=\nTerminalArgTitle=--title\nTerminalArgDir=--working-directory=\nTerminalArgHold=--hold\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-keys.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\nX-TerminalArgExec=-x\nX-TerminalArgAppId=--app-id\nX-TerminalArgTitle=-T=\nX-TerminalArgDir=--cwd\nX-TerminalArgHold=-H\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-x.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\nExecArg=\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-noexecarg.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-default.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Term\nGenericName=Terminal\nExec=term\nCategories=System;TerminalEmulator;\nActions=new;\n\n[Desktop Action new]\nName=New\nExec=term --new-window\n",
+   "kind": "file",
+   "path": "home/.local/share/applications/term-action.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Out\nExec=okbin\n",
+   "kind": "file",
+   "path": "elsewhere/out.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\ngarbage\n",
+   "kind": "file",
+   "path": "elsewhere/noeq.desktop"
+  }
+ ]
+}

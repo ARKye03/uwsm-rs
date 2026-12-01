@@ -267,3 +267,17 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** reads the output as bytes and exports values unchanged.
 - **Why:** same as D-007: translating newlines corrupts values.
 - **Test:** `cmd::prepare_env::tests::dump_keeps_carriage_returns_d038`.
+
+## D-039: empty `XDG_CURRENT_DESKTOP` names app units after `uwsm`
+
+- **Python:** indexes an empty split, and `app` fails with `list index out of range`.
+- **Rust:** an empty value is treated like an unset one: `app-uwsm-….scope`.
+- **Why:** the fallback was the intent.
+- **Test:** `cmd::app::tests::app_basic_fixtures_match` (case `xcd_empty`, tagged `D-039`).
+
+## D-040: non-UTF-8 app arguments
+
+- **Python:** can't escape them into unit names, and its daemon dies on them.
+- **Rust:** builds the unit name and description from lossy text, passes the raw bytes to the command, and the daemon quotes bytes. Field-code expansion of such args is D-015.
+- **Why:** file names need not be UTF-8.
+- **Tests:** `cmd::app::tests::non_utf8_command_gets_lossy_unit_name_d040`, `cmd::app_daemon::tests::non_utf8_request_gets_reply_d040`.

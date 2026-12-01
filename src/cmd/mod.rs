@@ -1,5 +1,6 @@
 //! Command implementations and their shared seams.
 
+pub mod app;
 pub mod cleanup_env;
 pub mod exec;
 pub mod finalize;

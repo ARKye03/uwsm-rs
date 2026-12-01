@@ -1,0 +1,490 @@
+//! `uwsm app`: launch commands and desktop entries in systemd scopes or services.
+
+use std::ffi::{OsStr, OsString};
+use std::os::unix::ffi::OsStrExt;
+
+use crate::cli::{AppArgs, Silent};
+use crate::dbus::{DbusError, DbusInteractions, Level};
+use crate::entry::{Context, EntryError, MainArg};
+use crate::env::SESSION_SPECIFIC;
+use crate::escape::simple_systemd_escape;
+use crate::misc::{py_normpath, random_hex, sane_split};
+use crate::xdg::which_in;
+
+pub const DESKTOP_ENTRY_VARS: [&str; 13] = [
+    "DESKTOP_ENTRY_ID",
+    "DESKTOP_ENTRY_PATH",
+    "DESKTOP_ENTRY_NAME",
+    "DESKTOP_ENTRY_NAME_L",
+    "DESKTOP_ENTRY_COMMENT",
+    "DESKTOP_ENTRY_COMMENT_L",
+    "DESKTOP_ENTRY_GENERICNAME",
+    "DESKTOP_ENTRY_GENERICNAME_L",
+    "DESKTOP_ENTRY_ICON",
+    "DESKTOP_ENTRY_ACTION",
+    "DESKTOP_ENTRY_ACTION_NAME",
+    "DESKTOP_ENTRY_ACTION_NAME_L",
+    "DESKTOP_ENTRY_ACTION_ICON",
+];
+
+/// One `systemd-run` argv, or one per instance.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Launch {
+    Single(Vec<OsString>),
+    PerInstance(Vec<Vec<OsString>>),
+}
+
+/// Inputs of `build` that tests vary.
+pub trait AppHost {
+    fn var(&self, name: &str) -> Option<String>;
+    /// (`DefaultStandardOutput`, `DefaultStandardError`) of the user manager.
+    ///
+    /// # Errors
+    /// D-Bus failures.
+    fn default_std_streams(&self) -> Result<(String, String), AppError>;
+    fn unit_suffix(&mut self) -> String;
+}
+
+#[derive(Debug, Default)]
+pub struct ProcessHost;
+
+impl AppHost for ProcessHost {
+    fn var(&self, name: &str) -> Option<String> {
+        std::env::var(name).ok()
+    }
+    fn default_std_streams(&self) -> Result<(String, String), AppError> {
+        let mut p = DbusInteractions::new(Level::Session)
+            .get_systemd_properties(&["DefaultStandardOutput", "DefaultStandardError"])?;
+        let mut take = |k: &str| {
+            p.remove(k)
+                .map(|v| String::try_from(v).unwrap_or_default())
+                .unwrap_or_default()
+        };
+        Ok((take("DefaultStandardOutput"), take("DefaultStandardError")))
+    }
+    fn unit_suffix(&mut self) -> String {
+        random_hex(8)
+    }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum AppError {
+    #[error("Expected systemd unit property assignment, got: \"{0}\"")]
+    BadProperty(String),
+    #[error("Command not found: \"{0}\"")]
+    CommandNotFound(String),
+    #[error("Invalid slice name: {0}!")]
+    InvalidSlice(String),
+    #[error("Only \".{0}\" is supported as unit suffix for {0} unit type")]
+    UnitSuffix(&'static str),
+    #[error("Unit name is too long ({len} > 255): {name}")]
+    UnitNameTooLong { len: usize, name: String },
+    #[error(transparent)]
+    Entry(#[from] EntryError),
+    #[error(transparent)]
+    Dbus(#[from] DbusError),
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+}
+
+/// Everything the plain launch path needs; entries and instances fill it first.
+#[derive(Clone, Debug, Default)]
+struct Plan {
+    cmdline: Vec<OsString>,
+    app_name: String,
+    unit_name: String,
+    description: String,
+    props: Vec<String>,
+    workdir: Option<String>,
+}
+
+fn basename(s: &OsStr) -> String {
+    let b = s.as_bytes();
+    String::from_utf8_lossy(b.rsplit(|&c| c == b'/').next().unwrap_or_default()).into_owned()
+}
+
+/// Cuts an escaped unit-name part to fit `limit` (python `app` Q3): a `\xNN` that
+/// doesn't fit ends the part, plain text is cut.
+fn cut(part: &str, mut l_check: usize, limit: usize) -> String {
+    let b = part.as_bytes();
+    let mut frags: Vec<&str> = Vec::new();
+    let (mut start, mut i) = (0, 0);
+    while i < b.len() {
+        if b[i] == b'\\' && b.get(i + 1) == Some(&b'x') && i + 4 <= b.len() {
+            frags.push(&part[start..i]);
+            frags.push(&part[i..i + 4]);
+            i += 4;
+            start = i;
+        } else {
+            i += 1;
+        }
+    }
+    frags.push(&part[start..]);
+    let mut out = String::new();
+    for f in frags {
+        if f.len() + l_check < limit {
+            out.push_str(f);
+            l_check += f.len();
+        } else {
+            if !f.starts_with("\\x") {
+                out.push_str(&f[..limit.saturating_sub(l_check).min(f.len())]);
+            }
+            break;
+        }
+    }
+    out
+}
+
+fn which_cwd(ctx: &Context, cmd: &OsStr) -> bool {
+    let cmd = if cmd.as_bytes().contains(&b'/') {
+        ctx.cwd.join(cmd).into_os_string()
+    } else {
+        cmd.to_owned()
+    };
+    which_in(&cmd, ctx.path.as_deref()).is_some()
+}
+
+/// The plain launch path (python `app` after the entry branch).
+#[expect(clippy::too_many_lines, reason = "one block per python app step")]
+#[expect(
+    clippy::case_sensitive_file_extension_comparisons,
+    reason = "python str.endswith"
+)]
+fn plain(
+    p: Plan,
+    args: &AppArgs,
+    silent: Option<Silent>,
+    ctx: &Context,
+    host: &mut impl AppHost,
+) -> Result<Vec<OsString>, AppError> {
+    let Plan {
+        cmdline,
+        app_name,
+        mut unit_name,
+        mut description,
+        props,
+        workdir,
+        ..
+    } = p;
+    let terminal_argv: Vec<String> = Vec::new();
+    if description.is_empty() {
+        description = match cmdline.first() {
+            Some(first) => {
+                if app_name.is_empty() {
+                    basename(first)
+                } else {
+                    app_name.clone()
+                }
+            }
+            None => format!("App launched by {}", crate::config::BIN_NAME),
+        };
+    }
+    if let Some(first) = cmdline.first()
+        && !which_cwd(ctx, first)
+    {
+        return Err(AppError::CommandNotFound(
+            first.to_string_lossy().into_owned(),
+        ));
+    }
+    let slice = match args.slice_name.as_str() {
+        "a" => "app-graphical.slice".to_owned(),
+        "b" => "background-graphical.slice".to_owned(),
+        "s" => "session-graphical.slice".to_owned(),
+        s if s.ends_with(".slice") => s.to_owned(),
+        s => return Err(AppError::InvalidSlice(s.to_owned())),
+    };
+    let unit_type = args.app_unit_type.as_str();
+    if unit_name.is_empty() {
+        // an empty XDG_CURRENT_DESKTOP names units after uwsm (D-039)
+        let xcd = host
+            .var("XDG_CURRENT_DESKTOP")
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| "uwsm".to_owned());
+        let mut desktop = simple_systemd_escape(
+            sane_split(&xcd, ':').first().copied().unwrap_or_default(),
+            false,
+        );
+        let cmd_src = if app_name.is_empty() {
+            cmdline.first().map(|c| basename(c)).unwrap_or_default()
+        } else {
+            app_name.clone()
+        };
+        let mut cmd = simple_systemd_escape(&cmd_src, false);
+        let l_static = 15 + unit_type.len();
+        if l_static + desktop.len() > 127 {
+            desktop = cut(&desktop, l_static, 127);
+        }
+        if l_static + desktop.len() + cmd.len() > 255 {
+            cmd = cut(&cmd, l_static + desktop.len(), 255);
+        }
+        let suffix = host.unit_suffix();
+        unit_name = if unit_type == "scope" {
+            format!("app-{desktop}-{cmd}-{suffix}.scope")
+        } else {
+            format!("app-{desktop}-{cmd}@{suffix}.service")
+        };
+    } else {
+        if !unit_name.ends_with(&format!(".{unit_type}")) {
+            return Err(AppError::UnitSuffix(unit_type));
+        }
+        let len = unit_name.chars().count();
+        if len > 255 {
+            return Err(AppError::UnitNameTooLong {
+                len,
+                name: unit_name,
+            });
+        }
+    }
+    let mut run: Vec<OsString> = vec!["systemd-run".into(), "--user".into()];
+    if unit_type == "scope" {
+        run.push("--scope".into());
+    } else {
+        run.push("--property=Type=exec".into());
+        run.push("--property=ExitType=cgroup".into());
+        for var in SESSION_SPECIFIC {
+            if let Some(v) = host.var(var).filter(|v| !v.is_empty()) {
+                run.push(format!("--setenv={var}={v}").into());
+            }
+        }
+        match silent {
+            Some(Silent::Out) => {
+                run.push("--property=StandardOutput=null".into());
+                let (out, err) = host.default_std_streams()?;
+                if err == "inherit" {
+                    run.push(format!("--property=StandardError={out}").into());
+                }
+            }
+            Some(Silent::Err) => run.push("--property=StandardError=null".into()),
+            Some(Silent::Both) => {
+                run.push("--property=StandardOutput=null".into());
+                run.push("--property=StandardError=null".into());
+            }
+            None => {}
+        }
+    }
+    run.extend(props.iter().map(|p| format!("--property={p}").into()));
+    run.push(format!("--slice={slice}").into());
+    run.push(format!("--unit={unit_name}").into());
+    run.push(format!("--description={description}").into());
+    run.push("--quiet".into());
+    run.push("--collect".into());
+    run.push(
+        workdir
+            .map_or_else(
+                || "--same-dir".to_owned(),
+                |w| format!("--working-directory={w}"),
+            )
+            .into(),
+    );
+    run.push("--".into());
+    run.extend(terminal_argv.into_iter().map(OsString::from));
+    run.extend(cmdline);
+    Ok(run)
+}
+
+/// Turns parsed `app` arguments into the final `systemd-run` argv (python
+/// `app(..., return_cmdline=True)`).
+///
+/// # Errors
+/// See `AppError`.
+pub fn build(
+    args: &AppArgs,
+    silent: Option<Silent>,
+    ctx: &Context,
+    host: &mut impl AppHost,
+) -> Result<Launch, AppError> {
+    let props: Vec<String> = args.unit_properties.clone().unwrap_or_default();
+    if let Some(bad) = props.iter().find(|p| !p.contains('=')) {
+        return Err(AppError::BadProperty(bad.clone()));
+    }
+    let main_arg = MainArg::parse(ctx, args.cmdline.first().map(OsString::as_os_str))?;
+    if main_arg.path.is_some() {
+        main_arg.check_path(ctx)?;
+    }
+    let mut plan = Plan {
+        cmdline: args.cmdline.clone(),
+        app_name: args.app_name.clone(),
+        unit_name: args.unit_name.clone(),
+        description: args.unit_description.clone(),
+        props,
+        workdir: None,
+    };
+    let var = |k: &str| host.var(k).filter(|v| !v.is_empty());
+    if plan.app_name.is_empty()
+        && let Some(id) = var("DESKTOP_ENTRY_ID")
+    {
+        id.strip_suffix(".desktop")
+            .unwrap_or(&id)
+            .clone_into(&mut plan.app_name);
+    }
+    if let Some(path) = var("DESKTOP_ENTRY_PATH") {
+        let abs = py_normpath(ctx.cwd.join(&path).as_os_str());
+        plan.props
+            .push(format!("SourcePath={}", abs.to_string_lossy()));
+    }
+    if plan.description.is_empty() {
+        let name = var("DESKTOP_ENTRY_NAME_L").or_else(|| var("DESKTOP_ENTRY_NAME"));
+        let generic =
+            var("DESKTOP_ENTRY_GENERICNAME_L").or_else(|| var("DESKTOP_ENTRY_GENERICNAME"));
+        plan.description = [name, generic]
+            .into_iter()
+            .flatten()
+            .collect::<Vec<_>>()
+            .join(" - ");
+    }
+    Ok(Launch::Single(plain(plan, args, silent, ctx, host)?))
+}
+
+#[cfg(test)]
+pub(crate) struct FakeAppHost {
+    pub(crate) env: std::collections::BTreeMap<String, String>,
+    pub(crate) streams: (String, String),
+}
+
+#[cfg(test)]
+impl AppHost for FakeAppHost {
+    fn var(&self, name: &str) -> Option<String> {
+        self.env.get(name).cloned()
+    }
+    fn default_std_streams(&self) -> Result<(String, String), AppError> {
+        Ok(self.streams.clone())
+    }
+    fn unit_suffix(&mut self) -> String {
+        "deadbeef".to_owned()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cli::{Command, parse_args};
+    use crate::entry::testutil::{build_tree, sub_root};
+    use crate::output::capture;
+    use serde_json::{Value, json};
+    use std::collections::BTreeMap;
+    use std::sync::LazyLock;
+
+    static FIXTURE: LazyLock<Value> = LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../tests/parity/fixtures/app.json")).unwrap()
+    });
+
+    fn lossy(v: &[OsString], rs: &str) -> Vec<String> {
+        v.iter()
+            .map(|a| a.to_string_lossy().replace(rs, "$ROOT"))
+            .collect()
+    }
+
+    pub(crate) fn case_env(case: &Value, root: &std::path::Path) -> BTreeMap<String, String> {
+        let mut env: BTreeMap<String, String> = FIXTURE["base_env"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(k, v)| (k.clone(), sub_root(v.as_str().unwrap(), root)))
+            .collect();
+        for (k, v) in case["env"].as_object().unwrap() {
+            match v.as_str() {
+                Some(s) => env.insert(k.clone(), sub_root(s, root)),
+                None => env.remove(k),
+            };
+        }
+        env
+    }
+
+    fn check_group(group: &str) {
+        let mut bad = Vec::new();
+        for case in FIXTURE["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|c| c["group"] == group)
+        {
+            let dir = tempfile::tempdir().unwrap();
+            let root = dir.path();
+            build_tree(root, &FIXTURE["tree"]);
+            if let Some(files) = case.get("files") {
+                build_tree(root, files);
+            }
+            let env = case_env(case, root);
+            let ctx = Context::from_env(|k| env.get(k).map(OsString::from), root.join("cwd"));
+            let streams =
+                case.get("std_streams")
+                    .map_or(("journal".to_owned(), "inherit".to_owned()), |s| {
+                        (
+                            s[0].as_str().unwrap().to_owned(),
+                            s[1].as_str().unwrap().to_owned(),
+                        )
+                    });
+            let mut host = FakeAppHost {
+                env: env.clone(),
+                streams,
+            };
+            let argv: Vec<OsString> = std::iter::once("app".to_owned())
+                .chain(
+                    case["argv"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|a| sub_root(a.as_str().unwrap(), root)),
+                )
+                .map(OsString::from)
+                .collect();
+            let rs = root.to_str().unwrap();
+            let (got, c) = capture(|| {
+                let parsed = parse_args(argv, |k| env.get(k).cloned()).unwrap();
+                let Command::App(a) = parsed.cli.command else {
+                    unreachable!()
+                };
+                match build(&a, a.silent, &ctx, &mut host) {
+                    Ok(Launch::Single(v)) => json!({"args": lossy(&v, rs)}),
+                    Ok(Launch::PerInstance(v)) => {
+                        json!({"instances": v.iter().map(|i| lossy(i, rs)).collect::<Vec<_>>()})
+                    }
+                    Err(e) => json!({"error": e.to_string().replace(rs, "$ROOT")}),
+                }
+            });
+            if got != case["result"]
+                || c.stdout.replace(rs, "$ROOT") != case["stdout"].as_str().unwrap()
+            {
+                bad.push(format!("{}: got {got} stdout {:?}", case["name"], c.stdout));
+            }
+        }
+        assert!(bad.is_empty(), "mismatches:\n{}", bad.join("\n"));
+    }
+
+    #[test]
+    fn app_basic_fixtures_match() {
+        check_group("basic");
+    }
+
+    #[test]
+    fn non_utf8_command_gets_lossy_unit_name_d040() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let name = OsStr::from_bytes(b"caf\xe9");
+        let exe = dir.path().join(name);
+        std::fs::write(&exe, "#!/bin/sh\n").unwrap();
+        std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let ctx = Context::from_env(
+            |k| (k == "PATH").then(|| dir.path().as_os_str().to_owned()),
+            dir.path().to_owned(),
+        );
+        let parsed = parse_args(vec!["app".into(), name.to_owned()], |_| None).unwrap();
+        let Command::App(a) = parsed.cli.command else {
+            unreachable!()
+        };
+        let mut host = FakeAppHost {
+            env: BTreeMap::new(),
+            streams: (String::new(), String::new()),
+        };
+        let Launch::Single(v) = build(&a, None, &ctx, &mut host).unwrap() else {
+            panic!()
+        };
+        assert!(
+            v.contains(&OsString::from(
+                "--unit=app-uwsm-caf\\xef\\xbf\\xbd-deadbeef.scope"
+            )),
+            "{v:?}"
+        );
+        assert_eq!(v.last().unwrap(), name);
+    }
+}

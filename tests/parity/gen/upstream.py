@@ -40,6 +40,11 @@ def clean_env(env):
 
 ENTRY_KEYS = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG", "PATH", "HOME", "XDG_CURRENT_DESKTOP", "XDG_DATA_HOME",
               "XDG_DATA_DIRS", "XDG_CONFIG_HOME", "XDG_CONFIG_DIRS", "XDG_CACHE_HOME"]
+DESKTOP_ENTRY_VARS = ["DESKTOP_ENTRY_ID", "DESKTOP_ENTRY_PATH", "DESKTOP_ENTRY_NAME", "DESKTOP_ENTRY_NAME_L",
+                      "DESKTOP_ENTRY_COMMENT", "DESKTOP_ENTRY_COMMENT_L", "DESKTOP_ENTRY_GENERICNAME",
+                      "DESKTOP_ENTRY_GENERICNAME_L", "DESKTOP_ENTRY_ICON", "DESKTOP_ENTRY_ACTION",
+                      "DESKTOP_ENTRY_ACTION_NAME", "DESKTOP_ENTRY_ACTION_NAME_L", "DESKTOP_ENTRY_ACTION_ICON"]
+SESSION_SPECIFIC = ["XDG_SEAT", "XDG_SEAT_PATH", "XDG_SESSION_ID", "XDG_SESSION_PATH", "XDG_VTNR"]
 
 
 def set_env(env):
@@ -49,7 +54,7 @@ def set_env(env):
     import xdg.BaseDirectory
     import xdg.Locale
 
-    for key in ENTRY_KEYS:
+    for key in ENTRY_KEYS + DESKTOP_ENTRY_VARS + SESSION_SPECIFIC:
         os.environ.pop(key, None)
     clean_env(env)
     importlib.reload(xdg.BaseDirectory)
