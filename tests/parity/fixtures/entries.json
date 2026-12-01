@@ -1,4 +1,116 @@
 {
+ "action_keys": [
+  {
+   "action": null,
+   "file": "corpus/actions.desktop",
+   "result": {
+    "exec": [
+     "okbin"
+    ],
+    "icon": "",
+    "name": "Actions"
+   }
+  },
+  {
+   "action": "new-window",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "exec": [
+     "okbin",
+     "--new-window"
+    ],
+    "icon": "nw",
+    "name": "New Window"
+   }
+  },
+  {
+   "action": "private",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "exec": [
+     "okbin",
+     "--private"
+    ],
+    "icon": "",
+    "name": "Private"
+   }
+  },
+  {
+   "action": "noexec",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "exec": [
+     ""
+    ],
+    "icon": "",
+    "name": "No Exec"
+   }
+  },
+  {
+   "action": "missing",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "exec": [
+     ""
+    ],
+    "icon": "",
+    "name": ""
+   }
+  },
+  {
+   "action": "bogus",
+   "file": "corpus/actions.desktop",
+   "result": {
+    "error": "entry \"$ROOT/corpus/actions.desktop\" does not have action \"bogus\""
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/escapes.desktop",
+   "result": {
+    "exec": [
+     "okbin",
+     "a \"q\" b",
+     "plain"
+    ],
+    "icon": "",
+    "name": "Tab\tName X\\Y"
+   }
+  },
+  {
+   "action": null,
+   "file": "corpus/badquote.desktop",
+   "result": {
+    "error": "Encountered unquoted '|' in Exec"
+   }
+  },
+  {
+   "action": "x",
+   "deviation": "D-014",
+   "file": "corpus/kde.desktop",
+   "result": {
+    "exec": [
+     "okbin",
+     "-x"
+    ],
+    "icon": "",
+    "name": "X"
+   }
+  },
+  {
+   "action": "x",
+   "deviation": "D-014",
+   "file": "corpus/kde.desktop",
+   "result": {
+    "exec": [
+     "okbin",
+     "-x"
+    ],
+    "icon": "",
+    "name": "X"
+   }
+  }
+ ],
  "corpus": [
   {
    "content": "#!/bin/sh\n",
@@ -264,6 +376,1130 @@
   {
    "kind": "dir",
    "path": "corpus/dir.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args0\nExec=okbin %f\n",
+   "kind": "file",
+   "path": "corpus/args-0.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args1\nExec=okbin %F\n",
+   "kind": "file",
+   "path": "corpus/args-1.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args2\nExec=okbin %u\n",
+   "kind": "file",
+   "path": "corpus/args-2.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args3\nExec=okbin %U\n",
+   "kind": "file",
+   "path": "corpus/args-3.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args4\nExec=okbin --file=%f\n",
+   "kind": "file",
+   "path": "corpus/args-4.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args5\nExec=okbin --url=%u\n",
+   "kind": "file",
+   "path": "corpus/args-5.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args6\nExec=okbin %f %u\n",
+   "kind": "file",
+   "path": "corpus/args-6.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args7\nExec=okbin %F %f\n",
+   "kind": "file",
+   "path": "corpus/args-7.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args8\nExec=okbin x%F\n",
+   "kind": "file",
+   "path": "corpus/args-8.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args9\nExec=okbin x%U\n",
+   "kind": "file",
+   "path": "corpus/args-9.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args10\nExec=okbin %%f\n",
+   "kind": "file",
+   "path": "corpus/args-10.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args11\nExec=okbin a%f%u\n",
+   "kind": "file",
+   "path": "corpus/args-11.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args12\nExec=okbin %f%u\n",
+   "kind": "file",
+   "path": "corpus/args-12.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args13\nExec=okbin %d %D --n=%n %v %m %k\n",
+   "kind": "file",
+   "path": "corpus/args-13.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args14\nExec=okbin %c %i\n",
+   "kind": "file",
+   "path": "corpus/args-14.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args15\nExec=okbin %c %i\nIcon=ic\n",
+   "kind": "file",
+   "path": "corpus/args-15.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args16\nExec=okbin %x 100%\n",
+   "kind": "file",
+   "path": "corpus/args-16.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args17\nExec=okbin\n",
+   "kind": "file",
+   "path": "corpus/args-17.desktop"
+  },
+  {
+   "content": "[Desktop Entry]\nType=Application\nName=Args18\nExec=okbin %i\nIcon=ic\nActions=a;\n\n[Desktop Action a]\nName=Act\nExec=okbin -a %i\nIcon=ai\n",
+   "kind": "file",
+   "path": "corpus/args-18.desktop"
+  }
+ ],
+ "expand": [
+  [
+   "",
+   ""
+  ],
+  [
+   "plain",
+   "plain"
+  ],
+  [
+   "a\\sb",
+   "a b"
+  ],
+  [
+   "\\n\\t\\r\\\\",
+   "\n\t\r\\"
+  ],
+  [
+   "\\x",
+   "x"
+  ],
+  [
+   "trail\\",
+   "trail"
+  ],
+  [
+   "\\;",
+   ";"
+  ],
+  [
+   "\u00fc\\s",
+   "\u00fc "
+  ]
+ ],
+ "gen_args": [
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %f",
+   "file": "corpus/args-0.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %f",
+   "file": "corpus/args-0.desktop",
+   "result": {
+    "args": [
+     "a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %f",
+   "file": "corpus/args-0.desktop",
+   "result": {
+    "args": [
+     [
+      "/x/a b"
+     ],
+     [
+      "/x/\u00fc"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %f",
+   "file": "corpus/args-0.desktop",
+   "result": {
+    "args": [
+     [
+      "http://h/p"
+     ],
+     [
+      "/abs"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %F",
+   "file": "corpus/args-1.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %F",
+   "file": "corpus/args-1.desktop",
+   "result": {
+    "args": [
+     "a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %F",
+   "file": "corpus/args-1.desktop",
+   "result": {
+    "args": [
+     "/x/a b",
+     "/x/\u00fc"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %F",
+   "file": "corpus/args-1.desktop",
+   "result": {
+    "args": [
+     "http://h/p",
+     "/abs"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %u",
+   "file": "corpus/args-2.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "deviation": "D-013",
+   "exec": "okbin %u",
+   "file": "corpus/args-2.desktop",
+   "result": {
+    "args": [
+     "file:///work/a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %u",
+   "file": "corpus/args-2.desktop",
+   "result": {
+    "args": [
+     [
+      "file:///x/a%20b"
+     ],
+     [
+      "file:///x/%C3%BC"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %u",
+   "file": "corpus/args-2.desktop",
+   "result": {
+    "args": [
+     [
+      "http://h/p"
+     ],
+     [
+      "file:///abs"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %U",
+   "file": "corpus/args-3.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "deviation": "D-013",
+   "exec": "okbin %U",
+   "file": "corpus/args-3.desktop",
+   "result": {
+    "args": [
+     "file:///work/a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %U",
+   "file": "corpus/args-3.desktop",
+   "result": {
+    "args": [
+     "file:///x/a%20b",
+     "file:///x/%C3%BC"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %U",
+   "file": "corpus/args-3.desktop",
+   "result": {
+    "args": [
+     "http://h/p",
+     "file:///abs"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin --file=%f",
+   "file": "corpus/args-4.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin --file=%f",
+   "file": "corpus/args-4.desktop",
+   "result": {
+    "args": [
+     "--file=a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin --file=%f",
+   "file": "corpus/args-4.desktop",
+   "result": {
+    "args": [
+     [
+      "--file=/x/a b"
+     ],
+     [
+      "--file=/x/\u00fc"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin --file=%f",
+   "file": "corpus/args-4.desktop",
+   "result": {
+    "args": [
+     [
+      "--file=http://h/p"
+     ],
+     [
+      "--file=/abs"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin --url=%u",
+   "file": "corpus/args-5.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "deviation": "D-013",
+   "exec": "okbin --url=%u",
+   "file": "corpus/args-5.desktop",
+   "result": {
+    "args": [
+     "--url=file:///work/a"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin --url=%u",
+   "file": "corpus/args-5.desktop",
+   "result": {
+    "args": [
+     [
+      "--url=file:///x/a%20b"
+     ],
+     [
+      "--url=file:///x/%C3%BC"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin --url=%u",
+   "file": "corpus/args-5.desktop",
+   "result": {
+    "args": [
+     [
+      "--url=http://h/p"
+     ],
+     [
+      "--url=file:///abs"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %f %u",
+   "file": "corpus/args-6.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%f\", \"%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %f %u",
+   "file": "corpus/args-6.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%f\", \"%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %f %u",
+   "file": "corpus/args-6.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%f\", \"%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %f %u",
+   "file": "corpus/args-6.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%f\", \"%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %F %f",
+   "file": "corpus/args-7.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%F\", \"%f\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %F %f",
+   "file": "corpus/args-7.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%F\", \"%f\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %F %f",
+   "file": "corpus/args-7.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%F\", \"%f\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %F %f",
+   "file": "corpus/args-7.desktop",
+   "result": {
+    "error": "Desktop entry has conflicting args: \"%F\", \"%f\""
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin x%F",
+   "file": "corpus/args-8.desktop",
+   "result": {
+    "error": "Encountered \"%F\" inside argument: \"x%F\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin x%F",
+   "file": "corpus/args-8.desktop",
+   "result": {
+    "error": "Encountered \"%F\" inside argument: \"x%F\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin x%F",
+   "file": "corpus/args-8.desktop",
+   "result": {
+    "error": "Encountered \"%F\" inside argument: \"x%F\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin x%F",
+   "file": "corpus/args-8.desktop",
+   "result": {
+    "error": "Encountered \"%F\" inside argument: \"x%F\""
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin x%U",
+   "file": "corpus/args-9.desktop",
+   "result": {
+    "error": "Encountered \"%U\" inside argument: \"x%U\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin x%U",
+   "file": "corpus/args-9.desktop",
+   "result": {
+    "error": "Encountered \"%U\" inside argument: \"x%U\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin x%U",
+   "file": "corpus/args-9.desktop",
+   "result": {
+    "error": "Encountered \"%U\" inside argument: \"x%U\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin x%U",
+   "file": "corpus/args-9.desktop",
+   "result": {
+    "error": "Encountered \"%U\" inside argument: \"x%U\""
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %%f",
+   "file": "corpus/args-10.desktop",
+   "result": {
+    "args": [
+     "%f"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %%f",
+   "file": "corpus/args-10.desktop",
+   "result": {
+    "error": "Entry \"args-10.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %%f",
+   "file": "corpus/args-10.desktop",
+   "result": {
+    "error": "Entry \"args-10.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %%f",
+   "file": "corpus/args-10.desktop",
+   "result": {
+    "error": "Entry \"args-10.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin a%f%u",
+   "file": "corpus/args-11.desktop",
+   "result": {
+    "error": "More than one % field in argument: \"a%f%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin a%f%u",
+   "file": "corpus/args-11.desktop",
+   "result": {
+    "error": "More than one % field in argument: \"a%f%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin a%f%u",
+   "file": "corpus/args-11.desktop",
+   "result": {
+    "error": "More than one % field in argument: \"a%f%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin a%f%u",
+   "file": "corpus/args-11.desktop",
+   "result": {
+    "error": "More than one % field in argument: \"a%f%u\""
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %f%u",
+   "file": "corpus/args-12.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %f%u",
+   "file": "corpus/args-12.desktop",
+   "result": {
+    "args": [
+     "a%u"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin %f%u",
+   "file": "corpus/args-12.desktop",
+   "result": {
+    "args": [
+     [
+      "/x/a b%u"
+     ],
+     [
+      "/x/\u00fc%u"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "deviation": "D-012",
+   "exec": "okbin %f%u",
+   "file": "corpus/args-12.desktop",
+   "result": {
+    "args": [
+     [
+      "http://h/p%u"
+     ],
+     [
+      "/abs%u"
+     ]
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %d %D --n=%n %v %m %k",
+   "file": "corpus/args-13.desktop",
+   "result": {
+    "args": [
+     "$ROOT/corpus/args-13.desktop"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %d %D --n=%n %v %m %k",
+   "file": "corpus/args-13.desktop",
+   "result": {
+    "error": "Entry \"args-13.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %d %D --n=%n %v %m %k",
+   "file": "corpus/args-13.desktop",
+   "result": {
+    "error": "Entry \"args-13.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %d %D --n=%n %v %m %k",
+   "file": "corpus/args-13.desktop",
+   "result": {
+    "error": "Entry \"args-13.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %c %i",
+   "file": "corpus/args-14.desktop",
+   "result": {
+    "args": [
+     "Args14"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %c %i",
+   "file": "corpus/args-14.desktop",
+   "result": {
+    "error": "Entry \"args-14.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %c %i",
+   "file": "corpus/args-14.desktop",
+   "result": {
+    "error": "Entry \"args-14.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %c %i",
+   "file": "corpus/args-14.desktop",
+   "result": {
+    "error": "Entry \"args-14.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %c %i|ic",
+   "file": "corpus/args-15.desktop",
+   "result": {
+    "args": [
+     "Args15",
+     "--icon",
+     "ic"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %c %i|ic",
+   "file": "corpus/args-15.desktop",
+   "result": {
+    "error": "Entry \"args-15.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %c %i|ic",
+   "file": "corpus/args-15.desktop",
+   "result": {
+    "error": "Entry \"args-15.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %c %i|ic",
+   "file": "corpus/args-15.desktop",
+   "result": {
+    "error": "Entry \"args-15.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin %x 100%",
+   "file": "corpus/args-16.desktop",
+   "result": {
+    "args": [
+     "%x",
+     "100%"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %x 100%",
+   "file": "corpus/args-16.desktop",
+   "result": {
+    "error": "Entry \"args-16.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %x 100%",
+   "file": "corpus/args-16.desktop",
+   "result": {
+    "error": "Entry \"args-16.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %x 100%",
+   "file": "corpus/args-16.desktop",
+   "result": {
+    "error": "Entry \"args-16.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [],
+   "exec": "okbin",
+   "file": "corpus/args-17.desktop",
+   "result": {
+    "args": [],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "a"
+   ],
+   "exec": "okbin",
+   "file": "corpus/args-17.desktop",
+   "result": {
+    "error": "Entry \"args-17.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin",
+   "file": "corpus/args-17.desktop",
+   "result": {
+    "error": "Entry \"args-17.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": null,
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin",
+   "file": "corpus/args-17.desktop",
+   "result": {
+    "error": "Entry \"args-17.desktop\" does not support arguments"
+   }
+  },
+  {
+   "action": "a",
+   "args": [],
+   "exec": "okbin %i|ic|a",
+   "file": "corpus/args-18.desktop",
+   "result": {
+    "args": [
+     "-a",
+     "--icon",
+     "ai"
+    ],
+    "cmd": "okbin"
+   }
+  },
+  {
+   "action": "a",
+   "args": [
+    "a"
+   ],
+   "exec": "okbin %i|ic|a",
+   "file": "corpus/args-18.desktop",
+   "result": {
+    "error": "Entry \"args-18.desktop\" action \"a\" does not support arguments"
+   }
+  },
+  {
+   "action": "a",
+   "args": [
+    "/x/a b",
+    "/x/\u00fc"
+   ],
+   "exec": "okbin %i|ic|a",
+   "file": "corpus/args-18.desktop",
+   "result": {
+    "error": "Entry \"args-18.desktop\" action \"a\" does not support arguments"
+   }
+  },
+  {
+   "action": "a",
+   "args": [
+    "http://h/p",
+    "/abs"
+   ],
+   "exec": "okbin %i|ic|a",
+   "file": "corpus/args-18.desktop",
+   "result": {
+    "error": "Entry \"args-18.desktop\" action \"a\" does not support arguments"
+   }
   }
  ],
  "langs": [
@@ -2191,6 +3427,816 @@
    }
   },
   {
+   "file": "corpus/args-0.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-0.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %f",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args0",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args0"
+       ],
+       [
+        "Exec",
+        "okbin %f"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-1.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-1.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %F",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args1",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args1"
+       ],
+       [
+        "Exec",
+        "okbin %F"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-2.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-2.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %u",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args2",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args2"
+       ],
+       [
+        "Exec",
+        "okbin %u"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-3.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-3.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %U",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args3",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args3"
+       ],
+       [
+        "Exec",
+        "okbin %U"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-4.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-4.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin --file=%f",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args4",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args4"
+       ],
+       [
+        "Exec",
+        "okbin --file=%f"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-5.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-5.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin --url=%u",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args5",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args5"
+       ],
+       [
+        "Exec",
+        "okbin --url=%u"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-6.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-6.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %f %u",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args6",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args6"
+       ],
+       [
+        "Exec",
+        "okbin %f %u"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-7.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-7.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %F %f",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args7",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args7"
+       ],
+       [
+        "Exec",
+        "okbin %F %f"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-8.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-8.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin x%F",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args8",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args8"
+       ],
+       [
+        "Exec",
+        "okbin x%F"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-9.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-9.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin x%U",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args9",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args9"
+       ],
+       [
+        "Exec",
+        "okbin x%U"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-10.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-10.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %%f",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args10",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args10"
+       ],
+       [
+        "Exec",
+        "okbin %%f"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-11.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-11.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin a%f%u",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args11",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args11"
+       ],
+       [
+        "Exec",
+        "okbin a%f%u"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-12.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-12.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %f%u",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args12",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args12"
+       ],
+       [
+        "Exec",
+        "okbin %f%u"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-13.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-13.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %d %D --n=%n %v %m %k",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args13",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args13"
+       ],
+       [
+        "Exec",
+        "okbin %d %D --n=%n %v %m %k"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-14.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-14.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %c %i",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args14",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args14"
+       ],
+       [
+        "Exec",
+        "okbin %c %i"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-15.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-15.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %c %i",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "ic",
+     "name": "Args15",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args15"
+       ],
+       [
+        "Exec",
+        "okbin %c %i"
+       ],
+       [
+        "Icon",
+        "ic"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-16.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-16.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %x 100%",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args16",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args16"
+       ],
+       [
+        "Exec",
+        "okbin %x 100%"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-17.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-17.desktop",
+    "get": {
+     "actions": [],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "",
+     "name": "Args17",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args17"
+       ],
+       [
+        "Exec",
+        "okbin"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "file": "corpus/args-18.desktop",
+   "langs": [],
+   "result": {
+    "default_group": "Desktop Entry",
+    "filename": "$ROOT/corpus/args-18.desktop",
+    "get": {
+     "actions": [
+      "a"
+     ],
+     "categories": [],
+     "comment": "",
+     "exec": "okbin %i",
+     "generic_name": "",
+     "hidden": false,
+     "icon": "ic",
+     "name": "Args18",
+     "not_show_in": [],
+     "only_show_in": [],
+     "path": "",
+     "terminal": false
+    },
+    "groups": [
+     [
+      "Desktop Entry",
+      [
+       [
+        "Type",
+        "Application"
+       ],
+       [
+        "Name",
+        "Args18"
+       ],
+       [
+        "Exec",
+        "okbin %i"
+       ],
+       [
+        "Icon",
+        "ic"
+       ],
+       [
+        "Actions",
+        "a;"
+       ]
+      ]
+     ],
+     [
+      "Desktop Action a",
+      [
+       [
+        "Name",
+        "Act"
+       ],
+       [
+        "Exec",
+        "okbin -a %i"
+       ],
+       [
+        "Icon",
+        "ai"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
    "file": "corpus/localized.desktop",
    "langs": [],
    "result": {
@@ -2782,6 +4828,94 @@
    }
   }
  ],
+ "path2url": [
+  [
+   "/abs/path",
+   "file:///abs/path"
+  ],
+  [
+   "/a b/\u00fc",
+   "file:///a%20b/%C3%BC"
+  ],
+  [
+   "/%41~x",
+   "file:///%2541~x"
+  ],
+  [
+   "rel.txt",
+   "file:///work/rel.txt",
+   "D-013"
+  ],
+  [
+   "~/x",
+   "file:///work/~/x",
+   "D-013"
+  ],
+  [
+   "http://x",
+   "http://x"
+  ],
+  [
+   "HTTP://X",
+   "HTTP://X"
+  ],
+  [
+   " http://x",
+   " http://x"
+  ],
+  [
+   "\thttp://x",
+   "\thttp://x"
+  ],
+  [
+   "\u0001http://x",
+   "\u0001http://x"
+  ],
+  [
+   "notes:1.txt",
+   "notes:1.txt"
+  ],
+  [
+   "1abc:x",
+   "file:///work/1abc%3Ax",
+   "D-013"
+  ],
+  [
+   "-a:b",
+   "file:///work/-a%3Ab",
+   "D-013"
+  ],
+  [
+   "a+b.c-d:x",
+   "a+b.c-d:x"
+  ],
+  [
+   "c:\\win",
+   "c:\\win"
+  ],
+  [
+   "file:///x",
+   "file:///x"
+  ],
+  [
+   "/?q#f",
+   "file:///%3Fq%23f"
+  ],
+  [
+   "/a;b",
+   "file:///a%3Bb"
+  ],
+  [
+   "http://[x",
+   "http://[x",
+   "D-016"
+  ],
+  [
+   "//[x",
+   "file:////%5Bx",
+   "D-016"
+  ]
+ ],
  "split_list": [
   [
    "",
@@ -2859,6 +4993,213 @@
    [
     "\\;"
    ]
+  ]
+ ],
+ "tokenize": [
+  [
+   "",
+   {
+    "ok": [
+     ""
+    ]
+   }
+  ],
+  [
+   "a",
+   {
+    "ok": [
+     "a"
+    ]
+   }
+  ],
+  [
+   "  a  b  ",
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  [
+   "a\tb",
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  [
+   "a\u00a0b",
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  [
+   "a\u001cb",
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  [
+   "\"a b\"",
+   {
+    "ok": [
+     "a b"
+    ]
+   }
+  ],
+  [
+   "\"a\"b\"c d\"",
+   {
+    "ok": [
+     "abc d"
+    ]
+   }
+  ],
+  [
+   "\"un",
+   {
+    "ok": [
+     "un"
+    ]
+   }
+  ],
+  [
+   "a \"\"",
+   {
+    "ok": [
+     "a",
+     ""
+    ]
+   }
+  ],
+  [
+   "\"\\$x\"",
+   {
+    "ok": [
+     "$x"
+    ]
+   }
+  ],
+  [
+   "\"\\\\\"",
+   {
+    "ok": [
+     "\\"
+    ]
+   }
+  ],
+  [
+   "\"a$\"",
+   {
+    "error": "Encountered unescaped '$' in Exec"
+   }
+  ],
+  [
+   "\"a`\"",
+   {
+    "error": "Encountered unescaped '`' in Exec"
+   }
+  ],
+  [
+   "a$",
+   {
+    "error": "Encountered unquoted '$' in Exec"
+   }
+  ],
+  [
+   "a'b",
+   {
+    "error": "Encountered unquoted \"'\" in Exec"
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "error": "Encountered unquoted '\\\\' in Exec"
+   }
+  ],
+  [
+   "a>b",
+   {
+    "error": "Encountered unquoted '>' in Exec"
+   }
+  ],
+  [
+   "a<b",
+   {
+    "error": "Encountered unquoted '<' in Exec"
+   }
+  ],
+  [
+   "~",
+   {
+    "error": "Encountered unquoted '~' in Exec"
+   }
+  ],
+  [
+   "a|b",
+   {
+    "error": "Encountered unquoted '|' in Exec"
+   }
+  ],
+  [
+   "a&b",
+   {
+    "error": "Encountered unquoted '&' in Exec"
+   }
+  ],
+  [
+   "a;b",
+   {
+    "error": "Encountered unquoted ';' in Exec"
+   }
+  ],
+  [
+   "a*b",
+   {
+    "error": "Encountered unquoted '*' in Exec"
+   }
+  ],
+  [
+   "a?b",
+   {
+    "error": "Encountered unquoted '?' in Exec"
+   }
+  ],
+  [
+   "#a",
+   {
+    "error": "Encountered unquoted '#' in Exec"
+   }
+  ],
+  [
+   "(a)",
+   {
+    "error": "Encountered unquoted '(' in Exec"
+   }
+  ],
+  [
+   "a`b",
+   {
+    "error": "Encountered unquoted '`' in Exec"
+   }
+  ],
+  [
+   "\"x\\y\"",
+   {
+    "ok": [
+     "xy"
+    ]
+   }
   ]
  ],
  "validate": [
@@ -3037,6 +5378,82 @@
     "Key 'Name' is missing"
    ],
    "file": "corpus/broken.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-0.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-1.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-2.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-3.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-4.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-5.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-6.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-7.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-8.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-9.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-10.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-11.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-12.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-13.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-14.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-15.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-16.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-17.desktop"
+  },
+  {
+   "errors": [],
+   "file": "corpus/args-18.desktop"
   }
  ]
 }

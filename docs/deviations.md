@@ -78,3 +78,38 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** `FilePattern` is never an error.
 - **Why:** there is no Python regex engine to check against, and the key is deprecated.
 - **Test:** `entry::validator::tests::validate_fixtures_match` (case `keys.desktop`, tagged `D-011` in `tests/parity/fixtures/entries.json`).
+
+## D-012: embedded `%f`/`%u` with several arguments runs one instance per argument
+
+- **Python:** with 2+ arguments, a field inside a longer argument (`--file=%f`) is passed literally, once.
+- **Rust:** one instance per argument, with the field replaced (`%u` through `path2url`).
+- **Why:** that's what `%f`/`%u` mean; the literal `%f` reaches the app.
+- **Test:** `entry::exec::tests::gen_args_fixtures_match` (cases tagged `D-012`).
+
+## D-013: relative paths become absolute `file://` URLs
+
+- **Python:** `path2url("rel.txt")` gives `file://rel.txt`, which names host `rel.txt`.
+- **Rust:** the path is joined to the current directory first: `file:///cwd/rel.txt`.
+- **Why:** the Python URL is broken for every app.
+- **Test:** `entry::exec::tests::path2url_fixtures_match`, `gen_args_fixtures_match` (cases tagged `D-013`).
+
+## D-014: action lookup keeps a `[KDE Desktop Entry]` default group
+
+- **Python:** `entry_action_keys` resets the default group to `Desktop Entry`, so afterwards a `[KDE Desktop Entry]` file reads as empty and `app` fails with `does not have action`.
+- **Rust:** the entry is never mutated.
+- **Why:** the reset is a bug that breaks valid KDE-style entries.
+- **Test:** `entry::exec::tests::action_keys_fixtures_match` (cases tagged `D-014`).
+
+## D-015: non-UTF-8 arguments
+
+- **Python:** non-UTF-8 arguments raise `UnicodeEncodeError` in `quote()` or when printed.
+- **Rust:** bytes are percent-encoded in URLs and passed unchanged for `%f`/`%F`; messages show them lossily.
+- **Why:** arguments are `OsString`s; file names need not be UTF-8.
+- **Tests:** `entry::exec::tests::path2url_percent_encodes_non_utf8_d015`, `gen_args_keeps_non_utf8_file_arg_d015`.
+
+## D-016: `path2url` doesn't validate the netloc
+
+- **Python:** `urlparse` raises `Invalid IPv6 URL` for arguments like `http://[x` and `app` aborts.
+- **Rust:** an argument with a scheme is passed on as is; one without becomes a `file://` URL (`//[x` gives `file:////%5Bx`).
+- **Why:** uwsm only needs the scheme; validating the URL is the app's job.
+- **Test:** `entry::exec::tests::path2url_fixtures_match` (cases tagged `D-016`).
