@@ -1,6 +1,7 @@
 //! uwsm library
 
 pub mod cli;
+pub mod cmd;
 pub mod comp;
 pub mod config;
 pub mod dbus;

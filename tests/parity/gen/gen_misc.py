@@ -48,6 +48,21 @@ def relpaths():
         os.chdir(old)
 
 
+FLOATS = ["0.2", " 1.5 ", "1_0", "1__0", "_1", "inf", "-Infinity", "NaN", "1e3", "", "abc", "0x10"]
+
+
+def py_float(s):
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if v != v:
+        return "nan"
+    if v in (float("inf"), float("-inf")):
+        return "inf" if v > 0 else "-inf"
+    return v
+
+
 def safe(f, *a, **k):
     try:
         return f(*a, **k)
@@ -73,6 +88,7 @@ def main():
             "normpath": [[p, os.path.normpath(p)] for p in NORMPATHS],
             "expanduser": [expanduser(p, h) for p, h in EXPANDS],
             "relpath": relpaths(),
+            "float": [[s, py_float(s)] for s in FLOATS],
         }
     write_fixture("misc", data)
 

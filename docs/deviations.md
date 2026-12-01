@@ -176,3 +176,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** prints the intended warning with the unit names and goes on with the first unit.
 - **Why:** the warning was the intent.
 - **Test:** `units::tests::bus_fixtures_match` (case `active_wm_two`, tagged `D-025`).
+
+## D-026: logind session lookup matches the login UID
+
+- **Python:** compares each session's user name with `os.getlogin()`.
+- **Rust:** reads `/proc/self/loginuid` and compares the session's UID.
+- **Why:** resolving a user name needs NSS (a new dependency or `unsafe`). Same result unless two user names share a UID.
+- **Test:** `cmd::login::tests::session_by_vt_fixtures_match_d026`.

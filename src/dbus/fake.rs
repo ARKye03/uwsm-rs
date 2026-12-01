@@ -1,13 +1,14 @@
 //! Scripted `SystemdManager` for tests (plan 5 reuses it).
 
 use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 use std::time::Duration;
 
 use serde_json::{Value, json};
 use zbus::zvariant::{OwnedValue, Str};
 
-use super::{DbusError, Job, SystemdManager, UnitStatus};
+use super::{DbusError, Job, SessionEx, SystemdManager, UnitStatus};
+use crate::cmd::login::Logind;
 use crate::env::Env;
 
 #[derive(Default)]
@@ -18,6 +19,38 @@ pub(crate) struct FakeBus {
     pub(crate) dbus_unit_id: String,
     pub(crate) stop_job: String,
     pub(crate) calls: RefCell<Vec<Value>>,
+    pub(crate) vars_seq: RefCell<VecDeque<Env>>,
+    pub(crate) unit_props: BTreeMap<(String, String), OwnedValue>,
+    pub(crate) sessions: Vec<SessionEx>,
+    pub(crate) session_props: BTreeMap<(String, String), OwnedValue>,
+}
+
+fn no_such_property() -> DbusError {
+    DbusError::Zbus(zbus::Error::Failure("no such property".into()))
+}
+
+pub(crate) fn job_with_path(unit: &str, job_type: &str, path: &str) -> Job {
+    Job {
+        path: path.to_owned(),
+        ..job(unit, job_type)
+    }
+}
+
+impl Logind for FakeBus {
+    fn list_login_sessions_ex(&self) -> Result<Vec<SessionEx>, DbusError> {
+        Ok(self.sessions.clone())
+    }
+    fn get_session_property(
+        &self,
+        session_id: &str,
+        property: &str,
+    ) -> Result<OwnedValue, DbusError> {
+        self.session_props
+            .get(&(session_id.to_owned(), property.to_owned()))
+            .map(OwnedValue::try_clone)
+            .transpose()?
+            .ok_or_else(no_such_property)
+    }
 }
 
 pub(crate) fn unit(name: &str, description: &str, active_state: &str) -> UnitStatus {
@@ -75,6 +108,9 @@ impl SystemdManager for FakeBus {
     }
     fn get_systemd_vars(&self) -> Result<Env, DbusError> {
         self.record(json!(["get_systemd_vars"]));
+        if !self.vars_seq.borrow().is_empty() {
+            return Ok(pop(&self.vars_seq));
+        }
         Ok(self.systemd_vars.clone())
     }
     fn set_systemd_vars(&self, vars: &Env) -> Result<(), DbusError> {
@@ -103,7 +139,14 @@ impl SystemdManager for FakeBus {
             property,
             skip_generic
         ]));
-        Ok(OwnedValue::from(Str::from(self.dbus_unit_id.clone())))
+        if unit_id == "dbus.service" && property == "Id" {
+            return Ok(OwnedValue::from(Str::from(self.dbus_unit_id.clone())));
+        }
+        self.unit_props
+            .get(&(unit_id.to_owned(), property.to_owned()))
+            .map(OwnedValue::try_clone)
+            .transpose()?
+            .ok_or_else(no_such_property)
     }
     fn sleep(&self, duration: Duration) {
         self.record(json!(["sleep", duration.as_secs_f64()]));

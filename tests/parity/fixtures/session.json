@@ -1,0 +1,219 @@
+{
+ "fg_vt": [
+  [
+   "tty1\n",
+   1,
+   ""
+  ],
+  [
+   "tty12",
+   12,
+   ""
+  ],
+  [
+   " tty3 ",
+   3,
+   ""
+  ],
+  [
+   "ttyS0",
+   null,
+   "Reading \"/sys/class/tty/tty0/active\" returned \"ttyS0\", could not extract number!\n"
+  ],
+  [
+   "pts/1",
+   null,
+   "Reading \"/sys/class/tty/tty0/active\" returned \"pts/1\", expected \"tty[0-9]\"!\n"
+  ],
+  [
+   "",
+   null,
+   "Reading \"/sys/class/tty/tty0/active\" returned \"\", expected \"tty[0-9]\"!\n"
+  ],
+  [
+   "tty",
+   null,
+   "Reading \"/sys/class/tty/tty0/active\" returned \"tty\", could not extract number!\n"
+  ],
+  [
+   {
+    "error": "ENOENT"
+   },
+   null,
+   "[Errno 2] No such file or directory: '/sys/class/tty/tty0/active'\n"
+  ]
+ ],
+ "session_by_vt": [
+  {
+   "login": "u",
+   "props": [
+    [
+     "c1",
+     "VTNr",
+     1
+    ],
+    [
+     "c2",
+     "VTNr",
+     2
+    ]
+   ],
+   "result": [
+    "c2",
+    "seat0"
+   ],
+   "sessions": [
+    [
+     "c1",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ],
+    [
+     "c2",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ]
+   ],
+   "stderr": "",
+   "vtnr": 2
+  },
+  {
+   "login": "u",
+   "props": [
+    [
+     "g1",
+     "VTNr",
+     1
+    ],
+    [
+     "c2",
+     "VTNr",
+     1
+    ]
+   ],
+   "result": [
+    "c2",
+    "seat0"
+   ],
+   "sessions": [
+    [
+     "g1",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "greeter",
+     "tty1"
+    ],
+    [
+     "c2",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ]
+   ],
+   "stderr": "",
+   "vtnr": 1
+  },
+  {
+   "login": "u",
+   "props": [
+    [
+     "o1",
+     "VTNr",
+     1
+    ],
+    [
+     "c2",
+     "VTNr",
+     1
+    ]
+   ],
+   "result": [
+    "c2",
+    "seat0"
+   ],
+   "sessions": [
+    [
+     "o1",
+     1001,
+     "other",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ],
+    [
+     "c2",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ]
+   ],
+   "stderr": "",
+   "vtnr": 1
+  },
+  {
+   "login": "u",
+   "props": [
+    [
+     "c1",
+     "VTNr",
+     1
+    ]
+   ],
+   "result": null,
+   "sessions": [
+    [
+     "c1",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ]
+   ],
+   "stderr": "",
+   "vtnr": 3
+  },
+  {
+   "login": null,
+   "props": [
+    [
+     "c1",
+     "VTNr",
+     1
+    ]
+   ],
+   "result": null,
+   "sessions": [
+    [
+     "c1",
+     1000,
+     "u",
+     "seat0",
+     1,
+     "user",
+     "tty1"
+    ]
+   ],
+   "stderr": "[Errno 6] No such device or address\nCould not determine login name\n",
+   "vtnr": 1
+  }
+ ]
+}

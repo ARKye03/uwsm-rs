@@ -314,4 +314,26 @@ mod tests {
             "/usr/bin/uwsm aux exec -- %I ''"
         );
     }
+    #[test]
+    fn float_fixtures_match() {
+        for row in fixture()["float"].as_array().unwrap() {
+            let got = py_float(s(&row[0]));
+            match &row[1] {
+                serde_json::Value::Null => assert_eq!(got, None, "{row}"),
+                serde_json::Value::String(t) if t == "nan" => {
+                    assert!(got.unwrap().is_nan(), "{row}");
+                }
+                serde_json::Value::String(t) => assert_eq!(
+                    got,
+                    Some(if t == "inf" {
+                        f64::INFINITY
+                    } else {
+                        f64::NEG_INFINITY
+                    }),
+                    "{row}"
+                ),
+                n => assert_eq!(got, n.as_f64(), "{row}"),
+            }
+        }
+    }
 }
