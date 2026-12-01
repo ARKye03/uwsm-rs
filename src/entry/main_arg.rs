@@ -62,7 +62,7 @@ impl MainArg {
             return Ok(out);
         }
         // non-UTF-8 IDs are read lossily (D-015)
-        let mut id = match split {
+        let raw: Vec<u8> = match split {
             Some(i) => {
                 let action = String::from_utf8_lossy(&b[i + marker.len()..]).into_owned();
                 if !action.is_empty() {
@@ -71,14 +71,21 @@ impl MainArg {
                     }
                     out.entry_action = Some(action);
                 }
-                format!("{}.desktop", String::from_utf8_lossy(&b[..i]))
+                [&b[..i], b".desktop"].concat()
             }
-            None => arg.to_string_lossy().into_owned(),
+            None => b.to_vec(),
         };
-        if id.contains('/') {
-            let path = py_normpath(&py_expanduser(OsStr::new(&id), &ctx.home));
-            let base = id.rsplit('/').next().unwrap_or_default().len();
-            id.drain(..id.len() - base);
+        // the path keeps its bytes, only the ID is lossy (D-015)
+        let raw = OsStr::from_bytes(&raw);
+        let mut id = raw.to_string_lossy().into_owned();
+        if raw.as_bytes().contains(&b'/') {
+            let path = py_normpath(&py_expanduser(raw, &ctx.home));
+            let base = raw
+                .as_bytes()
+                .rsplit(|&c| c == b'/')
+                .next()
+                .unwrap_or_default();
+            id = String::from_utf8_lossy(base).into_owned();
             for dir in ctx.dirs.load_data_paths("applications") {
                 let rel = py_relpath(&path, dir.as_os_str(), &ctx.cwd);
                 if !rel.as_bytes().starts_with(b"../") {
@@ -220,5 +227,19 @@ pub(crate) mod tests {
                 .collect();
             assert_eq!(notes, want, "{case}");
         }
+    }
+    #[test]
+    fn non_utf8_dir_in_entry_path_is_kept_d015() {
+        use std::os::unix::ffi::OsStrExt;
+        let dir = tempfile::tempdir().unwrap();
+        let sub = dir.path().join(OsStr::from_bytes(b"caf\xe9"));
+        std::fs::create_dir_all(&sub).unwrap();
+        let path = sub.join("foo.desktop");
+        std::fs::write(&path, "").unwrap();
+        let ctx = ctx_for(dir.path(), &[]);
+        let m = MainArg::parse(&ctx, Some(path.as_os_str())).unwrap();
+        assert_eq!(m.path.as_deref(), Some(path.as_path()));
+        assert_eq!(m.entry_id.as_deref(), Some("foo.desktop"));
+        m.check_path(&ctx).unwrap();
     }
 }

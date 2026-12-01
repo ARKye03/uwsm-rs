@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, HashSet};
 use std::ffi::OsStr;
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
@@ -41,8 +42,21 @@ pub(crate) fn mtime(path: &Path) -> Option<f64> {
 type Visit<'a> = dyn FnMut(&Path, &OsStr) -> Result<bool, EntryError> + 'a;
 
 /// `os.walk(dir, followlinks=True)`: files of a dir in read order, then its subdirs.
+/// Unlike Python, a symlink back to an ancestor is not followed (D-021).
 /// Returns true when `visit` asked to stop.
-fn walk(dir: &Path, visit: &mut Visit<'_>) -> Result<bool, EntryError> {
+fn walk(
+    dir: &Path,
+    ancestors: &mut Vec<(u64, u64)>,
+    visit: &mut Visit<'_>,
+) -> Result<bool, EntryError> {
+    // a dir already being walked further up is a symlink loop: skip it (D-021)
+    let Ok(meta) = fs::metadata(dir) else {
+        return Ok(false);
+    };
+    let id = (meta.dev(), meta.ino());
+    if ancestors.contains(&id) {
+        return Ok(false);
+    }
     let Ok(rd) = fs::read_dir(dir) else {
         return Ok(false);
     };
@@ -60,11 +74,14 @@ fn walk(dir: &Path, visit: &mut Visit<'_>) -> Result<bool, EntryError> {
             return Ok(true);
         }
     }
+    ancestors.push(id);
     for d in subdirs {
-        if walk(&d, visit)? {
+        if walk(&d, ancestors, visit)? {
+            ancestors.pop();
             return Ok(true);
         }
     }
+    ancestors.pop();
     Ok(false)
 }
 
@@ -84,7 +101,7 @@ pub fn find_entries<T>(
     output::debug(format_args!("searching entries in {subpath}"));
     for data_dir in ctx.dirs.load_data_paths(subpath) {
         let mut ret = None;
-        walk(&data_dir, &mut |dirpath, name| {
+        walk(&data_dir, &mut Vec::new(), &mut |dirpath, name| {
             if !name.as_bytes().ends_with(b".desktop") {
                 return Ok(false);
             }
@@ -286,5 +303,28 @@ mod tests {
         })
         .unwrap();
         assert_eq!(ids, ["ok.desktop"]);
+    }
+    #[test]
+    fn branching_symlink_loops_end_d021() {
+        let dir = tempfile::tempdir().unwrap();
+        let apps = dir.path().join("share/applications");
+        fs::create_dir_all(&apps).unwrap();
+        fs::write(apps.join("a.desktop"), "").unwrap();
+        std::os::unix::fs::symlink(".", apps.join("x")).unwrap();
+        std::os::unix::fs::symlink("..", apps.join("y")).unwrap();
+        let share = dir.path().join("share");
+        let ctx = Context::from_env(
+            |k| match k {
+                "XDG_DATA_HOME" => Some(share.clone().into_os_string()),
+                "XDG_DATA_DIRS" => Some(OsString::from("/nonexistent")),
+                _ => None,
+            },
+            dir.path().to_owned(),
+        );
+        let ids = find_entries(&ctx, "applications", None, &[], |id, _| {
+            Ok(ParserAction::Append(id.to_owned()))
+        })
+        .unwrap();
+        assert_eq!(ids, ["a.desktop"]);
     }
 }

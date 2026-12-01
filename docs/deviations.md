@@ -141,3 +141,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** an entry whose mtime can't be read is not cached and not rejected; the search goes on.
 - **Why:** one dangling symlink in a data dir shouldn't make every terminal launch fail.
 - **Test:** `entry::terminal::tests::terminal_fixtures_match` (case `broken-link`, tagged `D-020`).
+
+## D-021: symlink loops in data dirs are not walked again
+
+- **Python:** `os.walk(followlinks=True)` follows a symlink back to an ancestor until the kernel's `ELOOP` limit, listing junk IDs like `loop-loop-a.desktop`; two such links make the walk effectively never end.
+- **Rust:** a directory that is already being walked higher up (same device and inode) is skipped.
+- **Why:** a stray `-> .` or `-> ..` link in `applications` must not hang `select`, `app` or the terminal search.
+- **Tests:** `entry::find::tests::find_fixtures_match` (case `loop`, tagged `D-021`), `branching_symlink_loops_end_d021`.

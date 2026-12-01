@@ -368,6 +368,10 @@ def gen_find(m):
             build_tree(root, case["tree"])
             res = run_find(m, root, case)
         row = {"name": case["name"], "env": FIND_ENV, "tree": case["tree"], **res}
+        if case["name"] == "loop":
+            # D-021: a symlink back to an ancestor dir is not walked again
+            row["list"] = [r for r in row["list"] if "/loop/" not in r[1]]
+            row["deviation"] = "D-021"
         if case["name"] == "badexec":
             tree = [dict(e, content=app_text("Bad", "Hidden=true\n", "sway a|b")) if e["path"].endswith("bad.desktop")
                     else e for e in case["tree"]]
