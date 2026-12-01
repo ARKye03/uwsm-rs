@@ -1,6 +1,7 @@
 //! Command implementations and their shared seams.
 
 pub mod cleanup_env;
+pub mod exec;
 pub mod login;
 pub mod prepare_env;
 #[cfg(test)]
@@ -162,9 +163,8 @@ impl Host for RealHost {
             rustix::process::Signal::TERM,
         )?)
     }
-    fn spawn_autoready(&self, _spec: &Autoready) -> std::io::Result<()> {
-        // shortcut: wired in plan 5 Task 5 (aux exec), unused before it.
-        Err(std::io::Error::other("autoready is not available"))
+    fn spawn_autoready(&self, spec: &Autoready) -> std::io::Result<()> {
+        exec::spawn_intermediate(spec)
     }
 }
 

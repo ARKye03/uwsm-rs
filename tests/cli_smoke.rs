@@ -119,3 +119,18 @@ fn closed_output_streams_do_not_panic() {
     }
     assert_eq!(cmd.output().unwrap().status.code(), Some(1));
 }
+
+#[test]
+#[ignore = "needs live session"]
+fn live_stage_round_trip() {
+    let out = Command::new(env!("CARGO_BIN_EXE_uwsm"))
+        .env("__UWSM_AUTOREADY", "leaf")
+        .env("__UWSM_AUTOREADY_ID", "bogus")
+        .env("__UWSM_AUTOREADY_ID_UNIT_STRING", "bogus")
+        .env("UWSM_WAIT_VARNAMES_TIMEOUT", "1")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(1));
+    assert!(text(&out.stdout).contains("Autoready failed:"), "{out:?}");
+}

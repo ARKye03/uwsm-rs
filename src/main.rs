@@ -49,7 +49,8 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
                     meta,
                 } => cmd::prepare_env::run(wm_id, wm_cmdline, meta),
                 AuxCommand::CleanupEnv => cmd::cleanup_env::run(),
-                _ => not_ported(command),
+                AuxCommand::Exec { wm_id, wm_cmdline } => cmd::exec::run(wm_id, wm_cmdline),
+                AuxCommand::AppDaemon => not_ported(command),
             }
         }
         _ => not_ported(command),
@@ -58,6 +59,9 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
 
 fn main() -> ExitCode {
     uwsm::dbus::register_notifier();
+    if let Some(s) = std::env::var_os(cmd::exec::STAGE_VAR) {
+        return ExitCode::from(cmd::exec::run_stage(&s));
+    }
     if let Some(w) = output::debug_warning() {
         output::warning(w);
     }

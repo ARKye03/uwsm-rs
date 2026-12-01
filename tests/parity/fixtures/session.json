@@ -531,6 +531,909 @@
    "path": "usr/share/wayland-sessions/uwsm-hardcode.desktop"
   }
  ],
+ "exec": [
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "--",
+    "sway",
+    "sway",
+    "-d"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": {
+    "argv": [
+     "sway",
+     "-d"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    99
+   ],
+   "name": "parent",
+   "notify": [],
+   "proc": [
+    [
+     "spawn_autoready",
+     {
+      "env_pre": {
+       "A": "1"
+      },
+      "id": "sway",
+      "id_unit_string": "sway",
+      "mainpid": 4242
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "systemd_vars": {
+      "A": "1"
+     },
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Starting: sway -d...\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "hypr.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": {
+    "argv": [
+     "Hyprland"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    99
+   ],
+   "name": "parent_entry",
+   "notify": [],
+   "proc": [
+    [
+     "spawn_autoready",
+     {
+      "env_pre": {
+       "A": "1"
+      },
+      "id": "hypr.desktop",
+      "id_unit_string": "hypr.desktop",
+      "mainpid": 4242
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "systemd_vars": {
+      "A": "1"
+     }
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Starting: Hyprland...\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "nobin"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "fork": [
+    99
+   ],
+   "name": "parent_resolve_error",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {}
+   },
+   "sleeps": [],
+   "stderr": "\"nobin\" not found or is not executable!\n",
+   "stdout": "",
+   "tree": []
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "READY=1",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_activating",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ],
+     "vars_seq": [
+      {
+       "A": "1"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.5,
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "Expecting variables to appear in activation environment:\n  WAYLAND_DISPLAY\nAll expected variables appeared in activation environment.\nExporting variables to systemd user manager:\n  WAYLAND_DISPLAY (already set)\nAutoready: Declaring unit for sway ready and restricting notification access.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "NotifyAccess",
+      true
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_active_all",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      []
+     ],
+     "vars_seq": [
+      {
+       "A": "1"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.5,
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "Expecting variables to appear in activation environment:\n  WAYLAND_DISPLAY\nAll expected variables appeared in activation environment.\nExporting variables to systemd user manager:\n  WAYLAND_DISPLAY (already set)\nAutoready: Unit for sway is already active, restricting notification access.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "NotifyAccess",
+      true
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_active_restricted",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "exec"
+      ]
+     ],
+     "units": [
+      []
+     ],
+     "vars_seq": [
+      {
+       "A": "1"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.5,
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "Expecting variables to appear in activation environment:\n  WAYLAND_DISPLAY\nAll expected variables appeared in activation environment.\nExporting variables to systemd user manager:\n  WAYLAND_DISPLAY (already set)\nAutoready: Unit for sway is already active, notification access is restricted.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_timeout",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       1000000
+      ]
+     ],
+     "units": [
+      []
+     ],
+     "vars_seq": []
+    }
+   },
+   "sleeps": [
+    0.5,
+    0.5,
+    3.0
+   ],
+   "stderr": "",
+   "stdout": "Expecting variables to appear in activation environment:\n  WAYLAND_DISPLAY\nStill waiting for variables in activation environment, nearing timeout:\n  WAYLAND_DISPLAY\nAutoready failed: Timed out waiting for variables in activation environment:\n  WAYLAND_DISPLAY\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "env_pre": {
+    "A": "1",
+    "WAYLAND_DISPLAY": "w"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "READY=1",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_no_delta",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ],
+     "vars_seq": [
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "All expected variables appeared in activation environment:\n  WAYLAND_DISPLAY\nAutoready: Declaring unit for sway ready and restricting notification access.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "UWSM_WAIT_VARNAMES_SETTLETIME": "x"
+   },
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "READY=1",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {},
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_bad_settle",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ],
+     "vars_seq": [
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "All expected variables appeared in activation environment:\n  WAYLAND_DISPLAY\nAutoready: \"UWSM_WAIT_VARNAMES_SETTLETIME\" contains invalid value \"x\", using \"0.2\"\nExporting variables to systemd user manager:\n  WAYLAND_DISPLAY (already set)\nAutoready: Declaring unit for sway ready and restricting notification access.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "exec",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_unit_property",
+      "wayland-wm@sway.service",
+      "TimeoutStartUSec",
+      true
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "list_units_by_patterns",
+      [
+       "activating"
+      ],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "UWSM_WAIT_VARNAMES": "FOO"
+   },
+   "env_pre": {
+    "A": "1"
+   },
+   "exec": {
+    "argv": [
+     "systemd-notify",
+     "READY=1",
+     "NOTIFYACCESS=exec"
+    ]
+   },
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\n"
+   },
+   "fork": [
+    0,
+    0
+   ],
+   "leaf": true,
+   "name": "leaf_extra_vars",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "unit_props": [
+      [
+       "wayland-wm@sway.service",
+       "TimeoutStartUSec",
+       30000000
+      ],
+      [
+       "wayland-wm@sway.service",
+       "NotifyAccess",
+       "all"
+      ]
+     ],
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "x",
+        "activating"
+       ]
+      ]
+     ],
+     "vars_seq": [
+      {
+       "A": "1",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "FOO": "f",
+       "WAYLAND_DISPLAY": "w"
+      },
+      {
+       "A": "1",
+       "FOO": "f",
+       "WAYLAND_DISPLAY": "w"
+      }
+     ]
+    }
+   },
+   "sleeps": [
+    0.5,
+    0.2
+   ],
+   "stderr": "",
+   "stdout": "Expected variables appeared in activation environment:\n  WAYLAND_DISPLAY\nStill expecting:\n  FOO\nAll expected variables appeared in activation environment.\nExporting variables to systemd user manager:\n  FOO (already set)\n  WAYLAND_DISPLAY (already set)\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\nAutoready: Declaring unit for sway ready and restricting notification access.\n",
+   "tree": [
+    {
+     "kind": "dir",
+     "path": "run/uwsm"
+    }
+   ]
+  }
+ ],
  "fg_vt": [
   [
    "tty1\n",

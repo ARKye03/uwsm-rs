@@ -403,7 +403,16 @@ def run_main(m, case):
         patch(m.subprocess, "run", fake_run)
         patch(m.os, "execlp", fake_execlp)
         patch(m.os, "dup2", lambda a, b: dup2.append([a, b]))
-        patch(m.os, "fork", lambda: forks.pop(0))
+        def fake_fork():
+            pid = forks.pop(0)
+            if pid and case.get("record_spawn"):
+                vars0 = buses["session"].systemd_vars
+                proc.append(["spawn_autoready", {"mainpid": 4242, "id": m.CompGlobals.id,
+                                                 "id_unit_string": m.CompGlobals.id_unit_string,
+                                                 "env_pre": m.filter_varnames(dict(vars0))}])
+            return pid
+
+        patch(m.os, "fork", fake_fork)
         patch(m.os, "waitpid", lambda *a: (0, 0))
         patch(m.os, "kill", lambda pid, sig: proc.append(["kill", pid, sig.name]))
         patch(m.os, "getpid", lambda: 4242)
@@ -573,12 +582,59 @@ def gen_cleanup(m):
     return [run_main(m, c) for c in CLEANUP_CASES]
 
 
+
+EXEC_PROPS = [["wayland-wm@sway.service", "TimeoutStartUSec", 30000000], ["wayland-wm@sway.service", "NotifyAccess", "all"]]
+W = {"A": "1", "WAYLAND_DISPLAY": "w"}
+ACTIVATING = [[["wayland-wm@sway.service", "x", "activating"]]]
+RUN_DIR = [{"path": "run/uwsm", "kind": "dir"}]
+
+
+def leaf(name, seq, units=None, props=EXEC_PROPS, **kw):
+    return dict({"name": name, "args": ["sway"], "fork": [0, 0], "leaf": True, "tree": RUN_DIR,
+                 "script": {"session": {"vars_seq": seq, "units": units or [[]], "unit_props": props}}}, **kw)
+
+
+EXEC_CASES = [
+    {"name": "parent", "args": ["--", "sway", "sway", "-d"], "fork": [99], "record_spawn": True,
+     "script": {"session": {"systemd_vars": {"A": "1"}, "unit_props": EXEC_PROPS}}},
+    {"name": "parent_entry", "args": ["hypr.desktop"], "fork": [99], "record_spawn": True,
+     "script": {"session": {"systemd_vars": {"A": "1"}}}},
+    {"name": "parent_resolve_error", "args": ["nobin"], "fork": [99], "script": {"session": {}}},
+    leaf("leaf_activating", [{"A": "1"}, {"A": "1"}, W, W], units=ACTIVATING),
+    leaf("leaf_active_all", [{"A": "1"}, {"A": "1"}, W, W]),
+    leaf("leaf_active_restricted", [{"A": "1"}, {"A": "1"}, W, W],
+         props=[EXEC_PROPS[0], ["wayland-wm@sway.service", "NotifyAccess", "exec"]]),
+    leaf("leaf_timeout", [{"A": "1"}], props=[["wayland-wm@sway.service", "TimeoutStartUSec", 1000000]]),
+    leaf("leaf_no_delta", [W, W, W], units=ACTIVATING),
+    leaf("leaf_bad_settle", [{"A": "1"}, W, W], units=ACTIVATING, env={"UWSM_WAIT_VARNAMES_SETTLETIME": "x"}),
+    leaf("leaf_extra_vars", [{"A": "1"}, W, dict(W, FOO="f"), dict(W, FOO="f")], units=ACTIVATING,
+         env={"UWSM_WAIT_VARNAMES": "FOO"}),
+]
+
+
+def gen_exec(m):
+    out = []
+    for case in EXEC_CASES:
+        rec = run_main(m, dict(case, argv=["aux", "exec", *case["args"]]))
+        if case.get("leaf"):
+            seq = case["script"]["session"]["vars_seq"]
+            rec["leaf"] = True
+            rec["env_pre"] = {k: v for k, v in seq[0].items()}
+            rec["script"] = {"session": dict(case["script"]["session"], vars_seq=seq[1:])}
+            lines = rec["stdout"].split("\n")
+            rec["stdout"] = "\n".join(lines[1:])
+            rec["calls"]["session"] = rec["calls"]["session"][1:]
+        out.append(rec)
+    return out
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         data = {"fg_vt": gen_fg_vt(m), "session_by_vt": gen_session_by_vt(m), "corpus": CORPUS,
                 "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m),
-                "prepare": gen_prepare(m), "cleanup": gen_cleanup(m)}
+                "prepare": gen_prepare(m), "cleanup": gen_cleanup(m),
+                "exec": gen_exec(m)}
     write_fixture("session", data)
 
 
