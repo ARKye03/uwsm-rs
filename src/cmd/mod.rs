@@ -1,6 +1,8 @@
 //! Command implementations and their shared seams.
 
+pub mod cleanup_env;
 pub mod login;
+pub mod prepare_env;
 #[cfg(test)]
 pub(crate) mod testutil;
 pub mod waitenv;

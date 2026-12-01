@@ -43,6 +43,12 @@ fn dispatch(command: &Command) -> anyhow::Result<u8> {
             match aux {
                 AuxCommand::Waitpid { pid } => cmd::waitpid::run(*pid),
                 AuxCommand::Waitenv { env_names } => cmd::waitenv::run(env_names),
+                AuxCommand::PrepareEnv {
+                    wm_id,
+                    wm_cmdline,
+                    meta,
+                } => cmd::prepare_env::run(wm_id, wm_cmdline, meta),
+                AuxCommand::CleanupEnv => cmd::cleanup_env::run(),
                 _ => not_ported(command),
             }
         }

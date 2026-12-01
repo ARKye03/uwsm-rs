@@ -318,8 +318,8 @@ impl MainCase {
         if let Some(sh) = case.get("shell") {
             host.shell = ProcOutput {
                 status: i32::try_from(sh[0].as_i64().unwrap()).unwrap(),
-                stdout: sub(sh[1].as_str().unwrap()).into_bytes(),
-                stderr: sub(sh[2].as_str().unwrap()).into_bytes(),
+                stdout: sh[1].as_str().unwrap().as_bytes().to_vec(),
+                stderr: sh[2].as_str().unwrap().as_bytes().to_vec(),
             };
         }
         host.run_checked_rc = case

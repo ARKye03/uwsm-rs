@@ -8,6 +8,405 @@
   "XDG_DATA_HOME": "$ROOT/home/.local/share",
   "XDG_RUNTIME_DIR": "$ROOT/run"
  },
+ "cleanup": [
+  {
+   "argv": [
+    "aux",
+    "cleanup-env"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "BAR",
+       "DISPLAY",
+       "FOO",
+       "XDG_SEAT"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "full",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "DISPLAY": ":0",
+      "FOO": "1",
+      "PATH": "/opt",
+      "SSH_AUTH_SOCK": "/s",
+      "XDG_SEAT": "seat0"
+     },
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Cleaning up...\nFound environment cleanup file \"env_cleanup.list\".\nFound initial systemd state file \"env_pre\".\nRemoving variables from systemd user manager:\n  BAR\n  DISPLAY\n  FOO\n  XDG_SEAT\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  PATH (updating)\nRemoved \"env_cleanup.list\".\nRemoved \"env_pre\".\nRemoved \"env_session.conf\".\n",
+   "tree": [
+    {
+     "content": "FOO\nBAR\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    },
+    {
+     "content": "PATH=/usr/bin",
+     "kind": "file",
+     "path": "run/uwsm/env_pre"
+    },
+    {
+     "content": "XDG_SEAT=seat0\n",
+     "kind": "file",
+     "path": "run/uwsm/env_session.conf"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "cleanup-env"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "DISPLAY",
+       "PATH",
+       "XDG_SEAT"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "no_files",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "DISPLAY": ":0",
+      "FOO": "1",
+      "PATH": "/opt",
+      "SSH_AUTH_SOCK": "/s",
+      "XDG_SEAT": "seat0"
+     },
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Cleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nRemoving variables from systemd user manager:\n  DISPLAY\n  PATH\n  XDG_SEAT\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "aux",
+    "cleanup-env"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@*.service"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nBAR\n",
+    "run/uwsm/env_pre": "PATH=/usr/bin",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\n"
+   },
+   "name": "compositor_running",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "DISPLAY": ":0",
+      "FOO": "1",
+      "PATH": "/opt",
+      "SSH_AUTH_SOCK": "/s",
+      "XDG_SEAT": "seat0"
+     },
+     "units": [
+      [
+       [
+        "wayland-wm@sway.service",
+        "Main service for sway",
+        "active"
+       ]
+      ]
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "A compositor is running, will not cleanup environment!\n",
+   "stdout": "Matched 1 units, 1 active:\n  wayland-wm@sway.service (Main service for sway)\n",
+   "tree": [
+    {
+     "content": "FOO\nBAR\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    },
+    {
+     "content": "PATH=/usr/bin",
+     "kind": "file",
+     "path": "run/uwsm/env_pre"
+    },
+    {
+     "content": "XDG_SEAT=seat0\n",
+     "kind": "file",
+     "path": "run/uwsm/env_session.conf"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "cleanup-env"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "BAR",
+       "DISPLAY",
+       "XDG_SEAT"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {
+    "UWSM_NEVER_CLEANUP_VARNAMES": "FOO"
+   },
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "never_cleanup_env",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "DISPLAY": ":0",
+      "FOO": "1",
+      "PATH": "/opt",
+      "SSH_AUTH_SOCK": "/s",
+      "XDG_SEAT": "seat0"
+     },
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Adding to never_cleanup set: FOO\nCleaning up...\nFound environment cleanup file \"env_cleanup.list\".\nFound initial systemd state file \"env_pre\".\nRemoving variables from systemd user manager:\n  BAR\n  DISPLAY\n  XDG_SEAT\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  PATH (updating)\nRemoved \"env_cleanup.list\".\nRemoved \"env_pre\".\nRemoved \"env_session.conf\".\n",
+   "tree": [
+    {
+     "content": "FOO\nBAR\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    },
+    {
+     "content": "PATH=/usr/bin",
+     "kind": "file",
+     "path": "run/uwsm/env_pre"
+    },
+    {
+     "content": "XDG_SEAT=seat0\n",
+     "kind": "file",
+     "path": "run/uwsm/env_session.conf"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "cleanup-env"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [],
+      [
+       "wayland-wm@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "BAR",
+       "DISPLAY",
+       "FOO",
+       "PATH",
+       "XDG_SEAT"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {},
+   "name": "crlf_list",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "DISPLAY": ":0",
+      "FOO": "1",
+      "PATH": "/opt",
+      "SSH_AUTH_SOCK": "/s",
+      "XDG_SEAT": "seat0"
+     },
+     "units": [
+      []
+     ]
+    }
+   },
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Cleaning up...\nFound environment cleanup file \"env_cleanup.list\".\nRemoving variables from systemd user manager:\n  BAR\n  DISPLAY\n  FOO\n  PATH\n  XDG_SEAT\nRemoved \"env_cleanup.list\".\n",
+   "tree": [
+    {
+     "content": "FOO\r\n\r\n  BAR \n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  }
+ ],
  "corpus": [
   {
    "content": "#!/bin/sh\n",
@@ -175,6 +574,1829 @@
    null,
    "[Errno 2] No such file or directory: '/sys/class/tty/tty0/active'\n"
   ]
+ ],
+ "prepare": [
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "basic",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-session-bindpid@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "fg_vt": 2,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_SESSION_ID=3\nXDG_VTNR=2\n",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=sway\n        __WM_FIRST_DESKTOP_NAME__=sway\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "deduce",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@777.service"
+     ]
+    ],
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nDeduced XDG_VTNR=2 from foreground VT\nDeduced XDG_SESSION_ID=3, XDG_SEAT=seat0\nNo running wayland-session-bindpid@*.service unit found, starting one on session 3 leader PID...\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": [
+    {
+     "content": "XDG_VTNR=x",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-session-bindpid@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "fg_vt": 2,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_SESSION_ID=3\nXDG_VTNR=2\n",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=sway\n        __WM_FIRST_DESKTOP_NAME__=sway\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "deduce_bindpid_running",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     },
+     "units": [
+      [
+       [
+        "wayland-session-bindpid@777.service",
+        "bindpid",
+        "active"
+       ]
+      ]
+     ]
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nDeduced XDG_VTNR=2 from foreground VT\nDeduced XDG_SESSION_ID=3, XDG_SEAT=seat0\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": [
+    {
+     "content": "XDG_VTNR=x",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "list_units_by_patterns",
+      [
+       "active",
+       "activating"
+      ],
+      [
+       "wayland-session-bindpid@*.service"
+      ]
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "fg_vt": 2,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/env_session.conf": "XDG_SEAT=seat0\nXDG_SESSION_ID=3\nXDG_VTNR=2\n",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=sway\n        __WM_FIRST_DESKTOP_NAME__=sway\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=false\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "no_env_login",
+   "notify": [],
+   "proc": [
+    [
+     "run",
+     [
+      "systemctl",
+      "--user",
+      "start",
+      "wayland-session-bindpid@777.service"
+     ]
+    ],
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nDeduced XDG_VTNR=2 from foreground VT\nDeduced XDG_SESSION_ID=3, XDG_SEAT=seat0\nNo running wayland-session-bindpid@*.service unit found, starting one on session 3 leader PID...\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": []
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "LANG",
+       "PATH"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "fg_vt": null,
+   "files": {},
+   "login": "u",
+   "name": "no_fg_vt",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "Could not determine foreground VT\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nRemoving variables from systemd user manager:\n  LANG\n  PATH\n",
+   "tree": [
+    {
+     "content": "LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "LANG",
+       "PATH"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "deviation": "D-029",
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "login": "u",
+   "name": "no_session",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "Could not determine session on foreground VT 5\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nRemoving variables from systemd user manager:\n  LANG\n  PATH\n",
+   "tree": [
+    {
+     "content": "XDG_VTNR=5",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "HOME": "$ROOT/home",
+       "LANG": "C",
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "no_mark",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    1,
+    "oops\n",
+    "boom\n"
+   ],
+   "sleeps": [],
+   "stderr": "boom\nEnv output mark \"0123456789abcdef\" not found in shell output!\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\noops\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "HOME": "$ROOT/home",
+       "LANG": "C",
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "shell_fail",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    3,
+    "msg\n0123456789abcdefA=1\u0000",
+    ""
+   ],
+   "sleeps": [],
+   "stderr": "Shell returned 3!\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nmsg\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "A": "1"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "HOME",
+       "LANG",
+       "PATH"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "A\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "no_value",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "0123456789abcdefA=1\u0000garbage\u0000_=/x\u0000\u0000",
+    ""
+   ],
+   "sleeps": [],
+   "stderr": "No value: ['garbage']!\nNo value: ['_', '/x']!\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nMarking variables for later cleanup from systemd user manager on stop:\n  A\nExporting variables to systemd user manager:\n  A\nRemoving variables from systemd user manager:\n  HOME\n  LANG\n  PATH\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "BAR": "2",
+       "PATH": "/usr/bin",
+       "UWSM_ALWAYS_EXPORT_VARNAMES": "BAR",
+       "UWSM_NEVER_EXPORT_VARNAMES": "FOO"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "HOME",
+       "LANG"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "BAR\nPATH\nUWSM_ALWAYS_EXPORT_VARNAMES\nUWSM_NEVER_EXPORT_VARNAMES\n",
+    "run/uwsm/env_pre": "BAR=2\u0000HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "varnames_from_dump",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "BAR": "2",
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "BAR": "2",
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "0123456789abcdefUWSM_NEVER_EXPORT_VARNAMES=FOO\u0000UWSM_ALWAYS_EXPORT_VARNAMES=BAR\u0000FOO=1\u0000BAR=2\u0000PATH=/usr/bin\u0000",
+    ""
+   ],
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nAdding to always_export set: BAR\nAdding to never_export set: FOO\nMarking variables for later cleanup from systemd user manager on stop:\n  BAR\n  PATH\n  UWSM_ALWAYS_EXPORT_VARNAMES\n  UWSM_NEVER_EXPORT_VARNAMES\nExporting variables to systemd user manager:\n  BAR (already set)\n  PATH (already set)\n  UWSM_ALWAYS_EXPORT_VARNAMES\n  UWSM_NEVER_EXPORT_VARNAMES\nRemoving variables from systemd user manager:\n  HOME\n  LANG\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "unset_systemd_vars",
+      [
+       "DISPLAY",
+       "OLDVAR",
+       "XDG_SEAT"
+      ]
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "PATH\n",
+    "run/uwsm/env_pre": "DISPLAY=:0\u0000OLDVAR=1\u0000PATH=/usr/bin\u0000XDG_SEAT=seat0",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "unset",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "DISPLAY": ":0",
+      "LANG": "C",
+      "OLDVAR": "1",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "DISPLAY": ":0",
+      "OLDVAR": "1",
+      "PATH": "/usr/bin",
+      "XDG_SEAT": "seat0"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "0123456789abcdefPATH=/usr/bin\u0000",
+    ""
+   ],
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nMarking variables for later cleanup from systemd user manager on stop:\n  PATH\nExporting variables to systemd user manager:\n  PATH (already set)\nRemoving variables from systemd user manager:\n  DISPLAY\n  OLDVAR\n  XDG_SEAT\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "-D",
+    "extra",
+    "hypr.desktop"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=hypr.desktop\n        __WM_ID_UNIT_STRING__=hypr.desktop\n        __WM_BIN_ID__=hyprland\n        __WM_DESKTOP_NAMES__=GNOME:extra\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "entry",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for Hyprland - Tiling...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "-e",
+    "sway"
+   ],
+   "builtin_error": true,
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "HOME": "$ROOT/home",
+       "LANG": "C",
+       "PATH": "/usr/bin"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {},
+   "login": "u",
+   "name": "exclusive_empty",
+   "notify": [],
+   "proc": [],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "list index out of range\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nCleaning up...\nEnvironment cleanup file \"$ROOT/run/uwsm/env_cleanup.list\" not found.\nFound initial systemd state file \"env_pre\".\nRestoring initial systemd vars.\nExporting variables to systemd user manager:\n  (All already set)\nRemoved \"env_pre\".\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ],
+     [
+      "set_dbus_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "dbus_daemon",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  FOO\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nAlso exporting vars to dbus environment (consider switching to dbus-broker)\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "sway"
+   ],
+   "calls": {
+    "session": [
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "get_systemd_vars"
+     ],
+     [
+      "set_systemd_vars",
+      {
+       "FOO": "1",
+       "PATH": "/usr/bin:/opt",
+       "XDG_CURRENT_DESKTOP": "GNOME:sway",
+       "XDG_SESSION_TYPE": "wayland"
+      }
+     ],
+     [
+      "get_unit_property",
+      "dbus.service",
+      "Id",
+      false
+     ]
+    ],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 0,
+   "files": {
+    "run/uwsm/env_cleanup.list": "FOO\nPATH\nXDG_CURRENT_DESKTOP\nXDG_SESSION_TYPE\n",
+    "run/uwsm/env_pre": "HOME=$ROOT/home\u0000LANG=C\u0000PATH=/usr/bin",
+    "run/uwsm/vars_0123456789abcdef": "        # vars for plugins\n        __SELF_NAME__=uwsm\n        __WM_ID__=sway\n        __WM_ID_UNIT_STRING__=sway\n        __WM_BIN_ID__=sway\n        __WM_DESKTOP_NAMES__=GNOME\n        __WM_FIRST_DESKTOP_NAME__=GNOME\n        __WM_DESKTOP_NAMES_EXCLUSIVE__=false\n        __LOAD_PROFILE__=true\n        __OIFS__=\" \t\n\"\n        # random mark for environment dump at the end\n        __RANDOM_MARK__=0123456789abcdef\n        # context marker for profile scripting\n        IN_UWSM_ENV_PRELOADER=true\n"
+   },
+   "login": "u",
+   "name": "existing_cleanup",
+   "notify": [],
+   "proc": [
+    [
+     "capture",
+     [
+      "$ROOT/bin/sh",
+      "/usr/libexec/uwsm/prepare-env.sh",
+      "$ROOT/run/uwsm/vars_0123456789abcdef"
+     ],
+     {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin",
+      "XDG_CURRENT_DESKTOP": "GNOME",
+      "XDG_SEAT": "seat0",
+      "XDG_SESSION_ID": "3",
+      "XDG_VTNR": "2"
+     }
+    ]
+   ],
+   "raises": null,
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "warn\n",
+   "stdout": "Preparing environment for sway...\nGot saved login session variables.\nLoading plugin\nSourcing x\nMarking variables for later cleanup from systemd user manager on stop:\n  PATH\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\nExporting variables to systemd user manager:\n  FOO\n  PATH (updating)\n  XDG_CURRENT_DESKTOP\n  XDG_SESSION_TYPE\n",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    },
+    {
+     "content": "FOO\n",
+     "kind": "file",
+     "path": "run/uwsm/env_cleanup.list"
+    }
+   ]
+  },
+  {
+   "argv": [
+    "aux",
+    "prepare-env",
+    "$ROOT/bin/sway"
+   ],
+   "calls": {
+    "session": [],
+    "system": []
+   },
+   "env": {},
+   "exec": null,
+   "exit": 1,
+   "files": {
+    "run/uwsm/env_login": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C"
+   },
+   "login": "u",
+   "name": "resolve_error",
+   "notify": [],
+   "proc": [],
+   "raises": "ValueError: Aux Compositor ID argument cannot be a path",
+   "script": {
+    "session": {
+     "dbus_unit_id": "dbus-broker.service",
+     "systemd_vars": {
+      "HOME": "$ROOT/home",
+      "LANG": "C",
+      "PATH": "/usr/bin"
+     }
+    },
+    "system": {
+     "session_props": [
+      [
+       "3",
+       "VTNr",
+       2
+      ],
+      [
+       "3",
+       "Leader",
+       777
+      ]
+     ],
+     "sessions": [
+      [
+       "3",
+       1000,
+       "u",
+       "seat0",
+       777,
+       "user",
+       "tty2"
+      ]
+     ]
+    }
+   },
+   "shell": [
+    0,
+    "Loading plugin\nSourcing x\n0123456789abcdefPATH=/usr/bin:/opt\u0000HOME=$ROOT/home\u0000LANG=C\u0000XDG_CURRENT_DESKTOP=GNOME:sway\u0000XDG_SESSION_TYPE=wayland\u0000FOO=1\u0000XDG_SEAT=seat0\u0000TERM=linux\u0000",
+    "warn\n"
+   ],
+   "sleeps": [],
+   "stderr": "",
+   "stdout": "",
+   "tree": [
+    {
+     "content": "XDG_SEAT=seat0\u0000XDG_SESSION_ID=3\u0000XDG_VTNR=2\u0000XDG_CURRENT_DESKTOP=GNOME\u0000LANG=C",
+     "kind": "file",
+     "path": "run/uwsm/env_login"
+    }
+   ]
+  }
  ],
  "resolve": [
   {

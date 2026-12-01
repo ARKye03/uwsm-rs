@@ -197,3 +197,10 @@ Intended behavior differences from upstream Python uwsm (`v0.27.2-6-gb1881e5`). 
 - **Rust:** reads the property of `wayland-session-waitenv.service` as the code intends, so `systemctl edit` overrides take effect; the generated drop-in already sets it to the same value.
 - **Why:** the property read is the intended behavior.
 - **Test:** `cmd::waitenv::tests::waitenv_unit_timeout_used_d028`.
+
+## D-029: the foreground VT number appears in the session lookup error
+
+- **Python:** the message lacks the `f` prefix and prints `Could not determine session on foreground VT {v_term}` literally.
+- **Rust:** prints the VT number.
+- **Why:** the literal placeholder is a bug.
+- **Test:** `cmd::prepare_env::tests::prepare_no_session_prints_vt_number_d029`.

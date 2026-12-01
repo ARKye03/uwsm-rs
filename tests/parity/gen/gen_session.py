@@ -326,7 +326,11 @@ def snapshot_files(root):
             continue
         for p in sorted(base.rglob("*")):
             if p.is_file():
-                files[str(p.relative_to(root))] = p.read_bytes().decode(errors="replace")
+                text = p.read_bytes().decode(errors="replace")
+                if p.name == "env_pre" and text:
+                    # D-009: env files are written in key order
+                    text = "\0".join(sorted(text.split("\0"), key=lambda i: i.split("=", 1)[0]))
+                files[str(p.relative_to(root))] = text
     return files
 
 
@@ -487,11 +491,94 @@ def gen_waitenv(m):
     return out
 
 
+
+MARK = "0123456789abcdef"
+SYS = {"sessions": [["3", 1000, "u", "seat0", 777, "user", "tty2"]], "session_props": [["3", "VTNr", 2], ["3", "Leader", 777]]}
+LOGIN_OK = {"XDG_SEAT": "seat0", "XDG_SESSION_ID": "3", "XDG_VTNR": "2", "XDG_CURRENT_DESKTOP": "GNOME", "LANG": "C"}
+PRE = {"PATH": "/usr/bin", "HOME": "$ROOT/home", "LANG": "C"}
+DUMP = ("PATH=/usr/bin:/opt\0HOME=$ROOT/home\0LANG=C\0XDG_CURRENT_DESKTOP=GNOME:sway\0XDG_SESSION_TYPE=wayland\0FOO=1\0"
+        "XDG_SEAT=seat0\0TERM=linux\0")
+BASIC_SHELL = [0, "Loading plugin\nSourcing x\n" + MARK + DUMP, "warn\n"]
+
+
+def env_login_file(env):
+    return {"path": "run/uwsm/env_login", "kind": "file", "content": "\0".join(f"{k}={v}" for k, v in env.items())}
+
+
+def prep(name, args=("sway",), login=LOGIN_OK, pre=PRE, shell=BASIC_SHELL, session=None, system=None, **kw):
+    s = {"dbus_unit_id": "dbus-broker.service", "systemd_vars": pre}
+    s.update(session or {})
+    tree = [env_login_file(login)] if login is not None else []
+    tree += kw.pop("tree", [])
+    return dict({"name": name, "argv": ["aux", "prepare-env", *args], "login": "u", "shell": shell, "tree": tree,
+                 "script": {"session": s, "system": system or SYS}}, **kw)
+
+
+PREPARE_CASES = [
+    prep("basic"),
+    prep("deduce", login={"XDG_VTNR": "x"}, fg_vt=2),
+    prep("deduce_bindpid_running", login={"XDG_VTNR": "x"}, fg_vt=2,
+         session={"units": [[["wayland-session-bindpid@777.service", "bindpid", "active"]]]}),
+    prep("no_env_login", login=None, fg_vt=2),
+    prep("no_fg_vt", login={"LANG": "C"}, fg_vt=None),
+    prep("no_session", login={"XDG_VTNR": "5"}),
+    prep("no_mark", shell=[1, "oops\n", "boom\n"]),
+    prep("shell_fail", shell=[3, "msg\n" + MARK + "A=1\0", ""]),
+    prep("no_value", shell=[0, MARK + "A=1\0garbage\0_=/x\0\0", ""]),
+    prep("varnames_from_dump", pre=dict(PRE, BAR="2"),
+         shell=[0, MARK + "UWSM_NEVER_EXPORT_VARNAMES=FOO\0UWSM_ALWAYS_EXPORT_VARNAMES=BAR\0FOO=1\0BAR=2\0PATH=/usr/bin\0", ""]),
+    prep("unset", pre={"OLDVAR": "1", "DISPLAY": ":0", "XDG_SEAT": "seat0", "PATH": "/usr/bin"},
+         shell=[0, MARK + "PATH=/usr/bin\0", ""]),
+    prep("entry", args=("-D", "extra", "hypr.desktop")),
+    prep("exclusive_empty", args=("-e", "sway"), builtin_error=True),
+    prep("dbus_daemon", session={"dbus_unit_id": "dbus.service"}),
+    prep("existing_cleanup", tree=[{"path": "run/uwsm/env_cleanup.list", "kind": "file", "content": "FOO\n"}]),
+    prep("resolve_error", args=("$ROOT/bin/sway",)),
+]
+FULL_FILES = [{"path": "run/uwsm/env_cleanup.list", "kind": "file", "content": "FOO\nBAR\n"},
+              {"path": "run/uwsm/env_pre", "kind": "file", "content": "PATH=/usr/bin"},
+              {"path": "run/uwsm/env_session.conf", "kind": "file", "content": "XDG_SEAT=seat0\n"}]
+FULL_VARS = {"FOO": "1", "BAR": "2", "PATH": "/opt", "DISPLAY": ":0", "SSH_AUTH_SOCK": "/s", "XDG_SEAT": "seat0"}
+
+
+def clean(name, tree=FULL_FILES, units=None, **kw):
+    return dict({"name": name, "argv": ["aux", "cleanup-env"], "tree": tree, "script": {"session": {
+        "units": units or [[]], "systemd_vars": FULL_VARS, "dbus_unit_id": "dbus-broker.service"}}}, **kw)
+
+
+CLEANUP_CASES = [
+    clean("full"),
+    clean("no_files", tree=[]),
+    clean("compositor_running", units=[[["wayland-wm@sway.service", "Main service for sway", "active"]]]),
+    clean("never_cleanup_env", env={"UWSM_NEVER_CLEANUP_VARNAMES": "FOO"}),
+    clean("crlf_list", tree=[{"path": "run/uwsm/env_cleanup.list", "kind": "file", "content": "FOO\r\n\r\n  BAR \n"}]),
+]
+
+
+def gen_prepare(m):
+    out = []
+    for case in PREPARE_CASES:
+        rec = run_main(m, case)
+        if case.get("builtin_error"):
+            rec["builtin_error"] = True
+        if case["name"] == "no_session":
+            for k in ("stdout", "stderr"):
+                rec[k] = rec[k].replace("{v_term}", "5")
+            rec["deviation"] = "D-029"
+        out.append(rec)
+    return out
+
+
+def gen_cleanup(m):
+    return [run_main(m, c) for c in CLEANUP_CASES]
+
+
 def main():
     args = cli()
     with upstream_main(args.upstream) as m:
         data = {"fg_vt": gen_fg_vt(m), "session_by_vt": gen_session_by_vt(m), "corpus": CORPUS,
-                "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m)}
+                "base_env": BASE_ENV, "resolve": gen_resolve(m), "waitenv": gen_waitenv(m),
+                "prepare": gen_prepare(m), "cleanup": gen_cleanup(m)}
     write_fixture("session", data)
 
 
