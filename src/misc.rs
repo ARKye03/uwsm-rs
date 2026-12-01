@@ -171,6 +171,29 @@ pub fn py_float(s: &str) -> Option<f64> {
     s.replace('_', "").parse().ok()
 }
 
+/// Python `shlex.quote`.
+#[must_use]
+pub fn shlex_quote(s: &str) -> std::borrow::Cow<'_, str> {
+    if s.is_empty() {
+        return "''".into();
+    }
+    if s.chars()
+        .all(|c| c.is_ascii_alphanumeric() || "_@%+=:,./-".contains(c))
+    {
+        return s.into();
+    }
+    format!("'{}'", s.replace('\'', "'\"'\"'")).into()
+}
+
+/// Python `shlex.join`.
+#[must_use]
+pub fn shlex_join<S: AsRef<str>>(args: &[S]) -> String {
+    args.iter()
+        .map(|a| shlex_quote(a.as_ref()))
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -278,5 +301,17 @@ mod tests {
             }
         }
         assert!(bad.is_empty(), "mismatches:\n{}", bad.join("\n"));
+    }
+    #[test]
+    fn shlex_fixtures_match() {
+        let f: serde_json::Value =
+            serde_json::from_str(include_str!("../tests/parity/fixtures/units.json")).unwrap();
+        for row in f["shlex"].as_array().unwrap() {
+            assert_eq!(shlex_quote(s(&row[0])), s(&row[1]), "{row}");
+        }
+        assert_eq!(
+            shlex_join(&["/usr/bin/uwsm", "aux", "exec", "--", "%I", ""]),
+            "/usr/bin/uwsm aux exec -- %I ''"
+        );
     }
 }

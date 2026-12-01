@@ -22,6 +22,7 @@ anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rustix = { version = "1", features = ["fs"] }
 thiserror = "2"
+zbus = "5"
 
 [lints]
 workspace = true
