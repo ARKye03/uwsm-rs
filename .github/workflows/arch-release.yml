@@ -1,0 +1,59 @@
+name: arch-release
+
+# Builds the Arch package for a v* tag, attaches it to a GitHub release
+# and asks ARKye03/PKGBUILDS to add it to the [archxe] pacman repo.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Prepare system
+        run: |
+          pacman -Syu --noconfirm git github-cli namcap
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: /usr/bin/pacman' > /etc/sudoers.d/builder
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /home/builder/.cargo/registry
+            /home/builder/.cargo/git
+            target
+          key: arch-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: arch-cargo-
+
+      - name: Build package
+        run: |
+          set -euo pipefail
+          sed -i "s/^pkgver=.*/pkgver=${TAG#v}/" packaging/arch/PKGBUILD
+          chown -R builder: . /home/builder
+          cd packaging/arch
+          sudo -H -u builder makepkg -s --noconfirm
+
+      - name: Lint and smoke test
+        working-directory: packaging/arch
+        run: |
+          namcap ./*.pkg.tar.zst || true
+          pacman -U --noconfirm ./*.pkg.tar.zst
+          uwsm --version
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes packaging/arch/*.pkg.tar.zst
+
+      - name: Add to pacman repo
+        env:
+          GH_TOKEN: ${{ secrets.PKGBUILDS_DISPATCH_TOKEN }}
+        run: gh api repos/ARKye03/PKGBUILDS/dispatches -f event_type=package-released -f "client_payload[repo]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"

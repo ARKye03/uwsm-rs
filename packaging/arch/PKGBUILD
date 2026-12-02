@@ -1,0 +1,46 @@
+# Maintainer: ARKye03 <rafa03-dev@proton.me>
+# Release build from this checkout; CI sets pkgver from the git tag.
+
+pkgname=uwsm-rs
+pkgver=0.28.0
+pkgrel=1
+pkgdesc="Universal Wayland Session Manager, native Rust port"
+arch=('x86_64')
+url="https://github.com/ARKye03/uwsm-rs"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'systemd' 'util-linux')
+makedepends=('cargo' 'scdoc')
+optdepends=(
+	'libnewt: whiptail dialogs'
+	'libnotify: desktop notifications'
+	'fuzzel: uuctl menu'
+	'bemenu: uuctl menu'
+	'wofi: uuctl menu'
+	'tofi: uuctl menu'
+)
+provides=('uwsm-rs' 'uwsm')
+conflicts=('uwsm' 'uwsm-rs-git')
+options=('!debug')
+
+_root="$startdir/../.."
+
+prepare() {
+	cd "$_root"
+	cargo fetch --locked --target "$(rustc -vV | sed -n 's|host: ||p')"
+}
+
+build() {
+	cd "$_root"
+	export CARGO_NET_OFFLINE=true
+	# xtask builds the binary with install paths baked in, so stage here and copy in package()
+	cargo xtask install --prefix /usr --destdir "$srcdir/stage" --uuctl --fumon --uwsm-app
+}
+
+check() {
+	cd "$_root"
+	CARGO_NET_OFFLINE=true cargo test --workspace --locked
+}
+
+package() {
+	cp -a "$srcdir/stage/." "$pkgdir/"
+}
